@@ -50,7 +50,7 @@ flowchart LR
    → **You should see:** the **Select Device for Target** window.
 2. ==**Select the AT89C51.**== Type `AT89C51` in the search box (under Microchip, or Atmel in older versions), click **OK**, then **No** when asked to copy `STARTUP.A51`.
    → **You should see:** **Target 1 → Source Group 1** in the Project pane.
-3. ==**Set the crystal and turn on the HEX file.**== ⭐ **Project → Options for Target 'Target 1'**: on the **Target** tab set **Xtal (MHz)** to `11.0592`; on the **Output** tab tick **Create HEX File**; click **OK**.
+3. ==**Set the crystal and turn on the HEX file.**== **Project → Options for Target 'Target 1'**: on the **Target** tab set **Xtal (MHz)** to `11.0592`; on the **Output** tab tick **Create HEX File**; click **OK**. ⭐
    → **You should see:** the dialog close with no message.
 4. ==**Type the program**== in **File → New** and save it as `main.c` in the project folder. ⭐
    ```c

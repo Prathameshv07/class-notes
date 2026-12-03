@@ -24,6 +24,28 @@ Public-key cryptography solves it. It also lets you **sign** documents digitally
 
 Public-key (asymmetric) encryption uses a pair of mathematically linked keys, a public key that anyone may know and a private key kept secret, so that strangers can communicate securely and sign data without sharing a secret first.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Public-key encryption and digital signatures
+  accDescr: For confidentiality, the sender encrypts with the receiver's public key and the receiver decrypts with their own private key. For a signature, the sender signs a hash with their own private key and anyone verifies it with the sender's public key.
+  subgraph Confidentiality
+    A1[Riya: plaintext] -->|encrypt with Amit's PUBLIC key| B1[Ciphertext]
+    B1 -->|decrypt with Amit's PRIVATE key| C1[Amit: plaintext]
+  end
+  subgraph Signature
+    A2[Amit: hash of document] -->|sign with Amit's PRIVATE key| B2[Signature]
+    B2 -->|verify with Amit's PUBLIC key| C2[Anyone: valid or not]
+  end
+```
+
+## Analogy and real-life example
+
+**Analogy: a letterbox with a slot.** Anyone walking by can drop a letter through the slot (encrypt with the public key). Only the owner has the key to open the box and read the letters (decrypt with the private key). For signatures, think of a wax seal only you own: anyone can recognise it, nobody else can make it.
+
+**Real example: Digital Signature Certificates (DSC) in India.** Company directors and tax professionals sign income-tax returns, GST returns and company filings with a DSC on a USB token. The private key never leaves the token; the government portal checks the signature with the public key in the certificate. The signature is legally valid under the IT Act 2000.
+
 ## Explained
 
 ### Q1. What is public-key encryption? ⭐
@@ -104,28 +126,6 @@ Public key = (3, 55); private key = (27, 55).
 
 > [!beyond] Beyond the syllabus
 > A large quantum computer could break RSA and ECC. NIST published its first post-quantum standards in 2024 (for example ML-KEM for key exchange and ML-DSA for signatures), and browsers have begun using them alongside classical algorithms.
-
-## Analogy and real-life example
-
-**Analogy: a letterbox with a slot.** Anyone walking by can drop a letter through the slot (encrypt with the public key). Only the owner has the key to open the box and read the letters (decrypt with the private key). For signatures, think of a wax seal only you own: anyone can recognise it, nobody else can make it.
-
-**Real example: Digital Signature Certificates (DSC) in India.** Company directors and tax professionals sign income-tax returns, GST returns and company filings with a DSC on a USB token. The private key never leaves the token; the government portal checks the signature with the public key in the certificate. The signature is legally valid under the IT Act 2000.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Public-key encryption and digital signatures
-  accDescr: For confidentiality, the sender encrypts with the receiver's public key and the receiver decrypts with their own private key. For a signature, the sender signs a hash with their own private key and anyone verifies it with the sender's public key.
-  subgraph Confidentiality
-    A1[Riya: plaintext] -->|encrypt with Amit's PUBLIC key| B1[Ciphertext]
-    B1 -->|decrypt with Amit's PRIVATE key| C1[Amit: plaintext]
-  end
-  subgraph Signature
-    A2[Amit: hash of document] -->|sign with Amit's PRIVATE key| B2[Signature]
-    B2 -->|verify with Amit's PUBLIC key| C2[Anyone: valid or not]
-  end
-```
 
 ## Key points
 

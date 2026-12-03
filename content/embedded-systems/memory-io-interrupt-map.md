@@ -24,6 +24,31 @@ These plans are the **memory map**, the **I/O map** and the **interrupt map**. E
 
 A memory map shows how a processor's address space is divided among program memory, data memory and registers; an I/O map shows the addresses of the I/O ports and peripherals; and an interrupt map lists each interrupt source with its vector address and priority.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: 8051 internal RAM and SFR memory map
+  accDescr: The 8051's internal data memory runs from 00H to FFH. Addresses 00H to 1FH hold four register banks, 20H to 2FH the bit-addressable area, 30H to 7FH the scratch pad, and 80H to FFH the special function registers such as P0 to P3, timer and serial registers.
+  A[00H-1FH: Register banks 0-3] --> B[20H-2FH: Bit-addressable area]
+  B --> C[30H-7FH: Scratch pad RAM and stack]
+  C --> D[80H-FFH: SFRs - P0, P1, P2, P3, TMOD, TCON, SCON...]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+- **Memory map:** the floor plan of a building, showing which floor holds offices, which the store room.
+- **I/O map:** the list of meter and switch-board locations in that building.
+- **Interrupt map:** the emergency contact list on the wall. Fire alarm: call the fire station first; lift stuck: call the lift company. Each emergency (interrupt) has a fixed number (vector) and an order of importance (priority).
+
+### Real system: a digital clock on an 8051
+
+- **Memory map:** the program sits in on-chip ROM from 0000H; the hours, minutes and seconds are variables in internal RAM.
+- **I/O map:** Port 1 drives the display segments; Port 2 selects which digit is lit.
+- **Interrupt map:** Timer 0's interrupt (vector 000BH) fires every 50 ms to keep time; External interrupt 0 (vector 0003H) handles the "set time" button.
+
 ## Explained
 
 ### Q1. What is a memory map? ⭐
@@ -79,31 +104,6 @@ On the 8051, the ports are **special function registers** inside the memory map:
 | ==Serial port (RI or TI)== | 0023H | 5 (lowest) |
 
 The vectors are only 8 bytes apart, so an ISR usually starts with a jump to the real code elsewhere. In Keil C, you simply write `void timer0_isr(void) interrupt 1` and the compiler places the jump.
-
-## Analogy and real-life example
-
-### Analogy
-
-- **Memory map:** the floor plan of a building, showing which floor holds offices, which the store room.
-- **I/O map:** the list of meter and switch-board locations in that building.
-- **Interrupt map:** the emergency contact list on the wall. Fire alarm: call the fire station first; lift stuck: call the lift company. Each emergency (interrupt) has a fixed number (vector) and an order of importance (priority).
-
-### Real system: a digital clock on an 8051
-
-- **Memory map:** the program sits in on-chip ROM from 0000H; the hours, minutes and seconds are variables in internal RAM.
-- **I/O map:** Port 1 drives the display segments; Port 2 selects which digit is lit.
-- **Interrupt map:** Timer 0's interrupt (vector 000BH) fires every 50 ms to keep time; External interrupt 0 (vector 0003H) handles the "set time" button.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: 8051 internal RAM and SFR memory map
-  accDescr: The 8051's internal data memory runs from 00H to FFH. Addresses 00H to 1FH hold four register banks, 20H to 2FH the bit-addressable area, 30H to 7FH the scratch pad, and 80H to FFH the special function registers such as P0 to P3, timer and serial registers.
-  A[00H-1FH: Register banks 0-3] --> B[20H-2FH: Bit-addressable area]
-  B --> C[30H-7FH: Scratch pad RAM and stack]
-  C --> D[80H-FFH: SFRs - P0, P1, P2, P3, TMOD, TCON, SCON...]
-```
 
 ## Key points
 

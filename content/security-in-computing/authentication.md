@@ -24,6 +24,26 @@ Authentication is the front door of every system. This lecture covers how it wor
 
 Authentication is the process of verifying that a user, device or system really is who or what it claims to be, using something it knows, has or is.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Authentication flow with multiple factors
+  accDescr: A user first claims an identity with a username, then proves it with something they know, something they have, and something they are. If the factors check out, access is granted; otherwise it is denied.
+  U[User claims identity: username] --> K[Something you know: password or PIN]
+  K --> H[Something you have: OTP or token]
+  H --> B[Something you are: biometric, optional]
+  B --> D{All factors valid?}
+  D -->|Yes| G[Access granted]
+  D -->|No| X[Access denied]
+```
+
+## Analogy and real-life example
+
+**Analogy: a hostel gate.** The guard asks your name (identification). Then he checks your ID card (something you have) and your face against the photo (something you are). On exam days, he also asks for your roll number (something you know). The more checks, the harder it is for an outsider to walk in.
+
+**Real example: UPI.** To send money, you need your phone with the registered SIM (have), the UPI app's device binding, and your UPI PIN (know). A thief who learns your PIN cannot pay from his own phone; a thief who steals your phone still needs the PIN. This combination is why UPI fraud usually relies on tricking people, not breaking the system.
+
 ## Explained
 
 ### Q1. What is authentication? ⭐
@@ -101,26 +121,6 @@ MFA stops most attacks based on stolen passwords, because the attacker also need
 
 > [!beyond] Beyond the syllabus
 > Single sign-on (SSO) systems such as those built on SAML or OpenID Connect let users log in once and access many applications. Kerberos does this inside Windows domains using time-limited tickets.
-
-## Analogy and real-life example
-
-**Analogy: a hostel gate.** The guard asks your name (identification). Then he checks your ID card (something you have) and your face against the photo (something you are). On exam days, he also asks for your roll number (something you know). The more checks, the harder it is for an outsider to walk in.
-
-**Real example: UPI.** To send money, you need your phone with the registered SIM (have), the UPI app's device binding, and your UPI PIN (know). A thief who learns your PIN cannot pay from his own phone; a thief who steals your phone still needs the PIN. This combination is why UPI fraud usually relies on tricking people, not breaking the system.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Authentication flow with multiple factors
-  accDescr: A user first claims an identity with a username, then proves it with something they know, something they have, and something they are. If the factors check out, access is granted; otherwise it is denied.
-  U[User claims identity: username] --> K[Something you know: password or PIN]
-  K --> H[Something you have: OTP or token]
-  H --> B[Something you are: biometric, optional]
-  B --> D{All factors valid?}
-  D -->|Yes| G[Access granted]
-  D -->|No| X[Access denied]
-```
 
 ## Key points
 

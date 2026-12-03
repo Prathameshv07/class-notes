@@ -21,6 +21,26 @@ It matters in circuits because a long bar over a whole expression is hard to bui
 
 De Morgan's theorem states that the complement of a product equals the sum of the complements, $\overline{AB} = \overline{A} + \overline{B}$, and the complement of a sum equals the product of the complements, $\overline{A + B} = \overline{A} \cdot \overline{B}$.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: De Morgan's two theorems as gate equivalences
+  accDescr: A NAND gate is equivalent to an OR gate with both inputs inverted. A NOR gate is equivalent to an AND gate with both inputs inverted.
+  N1["NAND: (A·B) bar"] <-->|"equals"| E1["Bubbled OR: A bar + B bar"]
+  N2["NOR: (A+B) bar"] <-->|"equals"| E2["Bubbled AND: A bar · B bar"]
+```
+
+## Analogy and real-life example
+
+### Analogy: the attendance rule
+
+"You may sit the exam if you are NOT (absent OR defaulter)" means "you may sit if you are NOT absent AND NOT a defaulter". Pushing the NOT inside turned OR into AND: $\overline{A + D} = \overline{A}\,\overline{D}$. That is De Morgan's second theorem in everyday language.
+
+### Real system: active-low signals
+
+Many chips use **active-low** pins, which act when the signal is 0 (written with a bar, like $\overline{CS}$ for "chip select"). If a memory chip must be selected when either of two conditions holds, designers often build it as a NAND (that is, a bubbled OR) instead of an OR plus inverter. In the 8051 you will meet active-low signals such as $\overline{EA}$ and $\overline{PSEN}$ in Sem 4.
+
 ## Explained
 
 ### Q1. State De Morgan's theorems. ⭐
@@ -128,26 +148,6 @@ $Y = A$.
 > 3. Circuit 2: pass each input through its own **NOT** gate, then into an **OR** gate, then to Output 2.
 > 4. Click through 00, 01, 10, 11. Both outputs always match: $\overline{AB} = \overline{A} + \overline{B}$.
 > 5. Repeat with NOR versus NOT–NOT–AND to see the second theorem.
-
-## Analogy and real-life example
-
-### Analogy: the attendance rule
-
-"You may sit the exam if you are NOT (absent OR defaulter)" means "you may sit if you are NOT absent AND NOT a defaulter". Pushing the NOT inside turned OR into AND: $\overline{A + D} = \overline{A}\,\overline{D}$. That is De Morgan's second theorem in everyday language.
-
-### Real system: active-low signals
-
-Many chips use **active-low** pins, which act when the signal is 0 (written with a bar, like $\overline{CS}$ for "chip select"). If a memory chip must be selected when either of two conditions holds, designers often build it as a NAND (that is, a bubbled OR) instead of an OR plus inverter. In the 8051 you will meet active-low signals such as $\overline{EA}$ and $\overline{PSEN}$ in Sem 4.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: De Morgan's two theorems as gate equivalences
-  accDescr: A NAND gate is equivalent to an OR gate with both inputs inverted. A NOR gate is equivalent to an AND gate with both inputs inverted.
-  N1["NAND: (A·B) bar"] <-->|"equals"| E1["Bubbled OR: A bar + B bar"]
-  N2["NOR: (A+B) bar"] <-->|"equals"| E2["Bubbled AND: A bar · B bar"]
-```
 
 ## Key points
 

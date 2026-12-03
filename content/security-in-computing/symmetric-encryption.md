@@ -24,6 +24,26 @@ The fastest and most widely used kind is **symmetric encryption**. It protects y
 
 Symmetric encryption uses the same secret key to encrypt and decrypt data; it is fast, but the sender and receiver must share the key securely in advance.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Symmetric encryption
+  accDescr: The sender encrypts plaintext with a shared secret key to produce ciphertext, which crosses the network. The receiver decrypts it with the same key to get the plaintext back. The key must be shared in advance over a secure channel.
+  P1[Plaintext] --> E[Encrypt with key K]
+  E --> C[Ciphertext over network]
+  C --> D[Decrypt with same key K]
+  D --> P2[Plaintext]
+  K[(Shared secret key K)] -.-> E
+  K -.-> D
+```
+
+## Analogy and real-life example
+
+**Analogy: a locker with one key and its duplicate.** You and your friend each hold a copy of the same key to a shared locker. Either of you can put things in and take them out. It works well, but first you had to hand over the duplicate key in person. If you posted it, the postman could have made his own copy.
+
+**Real example: your phone's storage.** Modern Android and iPhone devices encrypt all data with AES. The key is locked inside the phone's security chip and unlocked by your PIN or fingerprint. If the phone is stolen and the chip is read directly, the attacker sees only ciphertext.
+
 ## Explained
 
 ### Q1. What are the basic terms of cryptography?
@@ -99,26 +119,6 @@ With public-key encryption, the same 50 users need only 50 key pairs.
 
 > [!beyond] Beyond the syllabus
 > Large quantum computers would weaken symmetric ciphers only moderately (roughly halving effective key length), which is one reason AES-256 is recommended for long-term secrets. Public-key algorithms are far more affected.
-
-## Analogy and real-life example
-
-**Analogy: a locker with one key and its duplicate.** You and your friend each hold a copy of the same key to a shared locker. Either of you can put things in and take them out. It works well, but first you had to hand over the duplicate key in person. If you posted it, the postman could have made his own copy.
-
-**Real example: your phone's storage.** Modern Android and iPhone devices encrypt all data with AES. The key is locked inside the phone's security chip and unlocked by your PIN or fingerprint. If the phone is stolen and the chip is read directly, the attacker sees only ciphertext.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Symmetric encryption
-  accDescr: The sender encrypts plaintext with a shared secret key to produce ciphertext, which crosses the network. The receiver decrypts it with the same key to get the plaintext back. The key must be shared in advance over a secure channel.
-  P1[Plaintext] --> E[Encrypt with key K]
-  E --> C[Ciphertext over network]
-  C --> D[Decrypt with same key K]
-  D --> P2[Plaintext]
-  K[(Shared secret key K)] -.-> E
-  K -.-> D
-```
 
 ## Key points
 

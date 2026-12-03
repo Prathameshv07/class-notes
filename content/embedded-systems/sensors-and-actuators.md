@@ -24,6 +24,30 @@ A microcontroller on its own can only move bits around. Sensors are its eyes and
 
 A sensor converts a physical quantity (temperature, light, motion) into an electrical signal that the embedded system can read, and an actuator converts an electrical signal from the system into a physical action (light, sound, motion).
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Sensor to actuator signal path
+  accDescr: A physical quantity is measured by a sensor, conditioned and converted by an ADC, processed by the microcontroller, then passed through a driver to an actuator that produces a physical action.
+  Q[Physical quantity] --> S[Sensor] --> A[Signal conditioning / ADC]
+  A --> M[Microcontroller]
+  M --> D[Driver / relay] --> ACT[Actuator] --> O[Physical action]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+Your body is an embedded system. Your skin, eyes and ears are sensors. Your brain is the microcontroller. Your muscles are actuators. When you touch a hot tawa, skin senses heat, the brain decides, and the muscles pull your hand back. Nerves play the role of the ADC and driver circuits, carrying and converting the signals.
+
+### Real system: automatic plant watering
+
+- **Sensor:** a soil-moisture sensor gives a voltage that falls as the soil dries.
+- **ADC:** converts it to a number.
+- **Controller:** if the number is below the limit, it decides to water.
+- **Driver + actuator:** a transistor drives a relay, which switches on a small water pump; it switches off when the soil is moist again.
+
 ## Explained
 
 ### Q1. What is a sensor? ⭐
@@ -108,30 +132,6 @@ flowchart LR
 - ==**Microcontroller:**== converts the number to °C and compares it with the set limit (e.g. 30 °C).
 - ==**Driver:**== a transistor or relay switches the fan, since a port pin cannot supply its current.
 - ==**Action:**== above the limit the fan turns on; below it, off.
-
-## Analogy and real-life example
-
-### Analogy
-
-Your body is an embedded system. Your skin, eyes and ears are sensors. Your brain is the microcontroller. Your muscles are actuators. When you touch a hot tawa, skin senses heat, the brain decides, and the muscles pull your hand back. Nerves play the role of the ADC and driver circuits, carrying and converting the signals.
-
-### Real system: automatic plant watering
-
-- **Sensor:** a soil-moisture sensor gives a voltage that falls as the soil dries.
-- **ADC:** converts it to a number.
-- **Controller:** if the number is below the limit, it decides to water.
-- **Driver + actuator:** a transistor drives a relay, which switches on a small water pump; it switches off when the soil is moist again.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Sensor to actuator signal path
-  accDescr: A physical quantity is measured by a sensor, conditioned and converted by an ADC, processed by the microcontroller, then passed through a driver to an actuator that produces a physical action.
-  Q[Physical quantity] --> S[Sensor] --> A[Signal conditioning / ADC]
-  A --> M[Microcontroller]
-  M --> D[Driver / relay] --> ACT[Actuator] --> O[Physical action]
-```
 
 ## Key points
 

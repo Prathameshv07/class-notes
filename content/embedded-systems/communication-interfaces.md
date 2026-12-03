@@ -24,6 +24,38 @@ Every sensor or module you buy will say which interface it uses. Choosing and co
 
 Communication interfaces are standard ways for an embedded system to exchange data, either between chips on the same board (onboard: UART, I2C, SPI, 1-Wire, parallel) or with external devices and networks (external: RS-232, RS-485, USB, Bluetooth, Wi-Fi, ZigBee, GSM).
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Onboard and external communication interfaces
+  accDescr: A microcontroller connects to sensors by I2C, to a display and memory by SPI, and to a module by UART on the board. Externally it connects to a PC by USB, to a phone by Bluetooth, and to the internet by Wi-Fi or GSM.
+  MCU[Microcontroller]
+  MCU -- I2C --> S[Sensors, RTC, EEPROM]
+  MCU -- SPI --> D[Display, SD card]
+  MCU -- UART --> G[GPS / GSM module]
+  MCU -. USB .-> PC[PC]
+  MCU -. Bluetooth .-> PH[Phone]
+  MCU -. Wi-Fi / GSM .-> NET[Internet]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+- **UART** is a phone call between two people who agreed in advance to speak at the same pace.
+- **I2C** is a class register call: one teacher (master) calls a roll number (address), and only that student answers on the shared line.
+- **SPI** is a teacher with a separate intercom line to each student: faster, but more wires.
+- **Bluetooth** and **Wi-Fi** are talking across the room or across the city without any wire.
+
+### Real system: a smartwatch
+
+- **I2C:** heart-rate and motion sensors.
+- **SPI:** the display and flash memory, which need higher speed.
+- **UART:** a debug port used by the maker during testing.
+- **Bluetooth:** syncing steps and notifications with the phone.
+- **USB or pogo pins:** charging and firmware updates.
+
 ## Explained
 
 ### Q1. What are serial and parallel communication? ⭐
@@ -86,38 +118,6 @@ The same device usually uses both: a smartwatch uses I2C to read its sensors (on
 - ==**Wi-Fi:** high speed, internet access==; smart plugs, CCTV.
 - ==**ZigBee:** low power, low data rate==, mesh networks; home and industrial automation.
 - **GSM/4G (GPRS):** cellular, long distance; vehicle trackers, UPI soundboxes.
-
-## Analogy and real-life example
-
-### Analogy
-
-- **UART** is a phone call between two people who agreed in advance to speak at the same pace.
-- **I2C** is a class register call: one teacher (master) calls a roll number (address), and only that student answers on the shared line.
-- **SPI** is a teacher with a separate intercom line to each student: faster, but more wires.
-- **Bluetooth** and **Wi-Fi** are talking across the room or across the city without any wire.
-
-### Real system: a smartwatch
-
-- **I2C:** heart-rate and motion sensors.
-- **SPI:** the display and flash memory, which need higher speed.
-- **UART:** a debug port used by the maker during testing.
-- **Bluetooth:** syncing steps and notifications with the phone.
-- **USB or pogo pins:** charging and firmware updates.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Onboard and external communication interfaces
-  accDescr: A microcontroller connects to sensors by I2C, to a display and memory by SPI, and to a module by UART on the board. Externally it connects to a PC by USB, to a phone by Bluetooth, and to the internet by Wi-Fi or GSM.
-  MCU[Microcontroller]
-  MCU -- I2C --> S[Sensors, RTC, EEPROM]
-  MCU -- SPI --> D[Display, SD card]
-  MCU -- UART --> G[GPS / GSM module]
-  MCU -. USB .-> PC[PC]
-  MCU -. Bluetooth .-> PH[Phone]
-  MCU -. Wi-Fi / GSM .-> NET[Internet]
-```
 
 ## Key points
 

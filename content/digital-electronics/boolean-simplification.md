@@ -23,6 +23,25 @@ The good news: a handful of patterns appear again and again. Once you spot them,
 
 Simplifying a Boolean expression means applying Boolean laws step by step to get an equivalent expression with fewer terms and fewer variables, so that the circuit needs fewer gates.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Majority function before and after simplification
+  accDescr: The expression with four three-variable terms needs four 3-input AND gates, three NOT gates and a 4-input OR. After simplification to AB plus BC plus AC, it needs three 2-input AND gates and one 3-input OR.
+  O["Before: A bar·BC + A·B bar·C + AB·C bar + ABC (4 AND3, 3 NOT, 1 OR4)"] -->|"idempotent + distributive + complement"| S["After: AB + BC + AC (3 AND2, 1 OR3)"]
+```
+
+## Analogy and real-life example
+
+### Analogy: simplifying directions
+
+"Turn left, walk 100 m, turn right, turn right again, turn right once more" is the same as "turn left, walk 100 m, turn left". Three right turns make one left turn. Simplification removes the wasted moves without changing where you end up.
+
+### Real system: the gate barrier
+
+A society barrier opens if (tag valid AND gate is the main gate) OR (tag valid AND gate is not the main gate) OR (tag valid AND guard override). With T = tag valid, M = main gate, G = override: $Y = TM + T\overline{M} + TG$. Using Q3's pattern, $TM + T\overline{M} = T$, and then $T + TG = T$ by absorption. So $Y = T$: the barrier only needs the tag reader. The "main gate" and "override" inputs never mattered.
+
 ## Explained
 
 ### Q1. Why do we simplify Boolean expressions? [2M]
@@ -135,25 +154,6 @@ $Y = B(A + C) = AB + BC$.
 
 > [!beyond] Beyond the syllabus
 > Algebraic simplification needs practice and some luck in spotting patterns. Engineers use a graphical method called the **Karnaugh map (K-map)**, which finds the simplest form systematically for up to 4–5 variables, and computer algorithms (Quine–McCluskey, Espresso) for larger circuits. You may meet K-maps in later courses.
-
-## Analogy and real-life example
-
-### Analogy: simplifying directions
-
-"Turn left, walk 100 m, turn right, turn right again, turn right once more" is the same as "turn left, walk 100 m, turn left". Three right turns make one left turn. Simplification removes the wasted moves without changing where you end up.
-
-### Real system: the gate barrier
-
-A society barrier opens if (tag valid AND gate is the main gate) OR (tag valid AND gate is not the main gate) OR (tag valid AND guard override). With T = tag valid, M = main gate, G = override: $Y = TM + T\overline{M} + TG$. Using Q3's pattern, $TM + T\overline{M} = T$, and then $T + TG = T$ by absorption. So $Y = T$: the barrier only needs the tag reader. The "main gate" and "override" inputs never mattered.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Majority function before and after simplification
-  accDescr: The expression with four three-variable terms needs four 3-input AND gates, three NOT gates and a 4-input OR. After simplification to AB plus BC plus AC, it needs three 2-input AND gates and one 3-input OR.
-  O["Before: A bar·BC + A·B bar·C + AB·C bar + ABC (4 AND3, 3 NOT, 1 OR4)"] -->|"idempotent + distributive + complement"| S["After: AB + BC + AC (3 AND2, 1 OR3)"]
-```
 
 ## Key points
 

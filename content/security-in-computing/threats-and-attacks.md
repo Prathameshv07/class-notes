@@ -24,6 +24,26 @@ Before you can defend anything, you must name what you are defending against. Se
 
 A threat is anything that can cause harm, a vulnerability is a weakness it can use, and an attack is the actual attempt to exploit that weakness.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: How threats lead to harm
+  accDescr: A threat agent uses an exploit against a vulnerability in an asset. This is the attack, and it causes impact. Controls act at two points: they remove vulnerabilities and they reduce impact.
+  T[Threat agent] --> X[Exploit]
+  X --> V[Vulnerability]
+  V --> A[Asset attacked]
+  A --> I[Impact: loss of C, I or A]
+  C[Controls] -.->|remove| V
+  C -.->|reduce| I
+```
+
+## Analogy and real-life example
+
+**Analogy: a house.** The threat is a burglar. The vulnerability is a broken window latch. The attack is the burglar climbing in through that window. The risk is how likely that is and how much he could take. You cannot remove burglars from the world, so you fix the latch (remove the vulnerability), add an alarm (detect), and insure the valuables (reduce the impact).
+
+**Real example: the AIIMS ransomware attack, 2022.** Threat: a criminal ransomware group. Vulnerability: a weakness in the hospital's systems that let the malware in and spread. Attack: ransomware encrypted the e-Hospital servers. Impact: hospital services ran on paper for more than a week.
+
 ## Explained
 
 ### Q1. What are threat, vulnerability, attack and risk? ⭐
@@ -122,26 +142,6 @@ Both are active attacks.
 
 > [!beyond] Beyond the syllabus
 > Security teams map real attacks step by step using the MITRE ATT&CK framework, a public catalogue of attacker techniques, from first access to stealing data.
-
-## Analogy and real-life example
-
-**Analogy: a house.** The threat is a burglar. The vulnerability is a broken window latch. The attack is the burglar climbing in through that window. The risk is how likely that is and how much he could take. You cannot remove burglars from the world, so you fix the latch (remove the vulnerability), add an alarm (detect), and insure the valuables (reduce the impact).
-
-**Real example: the AIIMS ransomware attack, 2022.** Threat: a criminal ransomware group. Vulnerability: a weakness in the hospital's systems that let the malware in and spread. Attack: ransomware encrypted the e-Hospital servers. Impact: hospital services ran on paper for more than a week.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: How threats lead to harm
-  accDescr: A threat agent uses an exploit against a vulnerability in an asset. This is the attack, and it causes impact. Controls act at two points: they remove vulnerabilities and they reduce impact.
-  T[Threat agent] --> X[Exploit]
-  X --> V[Vulnerability]
-  V --> A[Asset attacked]
-  A --> I[Impact: loss of C, I or A]
-  C[Controls] -.->|remove| V
-  C -.->|reduce| I
-```
 
 ## Key points
 

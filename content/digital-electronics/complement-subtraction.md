@@ -23,6 +23,29 @@ This lecture turns the complements from the last lecture into a working method f
 
 To subtract B from A, add the complement of B to A: with 1's complement, an end-around carry is added back to the result; with 2's complement, the final carry is discarded; and if there is no carry, the result is negative and must be complemented again.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Subtraction using 2's complement
+  accDescr: To find A minus B, take the 2's complement of B and add it to A. If there is a carry out, discard it and the result is positive. If there is no carry, the result is negative, so take its 2's complement and add a minus sign.
+  S["A − B: make A and B the same width"] --> C["Find 2's complement of B"]
+  C --> ADD["Add it to A"]
+  ADD --> Q{Carry out?}
+  Q -- Yes --> P["Discard carry: answer is positive"]
+  Q -- No --> N["Answer is negative: take 2's complement of result, add minus sign"]
+```
+
+## Analogy and real-life example
+
+### Analogy: giving change the shopkeeper's way
+
+To give change from ₹500 for a ₹347 bill, many shopkeepers do not subtract. They **count up**: "347, 350, 400, 500" and hand over 3 + 50 + 100 = ₹153. Subtraction turned into addition. Complement subtraction is the same trick done in binary: instead of taking B away, add the amount that "completes" B.
+
+### Real system: the ALU's subtract mode
+
+An ALU adder has a control line called SUB. When SUB = 1, every bit of B passes through an **XOR gate** that inverts it, and the adder's carry-in is set to 1. Inverted B plus 1 is the 2's complement of B, so the adder computes $A + (-B) = A - B$. One adder plus a row of XOR gates gives both operations. You will meet XOR gates in Unit 2 and adders in Unit 3.
+
 ## Explained
 
 ### Q1. Why subtract using complements? ⭐
@@ -211,29 +234,6 @@ A = 11011 (27), B = 10101 (21).
 | 2's complement of 58 | 1100 0110 |
 | 0001 0111 + 1100 0110 | 1101 1101 |
 | No carry: negative | 2's complement = 0010 0011 = 35 → **−35** |
-
-## Analogy and real-life example
-
-### Analogy: giving change the shopkeeper's way
-
-To give change from ₹500 for a ₹347 bill, many shopkeepers do not subtract. They **count up**: "347, 350, 400, 500" and hand over 3 + 50 + 100 = ₹153. Subtraction turned into addition. Complement subtraction is the same trick done in binary: instead of taking B away, add the amount that "completes" B.
-
-### Real system: the ALU's subtract mode
-
-An ALU adder has a control line called SUB. When SUB = 1, every bit of B passes through an **XOR gate** that inverts it, and the adder's carry-in is set to 1. Inverted B plus 1 is the 2's complement of B, so the adder computes $A + (-B) = A - B$. One adder plus a row of XOR gates gives both operations. You will meet XOR gates in Unit 2 and adders in Unit 3.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Subtraction using 2's complement
-  accDescr: To find A minus B, take the 2's complement of B and add it to A. If there is a carry out, discard it and the result is positive. If there is no carry, the result is negative, so take its 2's complement and add a minus sign.
-  S["A − B: make A and B the same width"] --> C["Find 2's complement of B"]
-  C --> ADD["Add it to A"]
-  ADD --> Q{Carry out?}
-  Q -- Yes --> P["Discard carry: answer is positive"]
-  Q -- No --> N["Answer is negative: take 2's complement of result, add minus sign"]
-```
 
 ## Key points
 

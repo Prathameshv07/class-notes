@@ -28,6 +28,25 @@ Each of these has a simple, cheap fix that has been known for years. Best practi
 
 Network defense best practices are proven, everyday measures (secure physical access, strong authentication, hardening and patching, least privilege, segmentation, monitoring, backups, training and an incident plan) that together stop or limit most attacks.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Best practices for network defense grouped by layer
+  accDescr: Design principles of least privilege, defense in depth and segmentation guide four groups of practices. Prevent: physical security, strong authentication, hardening, patching, malware protection, firewalls, encryption. Detect: logging, monitoring and IDS. Recover: backups and incident response. People: training and clear policies.
+  DP[Design principles: least privilege, defense in depth, segmentation, secure by default]
+  DP --> P[Prevent: physical, authentication, hardening, patching, anti-malware, firewalls, encryption]
+  DP --> D[Detect: central logs, monitoring, IDS/IPS]
+  DP --> R[Recover: tested backups, incident response plan]
+  DP --> H[People: training, policies, ownership]
+```
+
+## Analogy and real-life example
+
+**Analogy: personal health.** Doctors cannot prevent every disease, but washing hands, vaccination, exercise, regular check-ups and a first-aid kit prevent most everyday illness and limit damage when it comes. Network defense best practices are the hygiene habits of an organisation: boring, cheap, and very effective.
+
+**Real example: the WannaCry ransomware outbreak, 2017.** WannaCry spread worldwide through a Windows flaw for which Microsoft had already released a patch about two months earlier. Organisations that had patched, blocked the vulnerable file-sharing port at their firewalls, and kept offline backups were largely unaffected. Those that had not lost data and days of work.
+
 ## Explained
 
 ### Q1. What are network defense best practices?
@@ -126,25 +145,6 @@ Patching, strong authentication, training, least privilege and tested backups pr
 
 > [!beyond] Beyond the syllabus
 > The CIS Critical Security Controls (version 8) group best practices into 18 controls and three implementation groups, so a small college can start with the basic group and grow from there.
-
-## Analogy and real-life example
-
-**Analogy: personal health.** Doctors cannot prevent every disease, but washing hands, vaccination, exercise, regular check-ups and a first-aid kit prevent most everyday illness and limit damage when it comes. Network defense best practices are the hygiene habits of an organisation: boring, cheap, and very effective.
-
-**Real example: the WannaCry ransomware outbreak, 2017.** WannaCry spread worldwide through a Windows flaw for which Microsoft had already released a patch about two months earlier. Organisations that had patched, blocked the vulnerable file-sharing port at their firewalls, and kept offline backups were largely unaffected. Those that had not lost data and days of work.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Best practices for network defense grouped by layer
-  accDescr: Design principles of least privilege, defense in depth and segmentation guide four groups of practices. Prevent: physical security, strong authentication, hardening, patching, malware protection, firewalls, encryption. Detect: logging, monitoring and IDS. Recover: backups and incident response. People: training and clear policies.
-  DP[Design principles: least privilege, defense in depth, segmentation, secure by default]
-  DP --> P[Prevent: physical, authentication, hardening, patching, anti-malware, firewalls, encryption]
-  DP --> D[Detect: central logs, monitoring, IDS/IPS]
-  DP --> R[Recover: tested backups, incident response plan]
-  DP --> H[People: training, policies, ownership]
-```
 
 ## Key points
 

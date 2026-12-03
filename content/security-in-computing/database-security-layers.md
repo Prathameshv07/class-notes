@@ -24,6 +24,25 @@ Protecting only one of these paths leaves the others open. That is why database 
 
 Database security layers protect a database at every level, from the physical server, network and operating system, through the database software and its accounts, down to individual objects and data, so that a failure at one layer does not expose the data.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Database security layers
+  accDescr: Layers from the outside in: physical and server security, network security, operating system security, DBMS security with accounts and authentication, object level security with privileges, roles and views, and data level security with encryption, masking and row-level security around the data itself.
+  L1[Physical / server] --> L2[Network: restricted zone, firewall, TLS]
+  L2 --> L3[Operating system: hardening, service account, file permissions]
+  L3 --> L4[DBMS: authentication, accounts, least privilege]
+  L4 --> L5[Object: GRANT/REVOKE, roles, views, procedures]
+  L5 --> L6[Data: encryption, masking, row-level security]
+```
+
+## Analogy and real-life example
+
+**Analogy: a bank's strong room.** The bank building has a guard (physical), the strong room is in the basement away from the public counter (network zone), only certain staff hold strong-room keys (OS and DBMS accounts), each locker has its own key (object level), and valuables inside are sealed in envelopes (data encryption). A thief who gets past the guard still faces four more barriers.
+
+**Real example: a college ERP.** The database sits on a server in a restricted zone; only the ERP application server can connect to it. The ERP uses its own database account with limited rights. Teachers see marks only through views filtered by their subjects, and students' Aadhaar numbers are stored encrypted and shown masked.
+
 ## Explained
 
 ### Q1. Why is database security built in layers? ⭐
@@ -107,25 +126,6 @@ Database security layers protect a database at every level, from the physical se
 
 > [!beyond] Beyond the syllabus
 > Some databases support **tokenisation**: the real card or Aadhaar number is stored in a separate secure vault and replaced everywhere else by a random token, so a stolen copy of the main database is useless. In India, RBI rules have required card-on-file tokenisation instead of storing card numbers since October 2022.
-
-## Analogy and real-life example
-
-**Analogy: a bank's strong room.** The bank building has a guard (physical), the strong room is in the basement away from the public counter (network zone), only certain staff hold strong-room keys (OS and DBMS accounts), each locker has its own key (object level), and valuables inside are sealed in envelopes (data encryption). A thief who gets past the guard still faces four more barriers.
-
-**Real example: a college ERP.** The database sits on a server in a restricted zone; only the ERP application server can connect to it. The ERP uses its own database account with limited rights. Teachers see marks only through views filtered by their subjects, and students' Aadhaar numbers are stored encrypted and shown masked.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Database security layers
-  accDescr: Layers from the outside in: physical and server security, network security, operating system security, DBMS security with accounts and authentication, object level security with privileges, roles and views, and data level security with encryption, masking and row-level security around the data itself.
-  L1[Physical / server] --> L2[Network: restricted zone, firewall, TLS]
-  L2 --> L3[Operating system: hardening, service account, file permissions]
-  L3 --> L4[DBMS: authentication, accounts, least privilege]
-  L4 --> L5[Object: GRANT/REVOKE, roles, views, procedures]
-  L5 --> L6[Data: encryption, masking, row-level security]
-```
 
 ## Key points
 

@@ -24,6 +24,31 @@ This lecture covers the two BCD codes in your syllabus, **8421** and **2421**, a
 
 BCD (Binary Coded Decimal) represents each decimal digit separately by a 4-bit code: in 8421 BCD the bit weights are 8, 4, 2, 1, and in 2421 code they are 2, 4, 2, 1, which makes it self-complementing.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Decimal 395 in BCD and in binary
+  accDescr: The decimal number 395 becomes three separate 4-bit BCD groups, 0011, 1001 and 0101, one per digit and 12 bits in all. In pure binary it is a single 9-bit number, 110001011.
+  D["(395) decimal"] --> B3["3 → 0011"]
+  D --> B9["9 → 1001"]
+  D --> B5["5 → 0101"]
+  B3 --> BCD["BCD: 0011 1001 0101 (12 bits)"]
+  B9 --> BCD
+  B5 --> BCD
+  D --> BIN["Binary: 1 1000 1011 (9 bits)"]
+```
+
+## Analogy and real-life example
+
+### Analogy: writing a cheque digit by digit
+
+On some forms, an amount like ₹395 is written in separate boxes: [3] [9] [5]. Each box holds one digit, so anyone can read it at a glance, even though boxes waste a little space. Pure binary is like writing the whole amount as one long word with no boxes: compact, but hard to read. BCD is the box-per-digit form.
+
+### Real system: the DS1307 clock chip
+
+Many 8051 and Arduino clock projects (you will see the 8051 in Sem 4) use a DS1307 real-time clock chip. If the time is 10:59:30, its seconds register holds `0x30` = 0011 0000: the **3** and the **0** sit in separate nibbles. The microcontroller can send each nibble straight to a seven-segment digit, with no division by 10.
+
 ## Explained
 
 ### Q1. What is a code? What is BCD?
@@ -168,31 +193,6 @@ All three groups are 0000–1001, so the number is valid BCD.
 
 > [!beyond] Beyond the syllabus
 > **BCD addition** needs a correction. Add two BCD digits in binary; if the result is more than 9 (or a carry is produced), add 6 (0110). Example: 7 + 5 = 0111 + 0101 = 1100 (invalid). Add 0110: 1100 + 0110 = 1 0010, which is 0001 0010 in BCD, that is, 12. Adding 6 skips the six invalid patterns.
-
-## Analogy and real-life example
-
-### Analogy: writing a cheque digit by digit
-
-On some forms, an amount like ₹395 is written in separate boxes: [3] [9] [5]. Each box holds one digit, so anyone can read it at a glance, even though boxes waste a little space. Pure binary is like writing the whole amount as one long word with no boxes: compact, but hard to read. BCD is the box-per-digit form.
-
-### Real system: the DS1307 clock chip
-
-Many 8051 and Arduino clock projects (you will see the 8051 in Sem 4) use a DS1307 real-time clock chip. If the time is 10:59:30, its seconds register holds `0x30` = 0011 0000: the **3** and the **0** sit in separate nibbles. The microcontroller can send each nibble straight to a seven-segment digit, with no division by 10.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Decimal 395 in BCD and in binary
-  accDescr: The decimal number 395 becomes three separate 4-bit BCD groups, 0011, 1001 and 0101, one per digit and 12 bits in all. In pure binary it is a single 9-bit number, 110001011.
-  D["(395) decimal"] --> B3["3 → 0011"]
-  D --> B9["9 → 1001"]
-  D --> B5["5 → 0101"]
-  B3 --> BCD["BCD: 0011 1001 0101 (12 bits)"]
-  B9 --> BCD
-  B5 --> BCD
-  D --> BIN["Binary: 1 1000 1011 (9 bits)"]
-```
 
 ## Key points
 

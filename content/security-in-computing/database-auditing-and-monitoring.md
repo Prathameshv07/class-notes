@@ -28,6 +28,26 @@ Prevention controls (accounts, privileges, encryption) can fail or be misused by
 
 Database auditing records who did what and when in a database, monitoring watches that activity to detect misuse in time, and server maintenance keeps the database server patched, hardened and reviewed so its protections stay effective.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Database auditing, monitoring and maintenance cycle
+  accDescr: Database activity is recorded in an audit trail, which is sent to a protected central log server. Monitoring analyses the logs and raises alerts. Alerts lead to investigation and response. Regular server maintenance, including patching, hardening and account reviews, keeps the database and its controls effective.
+  DB[(Database activity)] --> AU[Audit trail]
+  AU --> LS[Protected central log server / SIEM]
+  LS --> MO[Monitoring and alerts]
+  MO --> IR[Investigate and respond]
+  MT[Maintenance: patch, harden, review accounts] --> DB
+  IR --> MT
+```
+
+## Analogy and real-life example
+
+**Analogy: CCTV and a visitor register in a bank.** The register records who entered the strong room and when (auditing). The guard watching the CCTV screens notices someone acting strangely and raises an alarm (monitoring). The building manager services the locks, alarms and cameras every month so they keep working (maintenance). Without any one of these, a theft might go unnoticed or unproven.
+
+**Real example: the marks-change complaint.** With auditing on the `marks` table, the college can show that the change was made at 11:47 p.m. through a teacher's account from an outside IP address. That points to a stolen password, not the teacher, and leads to a password reset, MFA for staff, and a monitoring rule that alerts on mark changes after results are published.
+
 ## Explained
 
 ### Q1. What is database auditing? ⭐
@@ -106,26 +126,6 @@ Auditing **records**; monitoring **watches and alerts**.
 
 > [!beyond] Beyond the syllabus
 > Under India's DPDP Act 2023 and the related rules, organisations must take reasonable security safeguards for personal data, including logging and monitoring access, and must report personal data breaches. Database audit logs are often the main evidence used in such reports.
-
-## Analogy and real-life example
-
-**Analogy: CCTV and a visitor register in a bank.** The register records who entered the strong room and when (auditing). The guard watching the CCTV screens notices someone acting strangely and raises an alarm (monitoring). The building manager services the locks, alarms and cameras every month so they keep working (maintenance). Without any one of these, a theft might go unnoticed or unproven.
-
-**Real example: the marks-change complaint.** With auditing on the `marks` table, the college can show that the change was made at 11:47 p.m. through a teacher's account from an outside IP address. That points to a stolen password, not the teacher, and leads to a password reset, MFA for staff, and a monitoring rule that alerts on mark changes after results are published.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Database auditing, monitoring and maintenance cycle
-  accDescr: Database activity is recorded in an audit trail, which is sent to a protected central log server. Monitoring analyses the logs and raises alerts. Alerts lead to investigation and response. Regular server maintenance, including patching, hardening and account reviews, keeps the database and its controls effective.
-  DB[(Database activity)] --> AU[Audit trail]
-  AU --> LS[Protected central log server / SIEM]
-  LS --> MO[Monitoring and alerts]
-  MO --> IR[Investigate and respond]
-  MT[Maintenance: patch, harden, review accounts] --> DB
-  IR --> MT
-```
 
 ## Key points
 

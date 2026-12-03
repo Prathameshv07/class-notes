@@ -24,6 +24,26 @@ This disagreement, called **endianness**, causes real bugs whenever an embedded 
 
 Endianness is the order in which a processor stores the bytes of a multi-byte number in memory: big endian stores the most significant byte at the lowest address, and little endian stores the least significant byte at the lowest address.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Storing 0x12345678 in big and little endian
+  accDescr: The number 0x12345678 is stored at addresses 1000 to 1003. Big endian stores 12, 34, 56, 78 in that order. Little endian stores 78, 56, 34, 12.
+  N[0x12345678] --> BE[Big endian: 1000=12, 1001=34, 1002=56, 1003=78]
+  N --> LE[Little endian: 1000=78, 1001=56, 1002=34, 1003=12]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+Write the date 25 November 2026. In India we write 25-11-2026 (smallest unit, the day, first: like little endian). In an ISO format it is 2026-11-25 (largest unit, the year, first: like big endian). Both are correct, but if you read one as the other, "03-04" becomes 4 March instead of 3 April. Endianness is the same problem for bytes.
+
+### Real system: a smart energy meter
+
+A meter's microcontroller stores the reading 1500 units as the 16-bit value 0x05DC. It sends it over the network to the electricity board's server in **network byte order** (05 then DC). The server converts it back to its own little-endian order before saving it. If either conversion is skipped, the bill shows 0xDC05 = 56,325 units.
+
 ## Explained
 
 ### Q1. Why does byte order matter at all?
@@ -117,26 +137,6 @@ Little endian
 
 - TCP/IP headers (ports, addresses, lengths) are sent most significant byte first.
 - ==Little-endian devices convert before sending== and after receiving, with functions such as `htons()` and `ntohs()`.
-
-## Analogy and real-life example
-
-### Analogy
-
-Write the date 25 November 2026. In India we write 25-11-2026 (smallest unit, the day, first: like little endian). In an ISO format it is 2026-11-25 (largest unit, the year, first: like big endian). Both are correct, but if you read one as the other, "03-04" becomes 4 March instead of 3 April. Endianness is the same problem for bytes.
-
-### Real system: a smart energy meter
-
-A meter's microcontroller stores the reading 1500 units as the 16-bit value 0x05DC. It sends it over the network to the electricity board's server in **network byte order** (05 then DC). The server converts it back to its own little-endian order before saving it. If either conversion is skipped, the bill shows 0xDC05 = 56,325 units.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Storing 0x12345678 in big and little endian
-  accDescr: The number 0x12345678 is stored at addresses 1000 to 1003. Big endian stores 12, 34, 56, 78 in that order. Little endian stores 78, 56, 34, 12.
-  N[0x12345678] --> BE[Big endian: 1000=12, 1001=34, 1002=56, 1003=78]
-  N --> LE[Little endian: 1000=78, 1001=56, 1002=34, 1003=12]
-```
 
 ## Key points
 

@@ -24,6 +24,42 @@ Each of these needs a different kind of memory. Choosing wrongly means a product
 
 Embedded systems use volatile RAM (SRAM, DRAM) for working data that is lost at power-off, and non-volatile memory (mask ROM, PROM/OTP, EPROM, EEPROM, flash) to hold the program and settings permanently; flash is the most common program memory today.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Classification of memory in embedded systems
+  accDescr: Memory is divided into volatile RAM, which includes SRAM and DRAM, and non-volatile ROM types, which include mask ROM, PROM or OTP, EPROM, EEPROM and flash. NVRAM is battery-backed SRAM.
+  M[Memory] --> V[Volatile: RAM]
+  M --> N[Non-volatile: ROM family]
+  V --> S[SRAM]
+  V --> D[DRAM]
+  S --> NV[NVRAM: battery-backed]
+  N --> MR[Mask ROM]
+  N --> P[PROM / OTP]
+  N --> E[EPROM: UV erase]
+  N --> EE[EEPROM: byte erase]
+  N --> F[Flash: block erase]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+- **RAM** is a classroom whiteboard: fast to write and erase, but wiped clean at the end of the day (power off).
+- **Mask ROM** is a printed textbook: content fixed at the printing press.
+- **OTP** is writing in permanent ink: once only.
+- **EPROM** is a slate you must take outside and wash completely (UV erase).
+- **EEPROM** is a pencil diary: erase and rewrite any single word.
+- **Flash** is a pencil diary where you erase a whole page at a time, but much faster.
+
+### Real system: a smart electricity meter
+
+- **Flash:** the meter firmware, updatable by the electricity board.
+- **SRAM:** current voltage and current readings, calculations in progress.
+- **EEPROM:** total units consumed, meter ID, tariff, saved regularly so a power cut loses nothing.
+- **NAND flash:** months of usage history for the board to download.
+
 ## Explained
 
 ### Q1. How is memory classified? ⭐
@@ -91,42 +127,6 @@ Mask ROM is cheapest at very high volume; OTP suits medium volume when the code 
 | ==Speed for large writes== | Slow | Fast |
 | ==Size and cost== | Small, costlier per bit | Large, cheap per bit |
 | ==Typical use== | Settings, calibration data | Program memory, bulk data |
-
-## Analogy and real-life example
-
-### Analogy
-
-- **RAM** is a classroom whiteboard: fast to write and erase, but wiped clean at the end of the day (power off).
-- **Mask ROM** is a printed textbook: content fixed at the printing press.
-- **OTP** is writing in permanent ink: once only.
-- **EPROM** is a slate you must take outside and wash completely (UV erase).
-- **EEPROM** is a pencil diary: erase and rewrite any single word.
-- **Flash** is a pencil diary where you erase a whole page at a time, but much faster.
-
-### Real system: a smart electricity meter
-
-- **Flash:** the meter firmware, updatable by the electricity board.
-- **SRAM:** current voltage and current readings, calculations in progress.
-- **EEPROM:** total units consumed, meter ID, tariff, saved regularly so a power cut loses nothing.
-- **NAND flash:** months of usage history for the board to download.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Classification of memory in embedded systems
-  accDescr: Memory is divided into volatile RAM, which includes SRAM and DRAM, and non-volatile ROM types, which include mask ROM, PROM or OTP, EPROM, EEPROM and flash. NVRAM is battery-backed SRAM.
-  M[Memory] --> V[Volatile: RAM]
-  M --> N[Non-volatile: ROM family]
-  V --> S[SRAM]
-  V --> D[DRAM]
-  S --> NV[NVRAM: battery-backed]
-  N --> MR[Mask ROM]
-  N --> P[PROM / OTP]
-  N --> E[EPROM: UV erase]
-  N --> EE[EEPROM: byte erase]
-  N --> F[Flash: block erase]
-```
 
 ## Key points
 

@@ -29,6 +29,24 @@ Information security is the discipline that prevents these failures, notices the
 
 Information security is the protection of information and the systems that hold it from unauthorised access, use, disclosure, change or destruction, so that it stays confidential, correct and available.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Evolution of information security practice
+  accDescr: Security practice moved from physical protection of mainframes, to perimeter firewalls in the 1990s, to compliance in the 2000s, to defence in depth in the 2010s, and to zero trust and cloud security today.
+  A[Mainframe era: locked rooms, user accounts] --> B[1990s: perimeter firewalls, antivirus]
+  B --> C[2000s: compliance, audits, laws]
+  C --> D[2010s: defence in depth, monitoring]
+  D --> E[Today: zero trust, cloud, privacy laws]
+```
+
+## Analogy and real-life example
+
+**Analogy: a bank branch.** A branch does not protect money with one lock. It has a guard at the door (access control), a vault (encryption), CCTV (monitoring), a rule that two officers open the vault together (process), and insurance plus records at head office (recovery). Information security does the same for data: many layers, people and rules, not one product.
+
+**Real example: AIIMS New Delhi, November 2022.** Ransomware encrypted the hospital's e-Hospital servers and services ran on paper for more than a week. The data came back largely because some secondary database servers were untouched and were cut off from the network at once. Prevention failed; recovery planning worked.
+
 ## Explained
 
 ### Q1. What is information security? ⭐
@@ -99,24 +117,6 @@ Good security balances these three and is ==driven by business needs==: protect 
 
 > [!beyond] Beyond the syllabus
 > Security teams often describe their work with the NIST Cybersecurity Framework functions: Govern, Identify, Protect, Detect, Respond and Recover. It is a useful checklist when you join a company's security team.
-
-## Analogy and real-life example
-
-**Analogy: a bank branch.** A branch does not protect money with one lock. It has a guard at the door (access control), a vault (encryption), CCTV (monitoring), a rule that two officers open the vault together (process), and insurance plus records at head office (recovery). Information security does the same for data: many layers, people and rules, not one product.
-
-**Real example: AIIMS New Delhi, November 2022.** Ransomware encrypted the hospital's e-Hospital servers and services ran on paper for more than a week. The data came back largely because some secondary database servers were untouched and were cut off from the network at once. Prevention failed; recovery planning worked.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Evolution of information security practice
-  accDescr: Security practice moved from physical protection of mainframes, to perimeter firewalls in the 1990s, to compliance in the 2000s, to defence in depth in the 2010s, and to zero trust and cloud security today.
-  A[Mainframe era: locked rooms, user accounts] --> B[1990s: perimeter firewalls, antivirus]
-  B --> C[2000s: compliance, audits, laws]
-  C --> D[2010s: defence in depth, monitoring]
-  D --> E[Today: zero trust, cloud, privacy laws]
-```
 
 ## Key points
 

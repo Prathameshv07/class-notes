@@ -24,6 +24,32 @@ Embedded systems therefore test their own memory, usually at power-on, and prote
 
 Memory testing checks that RAM can store and return data correctly (data bus, address bus and device tests), while a checksum or CRC (Cyclic Redundancy Check), computed by modulo-2 division with a generator polynomial, detects whether the contents of ROM, flash or transmitted data have changed.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: CRC generation and checking
+  accDescr: The sender appends zeros to the data, divides by the generator using modulo-2 division, and appends the remainder as the CRC. The receiver divides the received block by the same generator; a zero remainder means no error and a non-zero remainder means an error.
+  D[Data + zeros] --> DIV[Modulo-2 divide by generator] --> R[Remainder = CRC]
+  R --> TX[Send data + CRC]
+  TX --> RX[Receiver divides by same generator]
+  RX --> OK[Remainder 0: no error]
+  RX --> ERR[Remainder not 0: error]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+A RAM test is like a teacher checking every desk in a classroom: put a book on each desk, then walk round to see that every book is still where it was put. A CRC is like the check digit on a bank account number or an ISBN: a small number calculated from all the other digits. If one digit is copied wrongly, the check digit no longer matches and the mistake is caught.
+
+### Real system: a card-swipe (POS) machine at power-on
+
+1. Tests its RAM with data-bus, address-bus and pattern tests.
+2. Computes the CRC of its firmware in flash and compares it with the CRC stored at the factory.
+3. If either fails, it shows an error and refuses transactions.
+4. Every message it then sends to the bank carries a CRC, so a corrupted message is rejected and sent again.
+
 ## Explained
 
 ### Q1. Why is memory tested in embedded systems?
@@ -96,32 +122,6 @@ Remainder (last 3 bits) = 001
 
 - ==**CRC is 001**==; transmitted block = 1101**001**.
 - ==**Check:**== 1101001 ÷ 1011 leaves remainder 000, so no error is detected.
-
-## Analogy and real-life example
-
-### Analogy
-
-A RAM test is like a teacher checking every desk in a classroom: put a book on each desk, then walk round to see that every book is still where it was put. A CRC is like the check digit on a bank account number or an ISBN: a small number calculated from all the other digits. If one digit is copied wrongly, the check digit no longer matches and the mistake is caught.
-
-### Real system: a card-swipe (POS) machine at power-on
-
-1. Tests its RAM with data-bus, address-bus and pattern tests.
-2. Computes the CRC of its firmware in flash and compares it with the CRC stored at the factory.
-3. If either fails, it shows an error and refuses transactions.
-4. Every message it then sends to the bank carries a CRC, so a corrupted message is rejected and sent again.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: CRC generation and checking
-  accDescr: The sender appends zeros to the data, divides by the generator using modulo-2 division, and appends the remainder as the CRC. The receiver divides the received block by the same generator; a zero remainder means no error and a non-zero remainder means an error.
-  D[Data + zeros] --> DIV[Modulo-2 divide by generator] --> R[Remainder = CRC]
-  R --> TX[Send data + CRC]
-  TX --> RX[Receiver divides by same generator]
-  RX --> OK[Remainder 0: no error]
-  RX --> ERR[Remainder not 0: error]
-```
 
 ## Key points
 

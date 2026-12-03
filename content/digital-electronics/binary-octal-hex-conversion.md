@@ -25,6 +25,32 @@ That is why programmers, debuggers, network tools and the 8051 datasheets you wi
 
 Since $8 = 2^3$ and $16 = 2^4$, one octal digit equals exactly 3 bits and one hex digit equals exactly 4 bits, so binary converts to octal or hex by grouping bits from the point, and back by replacing each digit with its bit group.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Conversion routes between bases
+  accDescr: Binary converts to octal by grouping bits in threes and to hexadecimal by grouping in fours. Octal and hex convert back to binary by expanding each digit. Octal and hex convert to each other through binary. Decimal connects to all of them by division or by weights.
+  B((Binary)) -- "group 3" --> O((Octal))
+  O -- "expand 3 bits" --> B
+  B -- "group 4" --> H((Hex))
+  H -- "expand 4 bits" --> B
+  D((Decimal)) -- "divide / multiply" --> B
+  B -- "weights" --> D
+```
+
+## Analogy and real-life example
+
+### Analogy: phone numbers in groups
+
+A mobile number 9876543210 is easy to misread, so we say it as 98765 43210. Grouping does not change the number, it only makes it easier to read and copy. Hex is binary read in groups of four; octal is binary read in groups of three. Same bits, friendlier form.
+
+### Real systems
+
+- **Linux file permissions (octal):** `chmod 755 run.sh`. Each octal digit is 3 bits: read, write, execute. 7 = 111 = `rwx` for the owner; 5 = 101 = `r-x` for group and others. So 755 = `rwxr-xr-x`.
+- **Memory and registers (hex):** in Keil µVision (Sem 4), the 8051's Port 1 lives at address `0x90` = 1001 0000. Writing `P1 = 0x0F;` (0000 1111) sets the lower four pins to 1 and the upper four to 0.
+- **MAC and IPv6 addresses (hex):** `3C:52:82:1A:9F:04`; each pair of hex digits is one byte.
+
 ## Explained
 
 ### Q1. Why are octal and hexadecimal so closely linked to binary? ⭐
@@ -172,32 +198,6 @@ $(BEE.8)_{16} = (5756.4)_8$
 **Decimal** (B = 11, E = 14):
 
 $11 \times 256 + 14 \times 16 + 14 \times 1 + 8 \times 16^{-1} = 2816 + 224 + 14 + 0.5 = (3054.5)_{10}$
-
-## Analogy and real-life example
-
-### Analogy: phone numbers in groups
-
-A mobile number 9876543210 is easy to misread, so we say it as 98765 43210. Grouping does not change the number, it only makes it easier to read and copy. Hex is binary read in groups of four; octal is binary read in groups of three. Same bits, friendlier form.
-
-### Real systems
-
-- **Linux file permissions (octal):** `chmod 755 run.sh`. Each octal digit is 3 bits: read, write, execute. 7 = 111 = `rwx` for the owner; 5 = 101 = `r-x` for group and others. So 755 = `rwxr-xr-x`.
-- **Memory and registers (hex):** in Keil µVision (Sem 4), the 8051's Port 1 lives at address `0x90` = 1001 0000. Writing `P1 = 0x0F;` (0000 1111) sets the lower four pins to 1 and the upper four to 0.
-- **MAC and IPv6 addresses (hex):** `3C:52:82:1A:9F:04`; each pair of hex digits is one byte.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Conversion routes between bases
-  accDescr: Binary converts to octal by grouping bits in threes and to hexadecimal by grouping in fours. Octal and hex convert back to binary by expanding each digit. Octal and hex convert to each other through binary. Decimal connects to all of them by division or by weights.
-  B((Binary)) -- "group 3" --> O((Octal))
-  O -- "expand 3 bits" --> B
-  B -- "group 4" --> H((Hex))
-  H -- "expand 4 bits" --> B
-  D((Decimal)) -- "divide / multiply" --> B
-  B -- "weights" --> D
-```
 
 ## Key points
 

@@ -23,6 +23,35 @@ Programming an embedded system is mostly about writing the right bits to these r
 
 Control and status registers (CSRs) are special registers through which the processor talks to a peripheral: it writes control registers to configure and start the peripheral, reads status registers (flags) to learn its state, and uses data registers to pass the actual data.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Processor and peripheral communicating through registers
+  accDescr: The processor writes the control register to configure and start the peripheral, reads the status register to check its flags, and reads or writes the data register to exchange data.
+  CPU[Processor] -- write --> C[Control register: mode, start/stop]
+  S[Status register: flags] -- read --> CPU
+  CPU <-- read / write --> D[Data register]
+  C --> P[Peripheral: timer, UART, ADC]
+  P --> S
+  P <--> D
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+A washing machine's front panel: the program knob and Start button are **control** (you set them); the "Door locked" and "Finished" lights are **status** (the machine sets them, you read them); the clothes inside are the **data**. You never reach inside the machine; you work only through the panel.
+
+### Real system: sending a byte over the serial port
+
+1. Write **SCON** (control) to choose 8-bit UART mode.
+2. Write the byte into **SBUF** (data register).
+3. Wait until **TI** in SCON (status flag) becomes 1: the byte has gone.
+4. Clear TI, then send the next byte.
+
+You will do exactly this in the serial communication practical.
+
 ## Explained
 
 ### Q1. What are control and status registers? ⭐
@@ -92,35 +121,6 @@ TF0 = 0;              // clear the status flag for next time
 ==Configure (control) → load data → start (control) → wait for flag (status) → clear flag.==
 
 Waiting in a loop for a flag is called **polling**. The alternative is to let the flag raise an **interrupt**, which you will meet with the interrupt map and the timer practicals.
-
-## Analogy and real-life example
-
-### Analogy
-
-A washing machine's front panel: the program knob and Start button are **control** (you set them); the "Door locked" and "Finished" lights are **status** (the machine sets them, you read them); the clothes inside are the **data**. You never reach inside the machine; you work only through the panel.
-
-### Real system: sending a byte over the serial port
-
-1. Write **SCON** (control) to choose 8-bit UART mode.
-2. Write the byte into **SBUF** (data register).
-3. Wait until **TI** in SCON (status flag) becomes 1: the byte has gone.
-4. Clear TI, then send the next byte.
-
-You will do exactly this in the serial communication practical.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Processor and peripheral communicating through registers
-  accDescr: The processor writes the control register to configure and start the peripheral, reads the status register to check its flags, and reads or writes the data register to exchange data.
-  CPU[Processor] -- write --> C[Control register: mode, start/stop]
-  S[Status register: flags] -- read --> CPU
-  CPU <-- read / write --> D[Data register]
-  C --> P[Peripheral: timer, UART, ADC]
-  P --> S
-  P <--> D
-```
 
 ## Key points
 

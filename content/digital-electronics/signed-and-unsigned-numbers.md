@@ -24,6 +24,42 @@ A circuit only has bits, with no "minus sign" key. So we must **agree** on how a
 
 An unsigned number uses all n bits for magnitude (range 0 to $2^n - 1$), while a signed number uses the MSB as a sign bit (0 for positive, 1 for negative) so it can represent both positive and negative values.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Ways to represent binary integers
+  accDescr: Binary integers are either unsigned, with all bits as magnitude, or signed, with the MSB as the sign bit. Signed numbers have three representations: sign-magnitude, 1's complement and 2's complement.
+  N[Binary integer, n bits] --> U["Unsigned: all n bits = magnitude, 0 to 2^n − 1"]
+  N --> S[Signed: MSB = sign bit]
+  S --> SM[Sign-magnitude]
+  S --> C1["1's complement"]
+  S --> C2["2's complement: used by all modern computers"]
+```
+
+## Analogy and real-life example
+
+### Analogy: a thermometer and a measuring tape
+
+A measuring tape starts at 0 and only goes up: it is **unsigned**. A thermometer has a 0 in the middle and goes both ways: it is **signed**. Both may have the same number of markings, but the thermometer spends half of them below zero, so it cannot go as high.
+
+### Real system: `uint8` and `int8` in NumPy
+
+Images are stored as `uint8` arrays (pixels 0–255). Small AI models on phones are often **quantized** to `int8` (−128 to 127) to save memory. Going past the range does not raise an error; the value **wraps around**:
+
+```python
+import numpy as np
+print(np.array([250], dtype=np.uint8) + np.uint8(10))   # 260 does not fit in 0–255
+print(np.array([127], dtype=np.int8) + np.int8(1))      # 128 does not fit in −128..127
+```
+
+```output
+[4]
+[-128]
+```
+
+260 wraps to 260 − 256 = 4. 127 + 1 wraps to −128. Brightening an image without converting it to a wider type first turns bright pixels dark for exactly this reason.
+
 ## Explained
 
 ### Q1. What is an unsigned number? ⭐
@@ -119,42 +155,6 @@ All n-bit systems have $2^n$ patterns. Signed systems spend half of them on nega
 |---|---|---|---|
 | +45 | 0 | 010 1101 | **0010 1101** |
 | −45 | 1 | 010 1101 | **1010 1101** |
-
-## Analogy and real-life example
-
-### Analogy: a thermometer and a measuring tape
-
-A measuring tape starts at 0 and only goes up: it is **unsigned**. A thermometer has a 0 in the middle and goes both ways: it is **signed**. Both may have the same number of markings, but the thermometer spends half of them below zero, so it cannot go as high.
-
-### Real system: `uint8` and `int8` in NumPy
-
-Images are stored as `uint8` arrays (pixels 0–255). Small AI models on phones are often **quantized** to `int8` (−128 to 127) to save memory. Going past the range does not raise an error; the value **wraps around**:
-
-```python
-import numpy as np
-print(np.array([250], dtype=np.uint8) + np.uint8(10))   # 260 does not fit in 0–255
-print(np.array([127], dtype=np.int8) + np.int8(1))      # 128 does not fit in −128..127
-```
-
-```output
-[4]
-[-128]
-```
-
-260 wraps to 260 − 256 = 4. 127 + 1 wraps to −128. Brightening an image without converting it to a wider type first turns bright pixels dark for exactly this reason.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Ways to represent binary integers
-  accDescr: Binary integers are either unsigned, with all bits as magnitude, or signed, with the MSB as the sign bit. Signed numbers have three representations: sign-magnitude, 1's complement and 2's complement.
-  N[Binary integer, n bits] --> U["Unsigned: all n bits = magnitude, 0 to 2^n − 1"]
-  N --> S[Signed: MSB = sign bit]
-  S --> SM[Sign-magnitude]
-  S --> C1["1's complement"]
-  S --> C2["2's complement: used by all modern computers"]
-```
 
 ## Key points
 

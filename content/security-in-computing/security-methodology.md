@@ -28,6 +28,26 @@ A security methodology is the plan that makes tools useful: what to protect, in 
 
 A security methodology is a planned, repeatable way of protecting an organisation, carried out as a security program that combines business processes and technical controls and keeps improving.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Steps of building a security program
+  accDescr: A security program moves through authority, framework, assessment, planning, action and maintenance, and maintenance loops back to assessment so the cycle repeats.
+  A[Authority] --> B[Framework]
+  B --> C[Assessment]
+  C --> D[Planning]
+  D --> E[Action]
+  E --> F[Maintenance]
+  F -->|repeat| C
+```
+
+## Analogy and real-life example
+
+**Analogy: a cricket team's preparation.** Buying the best bats (technology) does not win matches. A team needs a captain and selectors (authority), a game plan (framework), a study of the opponent (assessment), a batting order (planning), the match itself (action), and a review of the video afterwards (maintenance). Then it does it all again for the next series.
+
+**Real example: maker–checker in Indian banks.** When a bank clerk (maker) enters a large fund transfer, a second officer (checker) must approve it before it goes through. The rule is a business process; the core banking software enforces it as a technical control. Neither alone stops a dishonest or careless clerk.
+
 ## Explained
 
 ### Q1. What is a security methodology? ⭐
@@ -132,26 +152,6 @@ A good program has some of each. The AIIMS ransomware attack in 2022 showed a ga
 
 > [!beyond] Beyond the syllabus
 > In industry, organisations prove their program to customers through certification (ISO/IEC 27001) or audits (SOC 2). Indian banks follow RBI's cyber security framework, and government bodies follow CERT-In directions, such as reporting certain incidents within 6 hours.
-
-## Analogy and real-life example
-
-**Analogy: a cricket team's preparation.** Buying the best bats (technology) does not win matches. A team needs a captain and selectors (authority), a game plan (framework), a study of the opponent (assessment), a batting order (planning), the match itself (action), and a review of the video afterwards (maintenance). Then it does it all again for the next series.
-
-**Real example: maker–checker in Indian banks.** When a bank clerk (maker) enters a large fund transfer, a second officer (checker) must approve it before it goes through. The rule is a business process; the core banking software enforces it as a technical control. Neither alone stops a dishonest or careless clerk.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Steps of building a security program
-  accDescr: A security program moves through authority, framework, assessment, planning, action and maintenance, and maintenance loops back to assessment so the cycle repeats.
-  A[Authority] --> B[Framework]
-  B --> C[Assessment]
-  C --> D[Planning]
-  D --> E[Action]
-  E --> F[Maintenance]
-  F -->|repeat| C
-```
 
 ## Key points
 

@@ -23,6 +23,34 @@ Knowing **where** they are used, and **what job** each one does, lets you look a
 
 Embedded systems are used in almost every field, from consumer electronics to space, and each one serves one or more of six purposes: data collection, data communication, data processing, monitoring, control, and application-specific user interface.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Purposes of embedded systems
+  accDescr: Embedded systems serve six purposes: data collection, data communication, data processing, monitoring, control and application-specific user interface, each with an example.
+  ES[Purposes] --> A[Data collection: digital camera]
+  ES --> B[Data communication: router]
+  ES --> C[Data processing: hearing aid]
+  ES --> D[Monitoring: ECG machine]
+  ES --> E[Control: air conditioner]
+  ES --> F[User interface: TV remote]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+Think of a hospital. Different staff have different jobs: one takes your blood pressure (collects data), one carries reports to the doctor (communicates), the doctor reads them (processes), a nurse watches the monitor at night (monitors), and the drip is adjusted to keep levels steady (controls). The front desk is the interface. Embedded systems divide jobs the same way, and one device can do several of them.
+
+### Real system: a cold-storage truck carrying vaccines
+
+- **Data collection:** temperature sensors inside the container.
+- **Monitoring:** alarm if the temperature rises above 8 °C.
+- **Control:** the cooling unit switches on and off to hold 2–8 °C.
+- **Communication:** a GPS-GSM unit sends temperature and location to the depot.
+- **User interface:** a small display and buzzer for the driver.
+
 ## Explained
 
 ### Q1. Where are embedded systems used?
@@ -98,34 +126,6 @@ Example: a **cold-storage truck carrying vaccines**.
 - ==**Application-specific user interface:**== a small display and buzzer for the driver.
 
 One device, five purposes: most real embedded systems combine several.
-
-## Analogy and real-life example
-
-### Analogy
-
-Think of a hospital. Different staff have different jobs: one takes your blood pressure (collects data), one carries reports to the doctor (communicates), the doctor reads them (processes), a nurse watches the monitor at night (monitors), and the drip is adjusted to keep levels steady (controls). The front desk is the interface. Embedded systems divide jobs the same way, and one device can do several of them.
-
-### Real system: a cold-storage truck carrying vaccines
-
-- **Data collection:** temperature sensors inside the container.
-- **Monitoring:** alarm if the temperature rises above 8 °C.
-- **Control:** the cooling unit switches on and off to hold 2–8 °C.
-- **Communication:** a GPS-GSM unit sends temperature and location to the depot.
-- **User interface:** a small display and buzzer for the driver.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Purposes of embedded systems
-  accDescr: Embedded systems serve six purposes: data collection, data communication, data processing, monitoring, control and application-specific user interface, each with an example.
-  ES[Purposes] --> A[Data collection: digital camera]
-  ES --> B[Data communication: router]
-  ES --> C[Data processing: hearing aid]
-  ES --> D[Monitoring: ECG machine]
-  ES --> E[Control: air conditioner]
-  ES --> F[User interface: TV remote]
-```
 
 ## Key points
 

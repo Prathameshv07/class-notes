@@ -24,6 +24,30 @@ In the last lecture you went from any base **to** decimal. Today you go the othe
 
 To convert a decimal integer to base r, divide repeatedly by r and read the remainders from bottom to top; to convert a decimal fraction, multiply repeatedly by r and read the integer parts from top to bottom.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Decimal to other bases
+  accDescr: A decimal number is split into an integer part and a fraction part. The integer part is divided repeatedly by the base and the remainders are read bottom to top. The fraction part is multiplied repeatedly by the base and the integer parts are read top to bottom. The two results are joined with a point.
+  N[Decimal number] --> I[Integer part]
+  N --> F[Fraction part]
+  I --> D["Divide by r repeatedly; read remainders bottom to top"]
+  F --> M["Multiply by r repeatedly; read integer parts top to bottom"]
+  D --> R[Join with the point]
+  M --> R
+```
+
+## Analogy and real-life example
+
+### Analogy: making change
+
+You must pay ₹687 using only ₹256, ₹16 and ₹1 coins, using the biggest coins first. Two ₹256 coins (512) leave 175. Ten ₹16 coins (160) leave 15. Fifteen ₹1 coins finish it. The counts **2, 10, 15** are the hex digits **2, A, F**. Repeated division is just a careful way of counting coins of each size.
+
+### Real system: floating-point numbers in Python and NumPy
+
+A `float` in Python stores numbers in binary. Since 0.1 and 0.2 become endless binary fractions (like 0.3 in Q6), they are cut off after 52 binary places. The tiny error shows up in `0.1 + 0.2`. Data scientists meet this every day: never test floats with `==`; use `math.isclose()` or `numpy.isclose()` instead. Banking software avoids the problem by storing money in decimal formats (Python's `decimal` module) or in whole paise.
+
 ## Explained
 
 ### Q1. How do you convert a decimal integer to another base? ⭐
@@ -212,30 +236,6 @@ $$(43.375)_{10} = (101011.011)_2$$
 - ×16: **12**.0 → .C
 
 $$(250.75)_{10} = (11111010.11)_2 = (372.6)_8 = (FA.C)_{16}$$
-
-## Analogy and real-life example
-
-### Analogy: making change
-
-You must pay ₹687 using only ₹256, ₹16 and ₹1 coins, using the biggest coins first. Two ₹256 coins (512) leave 175. Ten ₹16 coins (160) leave 15. Fifteen ₹1 coins finish it. The counts **2, 10, 15** are the hex digits **2, A, F**. Repeated division is just a careful way of counting coins of each size.
-
-### Real system: floating-point numbers in Python and NumPy
-
-A `float` in Python stores numbers in binary. Since 0.1 and 0.2 become endless binary fractions (like 0.3 in Q6), they are cut off after 52 binary places. The tiny error shows up in `0.1 + 0.2`. Data scientists meet this every day: never test floats with `==`; use `math.isclose()` or `numpy.isclose()` instead. Banking software avoids the problem by storing money in decimal formats (Python's `decimal` module) or in whole paise.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Decimal to other bases
-  accDescr: A decimal number is split into an integer part and a fraction part. The integer part is divided repeatedly by the base and the remainders are read bottom to top. The fraction part is multiplied repeatedly by the base and the integer parts are read top to bottom. The two results are joined with a point.
-  N[Decimal number] --> I[Integer part]
-  N --> F[Fraction part]
-  I --> D["Divide by r repeatedly; read remainders bottom to top"]
-  F --> M["Multiply by r repeatedly; read integer parts top to bottom"]
-  D --> R[Join with the point]
-  M --> R
-```
 
 ## Key points
 

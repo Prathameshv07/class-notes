@@ -24,6 +24,31 @@ And when the chip itself lacks something, say a clock that keeps time when power
 
 A processor family is a group of chips sharing the same core and instruction set but differing in memory, peripherals and speed, so code moves easily between them; external peripherals are separate chips (RTC, EEPROM, ADC, LCD, port expander) added to a microcontroller to provide features it lacks.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Microcontroller with external peripherals
+  accDescr: An 8051-family microcontroller connects to an LCD and keypad through port pins, to an RTC and EEPROM over I2C, to an ADC through a port, to an 8255 port expander on the external bus, and to a PC through a MAX232 level converter.
+  MCU[8051-family MCU]
+  MCU -- port pins --> LCD[LCD + keypad]
+  MCU -- I2C --> RTC[RTC DS1307 / EEPROM 24C02]
+  MCU -- port --> ADC[ADC0804]
+  MCU -- external bus --> PPI[8255 port expander]
+  MCU -- UART --> MAX[MAX232 to PC]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+A processor family is like a car model line: the base, mid and top variants share the same engine design and controls, but differ in features. Learning to drive one means you can drive all. External peripherals are accessories you fit later: a music system, a reverse camera, roof carriers.
+
+### Real system: a school bell timer
+
+- **Microcontroller:** AT89S52, chosen over the AT89C51 for 8 KB flash and the watchdog timer.
+- **External peripherals:** a DS1307 RTC keeps the time even during power cuts; a 24C02 EEPROM stores the bell schedule; a 16×2 LCD and four keys let the office staff change times; a relay rings the bell.
+
 ## Explained
 
 ### Q1. What is a processor family? ⭐
@@ -81,31 +106,6 @@ Ask, in order:
 4. ==**Speed and power:**== fast enough, but low power if battery-run.
 5. ==**Cost and availability:**== price at your volume, and whether it will still be made in five years.
 6. ==**Tools:**== compiler, simulator and programmer support.
-
-## Analogy and real-life example
-
-### Analogy
-
-A processor family is like a car model line: the base, mid and top variants share the same engine design and controls, but differ in features. Learning to drive one means you can drive all. External peripherals are accessories you fit later: a music system, a reverse camera, roof carriers.
-
-### Real system: a school bell timer
-
-- **Microcontroller:** AT89S52, chosen over the AT89C51 for 8 KB flash and the watchdog timer.
-- **External peripherals:** a DS1307 RTC keeps the time even during power cuts; a 24C02 EEPROM stores the bell schedule; a 16×2 LCD and four keys let the office staff change times; a relay rings the bell.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Microcontroller with external peripherals
-  accDescr: An 8051-family microcontroller connects to an LCD and keypad through port pins, to an RTC and EEPROM over I2C, to an ADC through a port, to an 8255 port expander on the external bus, and to a PC through a MAX232 level converter.
-  MCU[8051-family MCU]
-  MCU -- port pins --> LCD[LCD + keypad]
-  MCU -- I2C --> RTC[RTC DS1307 / EEPROM 24C02]
-  MCU -- port --> ADC[ADC0804]
-  MCU -- external bus --> PPI[8255 port expander]
-  MCU -- UART --> MAX[MAX232 to PC]
-```
 
 ## Key points
 

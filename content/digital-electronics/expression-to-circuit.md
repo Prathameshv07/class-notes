@@ -23,6 +23,34 @@ These are exactly the skills Unit 3 needs, where every adder, multiplexer and de
 
 A logic circuit is drawn from a Boolean expression by giving each NOT, AND and OR operation its own gate in the order the expression is evaluated, and simplifying the expression first gives an equivalent circuit with fewer gates.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Majority circuit for three judges
+  accDescr: Inputs A, B and C feed three AND gates producing AB, BC and AC. The three AND outputs feed one OR gate, whose output Y is 1 when at least two judges say yes.
+  A[A] --> G1["AND: AB"]
+  B[B] --> G1
+  B --> G2["AND: BC"]
+  C[C] --> G2
+  A --> G3["AND: AC"]
+  C --> G3
+  G1 --> OR["OR"]
+  G2 --> OR
+  G3 --> OR
+  OR --> Y["Y = AB + BC + AC"]
+```
+
+## Analogy and real-life example
+
+### Analogy: a recipe card
+
+An expression is a recipe: "chop the onions (NOT), mix each group of ingredients (AND), then combine all the bowls (OR)". The circuit is the kitchen laid out in that order. Simplifying the recipe first ("you don't need to chop the onions twice") means fewer bowls and less washing up.
+
+### Real system: safety voting in trains and aircraft
+
+Critical systems often use **three** sensors or computers and act on the **majority** (two-out-of-three voting), so one faulty unit cannot cause a wrong decision. The voting logic is exactly $AB + BC + AC$ from Q8. Railway signalling and aircraft flight-control computers use this idea, called triple modular redundancy.
+
 ## Explained
 
 ### Q1. How do you draw a logic circuit from a Boolean expression? ⭐
@@ -132,34 +160,6 @@ So NOR(A, B) and NOR(C, D) feed a third NOR: **3 NOR gates** (IC 7402).
 > 2. Add three **AND** gates for AB, BC and AC, and one **OR** gate with three inputs (select the gate and set its input count in the properties panel).
 > 3. Wire them as in Q8 and click the inputs through all 8 combinations. The output lights for 011, 101, 110 and 111 only.
 > 4. Bonus: CircuitVerse can build a circuit from a truth table for you (look for **Combinational Analysis** in the menus). Enter the table from Q8 and compare its circuit with yours.
-
-## Analogy and real-life example
-
-### Analogy: a recipe card
-
-An expression is a recipe: "chop the onions (NOT), mix each group of ingredients (AND), then combine all the bowls (OR)". The circuit is the kitchen laid out in that order. Simplifying the recipe first ("you don't need to chop the onions twice") means fewer bowls and less washing up.
-
-### Real system: safety voting in trains and aircraft
-
-Critical systems often use **three** sensors or computers and act on the **majority** (two-out-of-three voting), so one faulty unit cannot cause a wrong decision. The voting logic is exactly $AB + BC + AC$ from Q8. Railway signalling and aircraft flight-control computers use this idea, called triple modular redundancy.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Majority circuit for three judges
-  accDescr: Inputs A, B and C feed three AND gates producing AB, BC and AC. The three AND outputs feed one OR gate, whose output Y is 1 when at least two judges say yes.
-  A[A] --> G1["AND: AB"]
-  B[B] --> G1
-  B --> G2["AND: BC"]
-  C[C] --> G2
-  A --> G3["AND: AC"]
-  C --> G3
-  G1 --> OR["OR"]
-  G2 --> OR
-  G3 --> OR
-  OR --> Y["Y = AB + BC + AC"]
-```
 
 ## Key points
 

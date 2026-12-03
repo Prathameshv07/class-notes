@@ -21,6 +21,29 @@ The rules are much simpler than decimal: there are only four cases to learn, com
 
 Binary addition and subtraction work column by column like decimal, except that 1 + 1 gives 0 with a carry of 1, and 0 − 1 gives 1 with a borrow of 1 from the next column.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: One column of binary addition
+  accDescr: Each column takes bit A, bit B and the carry in from the column on its right. It produces a sum bit, written in that column, and a carry out, which goes to the next column on the left.
+  A[Bit A] --> COL[Add one column]
+  B[Bit B] --> COL
+  CIN[Carry in from right] --> COL
+  COL --> S[Sum bit: written here]
+  COL --> COUT[Carry out: to next column on the left]
+```
+
+## Analogy and real-life example
+
+### Analogy: exchanging coins
+
+In decimal, when a column reaches 10 you carry 1 to the next column, like exchanging ten ₹1 coins for one ₹10 note. In binary, you exchange as soon as you have **two**: two ₹1 coins become one "₹2 coin", two of those become one "₹4 coin", and so on. A borrow is the reverse: breaking one bigger coin into two smaller ones.
+
+### Real system: the ALU in every processor
+
+The **Arithmetic Logic Unit (ALU)** is the part of a CPU that adds. When Python runs `a + b` on two integers, the CPU sends their binary forms to an adder circuit. It produces the sum and also sets flags such as **carry** and **zero**, which `if` statements later test. In Unit 3 you will design that adder from logic gates.
+
 ## Explained
 
 ### Q1. What are the rules of binary addition? ⭐
@@ -192,29 +215,6 @@ $(1101.101)_2 + (111.011)_2 = (10101.000)_2$
 
 > [!beyond] Beyond the syllabus
 > **Binary multiplication** is shift-and-add. Multiplying by $(10)_2$ shifts the number one place left, just as multiplying by 10 in decimal does. So $1011 \times 101 = 1011 \times 100 + 1011 \times 1 = 101100 + 1011 = 110111$ (11 × 5 = 55). Multiplier circuits in GPUs are large arrays of adders doing exactly this.
-
-## Analogy and real-life example
-
-### Analogy: exchanging coins
-
-In decimal, when a column reaches 10 you carry 1 to the next column, like exchanging ten ₹1 coins for one ₹10 note. In binary, you exchange as soon as you have **two**: two ₹1 coins become one "₹2 coin", two of those become one "₹4 coin", and so on. A borrow is the reverse: breaking one bigger coin into two smaller ones.
-
-### Real system: the ALU in every processor
-
-The **Arithmetic Logic Unit (ALU)** is the part of a CPU that adds. When Python runs `a + b` on two integers, the CPU sends their binary forms to an adder circuit. It produces the sum and also sets flags such as **carry** and **zero**, which `if` statements later test. In Unit 3 you will design that adder from logic gates.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: One column of binary addition
-  accDescr: Each column takes bit A, bit B and the carry in from the column on its right. It produces a sum bit, written in that column, and a carry out, which goes to the next column on the left.
-  A[Bit A] --> COL[Add one column]
-  B[Bit B] --> COL
-  CIN[Carry in from right] --> COL
-  COL --> S[Sum bit: written here]
-  COL --> COUT[Carry out: to next column on the left]
-```
 
 ## Key points
 

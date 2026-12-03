@@ -23,6 +23,35 @@ The washing machine is the classic example of an **application-specific embedded
 
 An application-specific embedded system is built for one particular application, such as a washing machine, whose microcontroller reads user inputs and sensors (water level, door lock, temperature, drum speed) and drives actuators (motor, valves, heater, pump, display) to run the wash cycle automatically.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Block diagram of a washing machine's embedded system
+  accDescr: Inputs from the keypad, water-level sensor, door switch, temperature sensor and speed sensor go to the microcontroller, which drives the motor, inlet valve, drain pump, heater, door lock and display.
+  K[Keypad / knob] --> MCU[Microcontroller + firmware]
+  L[Water-level sensor] --> MCU
+  D[Door switch] --> MCU
+  T[Temperature sensor] --> MCU
+  S[Speed / imbalance sensor] --> MCU
+  MCU --> M[Drum motor]
+  MCU --> V[Inlet valve]
+  MCU --> P[Drain pump]
+  MCU --> H[Heater]
+  MCU --> DL[Door lock]
+  MCU --> DS[Display, buzzer]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+A washing machine's controller is like a dhobi who follows the same careful routine every time: check the clothes, fill the tub, soak, scrub, rinse, wring. The dhobi watches the water and the clothes at every step and adjusts. The controller does the same with sensors instead of eyes and hands.
+
+### Real system: a front-loading machine
+
+A typical front loader uses a microcontroller that drives an inverter motor (variable speed), reads a pressure-type water-level sensor, a thermistor in the drum and a door-lock switch, and shows progress on a small display. Many recent models add Wi-Fi so the cycle can be started or watched from a phone app.
+
 ## Explained
 
 ### Q1. What is an application-specific embedded system? ⭐
@@ -98,35 +127,6 @@ Draw the block diagram shown in the **Diagram** section: inputs on the left, the
 - ==**Outputs:**== drum motor, inlet valve, drain pump, heater, door lock, display and buzzer.
 - ==**Working:**== fill, heat, wash, drain, rinse and spin, each stage ended by a sensor reading or a timer.
 - ==**Protection:**== the door stays locked, and faults (no water, imbalance) pause the cycle with an error code.
-
-## Analogy and real-life example
-
-### Analogy
-
-A washing machine's controller is like a dhobi who follows the same careful routine every time: check the clothes, fill the tub, soak, scrub, rinse, wring. The dhobi watches the water and the clothes at every step and adjusts. The controller does the same with sensors instead of eyes and hands.
-
-### Real system: a front-loading machine
-
-A typical front loader uses a microcontroller that drives an inverter motor (variable speed), reads a pressure-type water-level sensor, a thermistor in the drum and a door-lock switch, and shows progress on a small display. Many recent models add Wi-Fi so the cycle can be started or watched from a phone app.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Block diagram of a washing machine's embedded system
-  accDescr: Inputs from the keypad, water-level sensor, door switch, temperature sensor and speed sensor go to the microcontroller, which drives the motor, inlet valve, drain pump, heater, door lock and display.
-  K[Keypad / knob] --> MCU[Microcontroller + firmware]
-  L[Water-level sensor] --> MCU
-  D[Door switch] --> MCU
-  T[Temperature sensor] --> MCU
-  S[Speed / imbalance sensor] --> MCU
-  MCU --> M[Drum motor]
-  MCU --> V[Inlet valve]
-  MCU --> P[Drain pump]
-  MCU --> H[Heater]
-  MCU --> DL[Door lock]
-  MCU --> DS[Display, buzzer]
-```
 
 ## Key points
 

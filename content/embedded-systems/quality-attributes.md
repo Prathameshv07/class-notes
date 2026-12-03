@@ -25,6 +25,41 @@ The features were equal. The **quality attributes** were not. These are the prop
 
 Quality attributes are the non-functional requirements of an embedded system: operational attributes (response, throughput, reliability, maintainability, security, safety) matter while it runs, and non-operational attributes (testability and debuggability, evolvability, portability, time to prototype and market, per-unit and total cost) matter before and after.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Quality attributes of embedded systems
+  accDescr: Quality attributes are split into operational attributes, which are response, throughput, reliability, maintainability, security and safety, and non-operational attributes, which are testability and debuggability, evolvability, portability, time to prototype and market, and per-unit and total cost.
+  Q[Quality attributes] --> O[Operational]
+  Q --> N[Non-operational]
+  O --> O1[Response, Throughput]
+  O --> O2[Reliability, Maintainability]
+  O --> O3[Security, Safety]
+  N --> N1[Testability and debuggability]
+  N --> N2[Evolvability, Portability]
+  N --> N3[Time to prototype and market]
+  N --> N4[Per-unit and total cost]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+Think of a city bus service. Response is how quickly a bus comes after you reach the stop. Throughput is how many passengers it carries per hour. Reliability is how rarely buses break down; maintainability is how fast a broken bus is back on the road. Safety is that the doors don't open while moving. Two bus services on the same route can have very different quality.
+
+### Real system: a hospital patient monitor
+
+| Attribute | What it means here |
+|---|---|
+| Response | Alarm within a second if heart rate becomes dangerous |
+| Throughput | Several readings per second from each sensor |
+| Reliability | Runs for months without failure |
+| Maintainability | Faulty sensor module swapped in minutes |
+| Security | Patient data encrypted on the hospital network |
+| Safety | Electrically isolated from the patient |
+| Testability | Self-test at every power-on |
+
 ## Explained
 
 ### Q1. What are quality attributes, and how are they grouped? ⭐
@@ -90,41 +125,6 @@ $$\text{Availability} = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}} \times 100
 - Availability = 1000 / (1000 + 10) × 100 = 1000 / 1010 × 100 ≈ **99.0%**.
 
 The system is ==available about 99% of the time==.
-
-## Analogy and real-life example
-
-### Analogy
-
-Think of a city bus service. Response is how quickly a bus comes after you reach the stop. Throughput is how many passengers it carries per hour. Reliability is how rarely buses break down; maintainability is how fast a broken bus is back on the road. Safety is that the doors don't open while moving. Two bus services on the same route can have very different quality.
-
-### Real system: a hospital patient monitor
-
-| Attribute | What it means here |
-|---|---|
-| Response | Alarm within a second if heart rate becomes dangerous |
-| Throughput | Several readings per second from each sensor |
-| Reliability | Runs for months without failure |
-| Maintainability | Faulty sensor module swapped in minutes |
-| Security | Patient data encrypted on the hospital network |
-| Safety | Electrically isolated from the patient |
-| Testability | Self-test at every power-on |
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Quality attributes of embedded systems
-  accDescr: Quality attributes are split into operational attributes, which are response, throughput, reliability, maintainability, security and safety, and non-operational attributes, which are testability and debuggability, evolvability, portability, time to prototype and market, and per-unit and total cost.
-  Q[Quality attributes] --> O[Operational]
-  Q --> N[Non-operational]
-  O --> O1[Response, Throughput]
-  O --> O2[Reliability, Maintainability]
-  O --> O3[Security, Safety]
-  N --> N1[Testability and debuggability]
-  N --> N2[Evolvability, Portability]
-  N --> N3[Time to prototype and market]
-  N --> N4[Per-unit and total cost]
-```
 
 ## Key points
 

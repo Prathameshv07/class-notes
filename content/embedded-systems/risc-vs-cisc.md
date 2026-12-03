@@ -23,6 +23,33 @@ When you choose a processor for an embedded product, you are often choosing betw
 
 RISC (Reduced Instruction Set Computer) uses a small set of simple, fixed-length instructions that mostly run in one clock cycle, while CISC (Complex Instruction Set Computer) uses a large set of powerful, variable-length instructions that may take several cycles each.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: RISC versus CISC
+  accDescr: RISC uses few simple fixed-length instructions, load-store memory access and a hardwired control unit, as in ARM. CISC uses many complex variable-length instructions, direct memory operands and a microprogrammed control unit, as in x86 and the 8051.
+  R[RISC] --> R1[Few simple instructions]
+  R --> R2[Fixed length, 1 cycle]
+  R --> R3[Load/store, hardwired]
+  R --> R4[ARM, RISC-V, AVR]
+  C[CISC] --> C1[Many complex instructions]
+  C --> C2[Variable length, many cycles]
+  C --> C3[Memory operands, microprogrammed]
+  C --> C4[x86, 8051]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+CISC is like a restaurant menu with a "Thali" option: one order brings dal, sabzi, roti, rice and sweet. Short to order, but the kitchen takes time preparing it. RISC is like ordering each item separately: more orders to place, but each is simple and comes out fast, and several cooks can work on different items at once (pipelining).
+
+### Real system: phone vs desktop
+
+- **Smartphone:** ARM (RISC) processor. Simple, efficient instructions keep power use low, so the battery lasts a day without a fan.
+- **Desktop PC:** Intel/AMD x86 (CISC). Decades of software compatibility and high peak speed, with higher power use and a cooling fan.
+
 ## Explained
 
 ### Q1. What is an instruction set?
@@ -108,33 +135,6 @@ The CISC program is shorter, but its one instruction takes many cycles. Each RIS
 - ==**Fixed-length instructions**== are fetched and decoded in the same time every cycle.
 - ==**Most instructions take one cycle**==, so pipeline stages stay balanced.
 - ==**Only LOAD/STORE touch memory**==, so fewer instructions wait for memory in the middle of the pipeline.
-
-## Analogy and real-life example
-
-### Analogy
-
-CISC is like a restaurant menu with a "Thali" option: one order brings dal, sabzi, roti, rice and sweet. Short to order, but the kitchen takes time preparing it. RISC is like ordering each item separately: more orders to place, but each is simple and comes out fast, and several cooks can work on different items at once (pipelining).
-
-### Real system: phone vs desktop
-
-- **Smartphone:** ARM (RISC) processor. Simple, efficient instructions keep power use low, so the battery lasts a day without a fan.
-- **Desktop PC:** Intel/AMD x86 (CISC). Decades of software compatibility and high peak speed, with higher power use and a cooling fan.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: RISC versus CISC
-  accDescr: RISC uses few simple fixed-length instructions, load-store memory access and a hardwired control unit, as in ARM. CISC uses many complex variable-length instructions, direct memory operands and a microprogrammed control unit, as in x86 and the 8051.
-  R[RISC] --> R1[Few simple instructions]
-  R --> R2[Fixed length, 1 cycle]
-  R --> R3[Load/store, hardwired]
-  R --> R4[ARM, RISC-V, AVR]
-  C[CISC] --> C1[Many complex instructions]
-  C --> C2[Variable length, many cycles]
-  C --> C3[Memory operands, microprogrammed]
-  C --> C4[x86, 8051]
-```
 
 ## Key points
 

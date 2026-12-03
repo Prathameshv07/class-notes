@@ -27,6 +27,33 @@ Its partner **XNOR** gives 1 when the inputs are the **same**, which makes it a 
 
 The XOR (exclusive-OR) gate gives output 1 when its two inputs are different, $Y = A \oplus B = \overline{A}B + A\overline{B}$, and the XNOR gate gives output 1 when its inputs are the same, $Y = \overline{A \oplus B} = \overline{A}\,\overline{B} + AB$.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: XOR built from basic gates
+  accDescr: A and B are each inverted. One AND gate combines A bar with B, another combines A with B bar. An OR gate combines the two AND outputs, giving A XOR B.
+  A[A] --> NA[NOT: A bar]
+  B[B] --> NB[NOT: B bar]
+  NA --> AND1["AND: A bar · B"]
+  B --> AND1
+  A --> AND2["AND: A · B bar"]
+  NB --> AND2
+  AND1 --> OR["OR"]
+  AND2 --> OR
+  OR --> Y["Y = A ⊕ B"]
+```
+
+## Analogy and real-life example
+
+### Analogy: the staircase light
+
+Two-way switches at the bottom and top of a staircase make the light behave like XOR. Coming home, you flip the bottom switch and the light comes on (switches differ). Upstairs, you flip the top switch and it goes off (switches same again). Either person can change the light from either end.
+
+### Real system: parity in data transfer
+
+When a microcontroller sends a byte over a serial line (UART, which you meet with the 8051 in Sem 4), it can add a **parity bit**: the XOR of all 8 data bits. The receiver XORs the 8 bits it receives and compares with the parity bit. If one bit was flipped by electrical noise, the parity no longer matches, and the error is detected. ECC memory in servers uses many XORs in the same spirit to find and correct errors.
+
 ## Explained
 
 ### Q1. Explain the XOR gate with its expression and truth table. ⭐
@@ -130,33 +157,6 @@ That is why XOR is called an **odd function**, and why it is used to build **par
 > 2. Wire both inputs to both gates, and each gate to its own output.
 > 3. Click the inputs through 00, 01, 10, 11. The two outputs are always opposite: XOR lights for "different", XNOR for "same".
 > 4. Bonus: build the 4-NAND XOR from Q6 and check it matches the XOR gate.
-
-## Analogy and real-life example
-
-### Analogy: the staircase light
-
-Two-way switches at the bottom and top of a staircase make the light behave like XOR. Coming home, you flip the bottom switch and the light comes on (switches differ). Upstairs, you flip the top switch and it goes off (switches same again). Either person can change the light from either end.
-
-### Real system: parity in data transfer
-
-When a microcontroller sends a byte over a serial line (UART, which you meet with the 8051 in Sem 4), it can add a **parity bit**: the XOR of all 8 data bits. The receiver XORs the 8 bits it receives and compares with the parity bit. If one bit was flipped by electrical noise, the parity no longer matches, and the error is detected. ECC memory in servers uses many XORs in the same spirit to find and correct errors.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: XOR built from basic gates
-  accDescr: A and B are each inverted. One AND gate combines A bar with B, another combines A with B bar. An OR gate combines the two AND outputs, giving A XOR B.
-  A[A] --> NA[NOT: A bar]
-  B[B] --> NB[NOT: B bar]
-  NA --> AND1["AND: A bar · B"]
-  B --> AND1
-  A --> AND2["AND: A · B bar"]
-  NB --> AND2
-  AND1 --> OR["OR"]
-  AND2 --> OR
-  OR --> Y["Y = A ⊕ B"]
-```
 
 ## Key points
 

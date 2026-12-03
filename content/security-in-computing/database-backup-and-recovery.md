@@ -24,6 +24,25 @@ The AIIMS ransomware attack in 2022 was recovered because a copy of the database
 
 Database backup and recovery means regularly copying database data and logs to safe locations, and having a tested procedure to restore the database to a correct, recent state after failure, error or attack.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Weekly backup schedule and point-in-time recovery
+  accDescr: A full backup is taken on Sunday, incremental backups each following night, and transaction logs every 15 minutes. To recover from an error on Wednesday morning, restore Sunday's full backup, apply the Monday and Tuesday incrementals, then replay logs up to just before the error.
+  F[Sunday: full backup] --> I1[Monday: incremental]
+  I1 --> I2[Tuesday: incremental]
+  I2 --> L[Wednesday: log backups every 15 min]
+  L --> E[10:43 wrong DELETE]
+  E -.->|recover to 10:42| R[Restore full + incrementals + logs]
+```
+
+## Analogy and real-life example
+
+**Analogy: important certificates.** You keep your original mark sheets in a file at home, a scanned copy in your email, and a photocopy at a relative's house. If the house floods, you still have two copies. If you never checked that the scan is readable, you may discover too late that it is blurred. That is the 3-2-1 rule and restore testing.
+
+**Real example: banks and RBI.** Banks run their core banking databases with near-zero RPO, replicating to a disaster-recovery site and keeping backups. RBI guidelines expect banks to have tested business continuity and disaster recovery arrangements, because even a few hours of lost transactions would be unacceptable.
+
 ## Explained
 
 ### Q1. Why are database backups needed?
@@ -106,25 +125,6 @@ RPO decides **how often** to back up; RTO decides **how fast** recovery must be,
 
 > [!beyond] Beyond the syllabus
 > Critical systems also use **replication** to a standby database at another site (for example a disaster-recovery data centre in another city). Replication protects against site failure, but it also copies mistakes and ransomware damage instantly, so it complements backups and never replaces them.
-
-## Analogy and real-life example
-
-**Analogy: important certificates.** You keep your original mark sheets in a file at home, a scanned copy in your email, and a photocopy at a relative's house. If the house floods, you still have two copies. If you never checked that the scan is readable, you may discover too late that it is blurred. That is the 3-2-1 rule and restore testing.
-
-**Real example: banks and RBI.** Banks run their core banking databases with near-zero RPO, replicating to a disaster-recovery site and keeping backups. RBI guidelines expect banks to have tested business continuity and disaster recovery arrangements, because even a few hours of lost transactions would be unacceptable.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Weekly backup schedule and point-in-time recovery
-  accDescr: A full backup is taken on Sunday, incremental backups each following night, and transaction logs every 15 minutes. To recover from an error on Wednesday morning, restore Sunday's full backup, apply the Monday and Tuesday incrementals, then replay logs up to just before the error.
-  F[Sunday: full backup] --> I1[Monday: incremental]
-  I1 --> I2[Tuesday: incremental]
-  I2 --> L[Wednesday: log backups every 15 min]
-  L --> E[10:43 wrong DELETE]
-  E -.->|recover to 10:42| R[Restore full + incrementals + logs]
-```
 
 ## Key points
 

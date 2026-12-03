@@ -23,6 +23,39 @@ Writing your practical code as small drivers makes it shorter, easier to debug a
 
 A device driver is a piece of software that hides a hardware device's registers and details behind simple functions (initialise, read, write, handle interrupt), so that the application can use the device without knowing how it works inside; a timer driver does this for a hardware timer.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Layers of embedded software with device drivers
+  accDescr: The application calls driver functions such as lcd_print, uart_send and delay_ms. The device drivers read and write the hardware registers of the LCD, UART and timer.
+  APP[Application: what to do] --> DRV[Device drivers: LCD, UART, timer, ADC]
+  DRV --> REG[Control, status and data registers]
+  REG --> HW[Hardware devices]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+A device driver is like a hotel receptionist. Guests (the application) ask simple things: "a room", "a taxi", "a wake-up call at 6". The receptionist knows which form to fill, which phone number to call and whom to tell. Change the taxi company and the guests never notice; only the receptionist's method changes.
+
+### Real system: an 8051 temperature logger
+
+The application loop is short and readable:
+
+```text
+lcd_init(); uart_init(9600); timer0_init();
+while (1) {
+    t = adc_read(0);          // ADC driver
+    lcd_print_temp(t);        // LCD driver
+    uart_send_temp(t);        // UART driver
+    delay_ms(1000);           // timer driver
+}
+```
+
+All register work lives inside the four drivers.
+
 ## Explained
 
 ### Q1. What is a device driver? ⭐
@@ -70,39 +103,6 @@ Typical functions for the 8051:
 - ==A **tick ISR**== (Timer 0 interrupt) increments a counter every 1 ms or 50 ms, so the application can ask "how much time has passed?" without waiting.
 
 The application then writes `delay_ms(500);` and never touches TMOD or TF0 itself.
-
-## Analogy and real-life example
-
-### Analogy
-
-A device driver is like a hotel receptionist. Guests (the application) ask simple things: "a room", "a taxi", "a wake-up call at 6". The receptionist knows which form to fill, which phone number to call and whom to tell. Change the taxi company and the guests never notice; only the receptionist's method changes.
-
-### Real system: an 8051 temperature logger
-
-The application loop is short and readable:
-
-```text
-lcd_init(); uart_init(9600); timer0_init();
-while (1) {
-    t = adc_read(0);          // ADC driver
-    lcd_print_temp(t);        // LCD driver
-    uart_send_temp(t);        // UART driver
-    delay_ms(1000);           // timer driver
-}
-```
-
-All register work lives inside the four drivers.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Layers of embedded software with device drivers
-  accDescr: The application calls driver functions such as lcd_print, uart_send and delay_ms. The device drivers read and write the hardware registers of the LCD, UART and timer.
-  APP[Application: what to do] --> DRV[Device drivers: LCD, UART, timer, ADC]
-  DRV --> REG[Control, status and data registers]
-  REG --> HW[Hardware devices]
-```
 
 ## Key points
 

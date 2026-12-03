@@ -24,6 +24,29 @@ Using one type of gate everywhere makes chips cheaper to design and manufacture.
 
 NAND (NOT-AND) and NOR (NOT-OR) are called universal gates because any Boolean function, and therefore every other gate, can be built using only NAND gates or only NOR gates.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: OR gate built from three NAND gates
+  accDescr: Input A goes into NAND 1 with both inputs tied, giving A bar. Input B goes into NAND 2 the same way, giving B bar. NAND 3 combines A bar and B bar, giving A plus B.
+  A[A] --> N1["NAND 1 (inputs tied) = A bar"]
+  B[B] --> N2["NAND 2 (inputs tied) = B bar"]
+  N1 --> N3["NAND 3"]
+  N2 --> N3
+  N3 --> Y["Y = A + B"]
+```
+
+## Analogy and real-life example
+
+### Analogy: LEGO with one brick
+
+With enough identical LEGO bricks you can build almost any shape. You do not need special pieces; you only need more bricks and a plan. NAND is the one brick of digital design: more gates, but only one kind.
+
+### Real system: NAND flash in your phone
+
+The storage in phones, SSDs and pen drives is **NAND flash**. Its memory cells are connected in series strings, like the transistors inside a NAND gate, which packs them tightly and makes storage cheap. Inside processors, standard-cell libraries also rely heavily on NAND and NOR, because in CMOS technology they are smaller and faster than AND and OR (an AND gate is really a NAND plus an inverter).
+
 ## Explained
 
 ### Q1. Explain the NAND gate with its expression and truth table. ⭐
@@ -114,29 +137,6 @@ The XOR and XNOR circuits come in the next lecture.
 > 2. Wire A to both inputs of NAND 1, and B to both inputs of NAND 2. These two act as NOT gates.
 > 3. Wire the outputs of NAND 1 and NAND 2 into NAND 3, and NAND 3 to the output.
 > 4. Click the inputs through 00, 01, 10, 11. The output follows the OR truth table: you have built OR from NANDs.
-
-## Analogy and real-life example
-
-### Analogy: LEGO with one brick
-
-With enough identical LEGO bricks you can build almost any shape. You do not need special pieces; you only need more bricks and a plan. NAND is the one brick of digital design: more gates, but only one kind.
-
-### Real system: NAND flash in your phone
-
-The storage in phones, SSDs and pen drives is **NAND flash**. Its memory cells are connected in series strings, like the transistors inside a NAND gate, which packs them tightly and makes storage cheap. Inside processors, standard-cell libraries also rely heavily on NAND and NOR, because in CMOS technology they are smaller and faster than AND and OR (an AND gate is really a NAND plus an inverter).
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: OR gate built from three NAND gates
-  accDescr: Input A goes into NAND 1 with both inputs tied, giving A bar. Input B goes into NAND 2 the same way, giving B bar. NAND 3 combines A bar and B bar, giving A plus B.
-  A[A] --> N1["NAND 1 (inputs tied) = A bar"]
-  B[B] --> N2["NAND 2 (inputs tied) = B bar"]
-  N1 --> N3["NAND 3"]
-  N2 --> N3
-  N3 --> Y["Y = A + B"]
-```
 
 ## Key points
 

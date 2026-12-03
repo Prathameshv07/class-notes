@@ -24,6 +24,31 @@ Risk analysis answers this. It ranks problems by **how likely** they are and **h
 
 Risk analysis is the process of identifying assets, the threats and vulnerabilities that affect them, and the likelihood and impact of each, so that risks can be ranked and treated.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Risk analysis process
+  accDescr: Identify assets, then threats, then vulnerabilities. Estimate likelihood and impact, calculate and rank the risk, and choose one of four treatments: avoid, mitigate, transfer or accept. The process is repeated as things change.
+  A[Identify assets and values] --> B[Identify threats]
+  B --> C[Identify vulnerabilities]
+  C --> D[Estimate likelihood and impact]
+  D --> E[Calculate and rank risks]
+  E --> F{Treatment}
+  F --> G[Avoid]
+  F --> H[Mitigate]
+  F --> I[Transfer]
+  F --> J[Accept]
+  G & H & I & J --> K[Monitor and review]
+  K -->|repeat| A
+```
+
+## Analogy and real-life example
+
+**Analogy: travelling by train.** Before a long trip you think: theft of luggage (likely, medium loss), missing the train (possible, small loss), an accident (rare, huge loss). You chain your bag (mitigate), leave early (avoid), buy travel insurance (transfer), and accept that the train may run late (accept). That is risk analysis without the formulas.
+
+**Real example: banks.** Indian banks keep risk registers for cyber threats as part of their cyber security framework. A risk such as "phishing of customers" is rated high, so they spend on SMS warnings, transaction limits for new payees and fraud monitoring, while low risks are accepted and reviewed each year.
+
 ## Explained
 
 ### Q1. What is risk? ⭐
@@ -133,31 +158,6 @@ After ranking, each risk gets one of four treatments:
 
 > [!beyond] Beyond the syllabus
 > Organisations often follow published methods such as NIST SP 800-30 or ISO/IEC 27005 for risk assessment, so that results are consistent from year to year and can be audited.
-
-## Analogy and real-life example
-
-**Analogy: travelling by train.** Before a long trip you think: theft of luggage (likely, medium loss), missing the train (possible, small loss), an accident (rare, huge loss). You chain your bag (mitigate), leave early (avoid), buy travel insurance (transfer), and accept that the train may run late (accept). That is risk analysis without the formulas.
-
-**Real example: banks.** Indian banks keep risk registers for cyber threats as part of their cyber security framework. A risk such as "phishing of customers" is rated high, so they spend on SMS warnings, transaction limits for new payees and fraud monitoring, while low risks are accepted and reviewed each year.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Risk analysis process
-  accDescr: Identify assets, then threats, then vulnerabilities. Estimate likelihood and impact, calculate and rank the risk, and choose one of four treatments: avoid, mitigate, transfer or accept. The process is repeated as things change.
-  A[Identify assets and values] --> B[Identify threats]
-  B --> C[Identify vulnerabilities]
-  C --> D[Estimate likelihood and impact]
-  D --> E[Calculate and rank risks]
-  E --> F{Treatment}
-  F --> G[Avoid]
-  F --> H[Mitigate]
-  F --> I[Transfer]
-  F --> J[Accept]
-  G & H & I & J --> K[Monitor and review]
-  K -->|repeat| A
-```
 
 ## Key points
 

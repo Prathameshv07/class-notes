@@ -27,6 +27,26 @@ Logging in answers "who are you?". Authorization answers "what are you allowed t
 
 Authorization is the process of deciding what an authenticated user or system is allowed to access and do, based on rules set by the organisation.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Role-based authorization in a college system
+  accDescr: Users are assigned roles such as student, teacher and exam controller. Each role carries permissions such as view own marks, enter marks, or publish results. A user gets permissions only through the roles assigned to them.
+  U1[User: Riya] --> R1[Role: Student]
+  U2[User: Prof. Desai] --> R2[Role: Teacher]
+  U3[User: Mr. Kale] --> R3[Role: Exam controller]
+  R1 --> P1[View own marks]
+  R2 --> P2[Enter marks for own subjects]
+  R3 --> P3[Approve and publish results]
+```
+
+## Analogy and real-life example
+
+**Analogy: a hotel key card.** At check-in, the receptionist verifies your ID (authentication). Your key card then opens only your room, the gym and the pool, and only until check-out (authorization). Housekeeping cards open every room on one floor (a role). The manager's card opens everything. The lock does not care who you are; it checks what the card allows.
+
+**Real example: hospital records.** Under role-based access, a receptionist can see appointment details but not diagnoses, a nurse can see records of patients in her ward, and a doctor can see and update records of his own patients. Every access is logged, so misuse can be traced.
+
 ## Explained
 
 ### Q1. What is authorization? ⭐
@@ -132,26 +152,6 @@ Separation of duties: teachers enter, the exam controller publishes, and every c
 
 > [!beyond] Beyond the syllabus
 > Large companies manage access with Identity and Access Management (IAM) and Privileged Access Management (PAM) tools, which grant admin rights only for a limited time and record every privileged session.
-
-## Analogy and real-life example
-
-**Analogy: a hotel key card.** At check-in, the receptionist verifies your ID (authentication). Your key card then opens only your room, the gym and the pool, and only until check-out (authorization). Housekeeping cards open every room on one floor (a role). The manager's card opens everything. The lock does not care who you are; it checks what the card allows.
-
-**Real example: hospital records.** Under role-based access, a receptionist can see appointment details but not diagnoses, a nurse can see records of patients in her ward, and a doctor can see and update records of his own patients. Every access is logged, so misuse can be traced.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Role-based authorization in a college system
-  accDescr: Users are assigned roles such as student, teacher and exam controller. Each role carries permissions such as view own marks, enter marks, or publish results. A user gets permissions only through the roles assigned to them.
-  U1[User: Riya] --> R1[Role: Student]
-  U2[User: Prof. Desai] --> R2[Role: Teacher]
-  U3[User: Mr. Kale] --> R3[Role: Exam controller]
-  R1 --> P1[View own marks]
-  R2 --> P2[Enter marks for own subjects]
-  R3 --> P3[Approve and publish results]
-```
 
 ## Key points
 

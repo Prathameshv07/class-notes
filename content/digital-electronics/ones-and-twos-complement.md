@@ -23,6 +23,28 @@ Every computer, phone, microcontroller and GPU in use today stores signed intege
 
 The 1's complement of a binary number is formed by inverting every bit, and the 2's complement is the 1's complement plus 1; in 2's complement form, a negative number −N is stored as the 2's complement of N.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Finding the 1's and 2's complement of +45
+  accDescr: The 8-bit number 00101101, which is plus 45, is inverted to give the 1's complement 11010010. Adding 1 gives the 2's complement 11010011, which represents minus 45.
+  N["+45 = 0010 1101"] -- "invert every bit" --> C1["1's complement = 1101 0010"]
+  C1 -- "add 1" --> C2["2's complement = 1101 0011 = −45"]
+```
+
+## Analogy and real-life example
+
+### Analogy: the scooter odometer going backwards
+
+A 4-digit odometer reads 0000. Roll it back by one km and it shows 9999. Roll back five and it shows 9995. If we agree that numbers near 9999 mean "just below zero", then 9995 means −5, and adding works naturally: 9995 + 7 = 1 0002, and the odometer shows 0002, which is −5 + 7 = 2.
+
+2's complement is this odometer in binary. In 4 bits, one step back from 0000 is 1111 (−1), five steps back is 1011 (−5).
+
+### Real system: `-1` in Python and C
+
+In C on the 8051 (Sem 4), `signed char x = -1;` stores 1111 1111 (`0xFF`) in memory. Python shows this too: `(-1) & 0xFF` gives `255`, because it reveals the 8-bit 2's complement pattern of −1. Network checksums, CPU flags and audio samples (16-bit 2's complement in WAV files) all use the same idea.
+
 ## Explained
 
 ### Q1. What is the 1's complement of a binary number? ⭐
@@ -158,28 +180,6 @@ First, $+37 = 32 + 4 + 1 = 0010\,0101$.
 **Method 1 (negative MSB weight):** $-128 + 64 + 32 + 4 + 2 = -26$
 
 **Method 2 (complement again):** 2's complement of 1110 0110 = 0001 1010 = 26, so the value is **−26**.
-
-## Analogy and real-life example
-
-### Analogy: the scooter odometer going backwards
-
-A 4-digit odometer reads 0000. Roll it back by one km and it shows 9999. Roll back five and it shows 9995. If we agree that numbers near 9999 mean "just below zero", then 9995 means −5, and adding works naturally: 9995 + 7 = 1 0002, and the odometer shows 0002, which is −5 + 7 = 2.
-
-2's complement is this odometer in binary. In 4 bits, one step back from 0000 is 1111 (−1), five steps back is 1011 (−5).
-
-### Real system: `-1` in Python and C
-
-In C on the 8051 (Sem 4), `signed char x = -1;` stores 1111 1111 (`0xFF`) in memory. Python shows this too: `(-1) & 0xFF` gives `255`, because it reveals the 8-bit 2's complement pattern of −1. Network checksums, CPU flags and audio samples (16-bit 2's complement in WAV files) all use the same idea.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Finding the 1's and 2's complement of +45
-  accDescr: The 8-bit number 00101101, which is plus 45, is inverted to give the 1's complement 11010010. Adding 1 gives the 2's complement 11010011, which represents minus 45.
-  N["+45 = 0010 1101"] -- "invert every bit" --> C1["1's complement = 1101 0010"]
-  C1 -- "add 1" --> C2["2's complement = 1101 0011 = −45"]
-```
 
 ## Key points
 

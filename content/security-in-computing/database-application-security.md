@@ -28,6 +28,23 @@ The database itself was well protected. The hole was in the **application** that
 
 Database application security protects the way applications connect to and query a database, through least-privilege app accounts, safe credential storage, parameterised queries, input validation and controlled access paths, so the application cannot be used to misuse the data.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Three-tier database application with security controls
+  accDescr: The user's browser sends input to the application server, which validates it and uses parameterised queries over an encrypted connection with a least-privilege account to reach the database. Users never connect to the database directly.
+  U[Browser / mobile app] -->|HTTPS| A[Application server: input validation, user checks]
+  A -->|parameterised queries, TLS, least-privilege account| D[(Database)]
+  U -.->|no direct access| D
+```
+
+## Analogy and real-life example
+
+**Analogy: a bank teller.** Customers never walk into the vault; they hand a form to the teller (the application), who fetches only what the form asks for. A good teller reads the form as data. A careless teller who reads aloud whatever is written ("give me ₹500, and also open locker 12") and obeys every word is exactly what an injectable application does.
+
+**Real example: the "IDOR" leak pattern.** Many data leaks in Indian and global apps came from URLs like `.../report?id=1045`. Changing the number to 1046 showed someone else's report, because the application checked that the user was logged in but not whether the record was **theirs**. The database was fine; the application's authorization was missing.
+
 ## Explained
 
 ### Q1. What is database application security?
@@ -109,23 +126,6 @@ SELECT * FROM results WHERE roll_no = '' OR '1'='1';
 
 > [!beyond] Beyond the syllabus
 > Many developers use an ORM (Object-Relational Mapper) such as Django ORM or Hibernate, which builds parameterised queries automatically. Injection is still possible if developers bypass the ORM with raw SQL strings.
-
-## Analogy and real-life example
-
-**Analogy: a bank teller.** Customers never walk into the vault; they hand a form to the teller (the application), who fetches only what the form asks for. A good teller reads the form as data. A careless teller who reads aloud whatever is written ("give me ₹500, and also open locker 12") and obeys every word is exactly what an injectable application does.
-
-**Real example: the "IDOR" leak pattern.** Many data leaks in Indian and global apps came from URLs like `.../report?id=1045`. Changing the number to 1046 showed someone else's report, because the application checked that the user was logged in but not whether the record was **theirs**. The database was fine; the application's authorization was missing.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Three-tier database application with security controls
-  accDescr: The user's browser sends input to the application server, which validates it and uses parameterised queries over an encrypted connection with a least-privilege account to reach the database. Users never connect to the database directly.
-  U[Browser / mobile app] -->|HTTPS| A[Application server: input validation, user checks]
-  A -->|parameterised queries, TLS, least-privilege account| D[(Database)]
-  U -.->|no direct access| D
-```
 
 ## Key points
 

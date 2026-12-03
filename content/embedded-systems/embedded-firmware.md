@@ -23,6 +23,29 @@ That code is called **firmware**. Hardware decides what a device **can** do; fir
 
 Embedded firmware is the control program stored permanently in an embedded system's non-volatile memory (ROM or flash), written in assembly or Embedded C, that runs from power-on and makes the hardware perform its specific function.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: From firmware source code to a running device
+  accDescr: Embedded C or assembly source is compiled by a cross compiler into a HEX file, written into flash by a programmer or ISP cable, and then runs in the device from power-on. Updates can be sent later over the air.
+  SRC[Embedded C / assembly] --> CC[Cross compiler] --> HEX[HEX file]
+  HEX --> PRG[Programmer / ISP] --> FL[Flash in device] --> RUN[Runs from power-on]
+  OTA[OTA update] -.-> FL
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+A harmonium is hardware: keys, reeds and bellows. The same harmonium can play a bhajan or a film song; the **music sheet** decides which. Firmware is that music sheet for the hardware. Changing the sheet changes the music without changing the instrument.
+
+### Real system: a TV remote
+
+- **Hardware:** a small microcontroller, a keypad matrix, an infrared LED, a battery.
+- **Firmware (super loop):** sleep to save battery; wake when a key is pressed; find which key; send that key's code by blinking the IR LED; go back to sleep.
+- The same hardware becomes a remote for a different TV brand just by changing the code table in the firmware.
+
 ## Explained
 
 ### Q1. What is embedded firmware? ⭐
@@ -95,29 +118,6 @@ This is the shape of every 8051 program you wrote in the practicals: set-up code
 2. ==A **cross compiler** (e.g. Keil C51) converts it into machine code==, ==producing a **HEX file**==.
 3. ==A **device programmer** or **ISP**== (in-system programming) cable writes the HEX file into the chip's flash.
 4. **Updates:** the same flash can be rewritten later. Modern devices receive updates ==**over the air (OTA)**==, through Wi-Fi or mobile data, like your phone's system update.
-
-## Analogy and real-life example
-
-### Analogy
-
-A harmonium is hardware: keys, reeds and bellows. The same harmonium can play a bhajan or a film song; the **music sheet** decides which. Firmware is that music sheet for the hardware. Changing the sheet changes the music without changing the instrument.
-
-### Real system: a TV remote
-
-- **Hardware:** a small microcontroller, a keypad matrix, an infrared LED, a battery.
-- **Firmware (super loop):** sleep to save battery; wake when a key is pressed; find which key; send that key's code by blinking the IR LED; go back to sleep.
-- The same hardware becomes a remote for a different TV brand just by changing the code table in the firmware.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: From firmware source code to a running device
-  accDescr: Embedded C or assembly source is compiled by a cross compiler into a HEX file, written into flash by a programmer or ISP cable, and then runs in the device from power-on. Updates can be sent later over the air.
-  SRC[Embedded C / assembly] --> CC[Cross compiler] --> HEX[HEX file]
-  HEX --> PRG[Programmer / ISP] --> FL[Flash in device] --> RUN[Runs from power-on]
-  OTA[OTA update] -.-> FL
-```
 
 ## Key points
 

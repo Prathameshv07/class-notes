@@ -24,6 +24,32 @@ Both the laptop and the airbag controller contain a processor, memory and softwa
 
 An embedded system is a combination of hardware and firmware built into a larger product to do one specific job, usually under limits of time, power, size and cost; a general-purpose computer runs many different programs chosen by its user.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Block diagram of an embedded system
+  accDescr: Sensors give input to the processor, which runs firmware stored in memory and drives actuators as output. A communication interface connects the processor to other devices.
+  S[Input: sensors, keys] --> P[Processor + memory + firmware]
+  P --> A[Output: actuators, display]
+  P <--> C[Communication: UART, Wi-Fi]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+A general-purpose computer is like a hotel chef: you can order any dish, and the chef reads a new recipe for each order. An embedded system is like a pressure cooker's whistle valve or an electric rice cooker: it does one thing, does it the same way every time, and nobody has to instruct it.
+
+### Real system: the UPI soundbox
+
+- **Input:** a payment message arrives over its mobile network connection.
+- **Processing:** a small processor checks the message and picks the amount.
+- **Output:** the speaker announces "₹250 received".
+- **Constraints:** it runs all day on a small battery, must work in noisy, dusty shops, and must never miss a payment. The shopkeeper cannot install apps on it.
+
+That is a textbook embedded system.
+
 ## Explained
 
 ### Q1. What is an embedded system? ⭐
@@ -94,32 +120,6 @@ You will study each block in later lectures of this unit.
 
 - ==**Firmware:**== stored in ROM/flash, one fixed job, changed only by the maker (e.g. a firmware update).
 - ==**PC application software:**== installed and removed by the user, many different programs, runs through an operating system.
-
-## Analogy and real-life example
-
-### Analogy
-
-A general-purpose computer is like a hotel chef: you can order any dish, and the chef reads a new recipe for each order. An embedded system is like a pressure cooker's whistle valve or an electric rice cooker: it does one thing, does it the same way every time, and nobody has to instruct it.
-
-### Real system: the UPI soundbox
-
-- **Input:** a payment message arrives over its mobile network connection.
-- **Processing:** a small processor checks the message and picks the amount.
-- **Output:** the speaker announces "₹250 received".
-- **Constraints:** it runs all day on a small battery, must work in noisy, dusty shops, and must never miss a payment. The shopkeeper cannot install apps on it.
-
-That is a textbook embedded system.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Block diagram of an embedded system
-  accDescr: Sensors give input to the processor, which runs firmware stored in memory and drives actuators as output. A communication interface connects the processor to other devices.
-  S[Input: sensors, keys] --> P[Processor + memory + firmware]
-  P --> A[Output: actuators, display]
-  P <--> C[Communication: UART, Wi-Fi]
-```
 
 ## Key points
 

@@ -24,6 +24,37 @@ That idea, cheap programmable chips instead of custom circuits, is why a ₹300 
 
 Embedded systems grew from 1960s guidance computers through 4-bit and 8-bit chips to today's 32/64-bit systems-on-chip, and are classified by generation, by complexity (small, medium, large scale), by function (stand-alone, real-time, networked, mobile) and by how they are triggered.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Classification of embedded systems
+  accDescr: Embedded systems are classified in four ways. By generation into first to fourth. By complexity into small, medium and large scale. By function into stand-alone, real-time, networked and mobile. By behaviour into hard and soft real-time, and by triggering into event-triggered and time-triggered.
+  ES[Embedded systems] --> G[Generation]
+  ES --> C[Complexity]
+  ES --> F[Function]
+  ES --> B[Behaviour and triggering]
+  G --> G1[1st to 4th generation]
+  C --> C1[Small / Medium / Large scale]
+  F --> F1[Stand-alone / Real-time / Networked / Mobile]
+  B --> B1[Hard / Soft real-time]
+  B --> B2[Event / Time triggered]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+Think of vehicles. A bicycle, an autorickshaw and a goods train are all "transport", but you would never use a goods train to deliver one pizza. Classifying them by size, speed and purpose tells you which to use. Embedded systems are classified for the same reason: so that a TV remote gets a tiny 8-bit chip, and a satellite gets a powerful, fault-tolerant one.
+
+### Real system: a modern car
+
+A single car shows almost every class:
+- **Airbag controller:** hard real-time, event-triggered.
+- **Engine controller:** medium-scale, time-triggered (reads sensors many times a second).
+- **Power-window controller:** small-scale, stand-alone.
+- **Infotainment with maps:** large-scale, networked, soft real-time.
+
 ## Explained
 
 ### Q1. How did embedded systems develop over time?
@@ -109,37 +140,6 @@ This classification is by **triggering**: ==what makes the system act==.
 - ==**TV remote:**== small-scale, stand-alone, event-triggered (acts on a key press).
 - ==**Airbag controller:**== hard real-time, event-triggered (acts on a crash).
 - ==**Smart electricity meter:**== small-scale, networked, time-triggered (reads and reports at fixed intervals).
-
-## Analogy and real-life example
-
-### Analogy
-
-Think of vehicles. A bicycle, an autorickshaw and a goods train are all "transport", but you would never use a goods train to deliver one pizza. Classifying them by size, speed and purpose tells you which to use. Embedded systems are classified for the same reason: so that a TV remote gets a tiny 8-bit chip, and a satellite gets a powerful, fault-tolerant one.
-
-### Real system: a modern car
-
-A single car shows almost every class:
-- **Airbag controller:** hard real-time, event-triggered.
-- **Engine controller:** medium-scale, time-triggered (reads sensors many times a second).
-- **Power-window controller:** small-scale, stand-alone.
-- **Infotainment with maps:** large-scale, networked, soft real-time.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Classification of embedded systems
-  accDescr: Embedded systems are classified in four ways. By generation into first to fourth. By complexity into small, medium and large scale. By function into stand-alone, real-time, networked and mobile. By behaviour into hard and soft real-time, and by triggering into event-triggered and time-triggered.
-  ES[Embedded systems] --> G[Generation]
-  ES --> C[Complexity]
-  ES --> F[Function]
-  ES --> B[Behaviour and triggering]
-  G --> G1[1st to 4th generation]
-  C --> C1[Small / Medium / Large scale]
-  F --> F1[Stand-alone / Real-time / Networked / Mobile]
-  B --> B1[Hard / Soft real-time]
-  B --> B2[Event / Time triggered]
-```
 
 ## Key points
 

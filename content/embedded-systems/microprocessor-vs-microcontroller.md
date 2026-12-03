@@ -26,6 +26,37 @@ Choosing between these two is the first decision in almost every embedded design
 
 A microprocessor is only a CPU on a chip and needs external memory and I/O chips, while a microcontroller puts a CPU, memory, timers and I/O ports on a single chip, making it the usual heart of an embedded system.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Microprocessor system versus microcontroller
+  accDescr: A microprocessor system has a CPU chip connected by external buses to separate RAM, ROM, I/O and timer chips. A microcontroller has CPU, RAM, ROM, I/O and timers all inside one chip.
+  subgraph MP[Microprocessor system: many chips]
+    CPU1[CPU chip] --- RAM1[RAM chip]
+    CPU1 --- ROM1[ROM chip]
+    CPU1 --- IO1[I/O chip]
+    CPU1 --- T1[Timer chip]
+  end
+  subgraph MC[Microcontroller: one chip]
+    CPU2[CPU] --- RAM2[RAM]
+    CPU2 --- ROM2[ROM]
+    CPU2 --- IO2[I/O ports]
+    CPU2 --- T2[Timers]
+  end
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+A microprocessor is like hiring a skilled chef but having to buy the stove, fridge, utensils and gas connection separately. A microcontroller is like a food truck: kitchen, storage, stove and serving window all in one compact unit. The chef alone is more powerful, but the food truck is cheaper and ready to work anywhere.
+
+### Real system: a microwave oven vs a laptop
+
+- **Microwave oven:** a single microcontroller reads the keypad, runs the timer, drives the display and switches the magnetron. Total cost of the chip: a few dozen rupees.
+- **Laptop:** a microprocessor (Core i5) with separate RAM sticks, an SSD, a chipset and many controllers. Far more powerful, far more expensive, and it needs a cooling fan.
+
 ## Explained
 
 ### Q1. What is a microprocessor? ⭐
@@ -80,37 +111,6 @@ That is why the 8051 board you will use in practicals is so simple compared with
 
 > [!beyond] Beyond the syllabus
 > **Harvard vs von Neumann architecture.** A von Neumann processor keeps program and data in one shared memory, using one bus. A Harvard processor keeps them in separate memories with separate buses, so it can fetch an instruction and read data at the same time. The 8051 uses a Harvard-style design: separate program memory (ROM) and data memory (RAM). You will see this again in the 8051 architecture in Unit 3.
-
-## Analogy and real-life example
-
-### Analogy
-
-A microprocessor is like hiring a skilled chef but having to buy the stove, fridge, utensils and gas connection separately. A microcontroller is like a food truck: kitchen, storage, stove and serving window all in one compact unit. The chef alone is more powerful, but the food truck is cheaper and ready to work anywhere.
-
-### Real system: a microwave oven vs a laptop
-
-- **Microwave oven:** a single microcontroller reads the keypad, runs the timer, drives the display and switches the magnetron. Total cost of the chip: a few dozen rupees.
-- **Laptop:** a microprocessor (Core i5) with separate RAM sticks, an SSD, a chipset and many controllers. Far more powerful, far more expensive, and it needs a cooling fan.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Microprocessor system versus microcontroller
-  accDescr: A microprocessor system has a CPU chip connected by external buses to separate RAM, ROM, I/O and timer chips. A microcontroller has CPU, RAM, ROM, I/O and timers all inside one chip.
-  subgraph MP[Microprocessor system: many chips]
-    CPU1[CPU chip] --- RAM1[RAM chip]
-    CPU1 --- ROM1[ROM chip]
-    CPU1 --- IO1[I/O chip]
-    CPU1 --- T1[Timer chip]
-  end
-  subgraph MC[Microcontroller: one chip]
-    CPU2[CPU] --- RAM2[RAM]
-    CPU2 --- ROM2[ROM]
-    CPU2 --- IO2[I/O ports]
-    CPU2 --- T2[Timers]
-  end
-```
 
 ## Key points
 

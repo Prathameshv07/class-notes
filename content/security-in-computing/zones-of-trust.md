@@ -23,6 +23,23 @@ These devices do not deserve the same trust. A visitor's phone is not the princi
 
 Zones of trust divide a network into segments with different trust levels, and control and inspect all traffic that moves between them, so that a less-trusted zone cannot freely reach a more-trusted one.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Zones of trust in an organisation
+  accDescr: Traffic from the untrusted internet passes a firewall into the DMZ, which holds the public web server. A second firewall separates the DMZ from the internal zone of staff PCs, and a third control separates the internal zone from the restricted zone holding database and finance servers. Trust increases from left to right.
+  I[Internet: untrusted] -->|firewall| D[DMZ: web and mail servers]
+  D -->|firewall| N[Internal: staff PCs]
+  N -->|firewall / ACL| R[Restricted: database, finance, exams]
+```
+
+## Analogy and real-life example
+
+**Analogy: an airport.** The public area (anyone can enter) is the internet. The check-in hall (with tickets) is the DMZ. The area after security check is the internal zone. The cockpit and air traffic control are restricted zones. You cross each boundary only through a checkpoint, and each checkpoint is stricter than the last.
+
+**Real example: a bank branch network.** ATMs, the public website, staff PCs and the core banking servers are kept in separate zones. The website in the DMZ cannot talk directly to core banking; it must go through specific, tightly controlled services. Even if the website is attacked, account balances stay out of reach.
+
 ## Explained
 
 ### Q1. What is a zone of trust? ⭐
@@ -103,23 +120,6 @@ All boundaries are enforced by firewalls or ACLs, with default deny.
 
 > [!beyond] Beyond the syllabus
 > **Micro-segmentation** in data centres and clouds shrinks zones down to single applications or even single servers, each with its own rules. Together with identity checks on every request, this is the basis of zero trust networks.
-
-## Analogy and real-life example
-
-**Analogy: an airport.** The public area (anyone can enter) is the internet. The check-in hall (with tickets) is the DMZ. The area after security check is the internal zone. The cockpit and air traffic control are restricted zones. You cross each boundary only through a checkpoint, and each checkpoint is stricter than the last.
-
-**Real example: a bank branch network.** ATMs, the public website, staff PCs and the core banking servers are kept in separate zones. The website in the DMZ cannot talk directly to core banking; it must go through specific, tightly controlled services. Even if the website is attacked, account balances stay out of reach.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Zones of trust in an organisation
-  accDescr: Traffic from the untrusted internet passes a firewall into the DMZ, which holds the public web server. A second firewall separates the DMZ from the internal zone of staff PCs, and a third control separates the internal zone from the restricted zone holding database and finance servers. Trust increases from left to right.
-  I[Internet: untrusted] -->|firewall| D[DMZ: web and mail servers]
-  D -->|firewall| N[Internal: staff PCs]
-  N -->|firewall / ACL| R[Restricted: database, finance, exams]
-```
 
 ## Key points
 

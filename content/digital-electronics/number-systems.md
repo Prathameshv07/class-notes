@@ -24,6 +24,35 @@ Computers work in binary (only 0 and 1). Programmers read memory addresses and c
 
 A number system writes quantities using a fixed set of digits, where each digit's value depends on its position and on the base (radix), the number of distinct digits the system uses.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Converting hexadecimal 2AF to decimal
+  accDescr: Each digit of 2AF is multiplied by its positional weight, 2 times 256, A (10) times 16 and F (15) times 1, giving 512, 160 and 15, which add up to 687.
+  H["(2AF) base 16"] --> D2["2 × 16² = 512"]
+  H --> DA["A(10) × 16¹ = 160"]
+  H --> DF["F(15) × 16⁰ = 15"]
+  D2 --> S["512 + 160 + 15 = (687) base 10"]
+  DA --> S
+  DF --> S
+```
+
+## Analogy and real-life example
+
+### Analogy: the odometer
+
+A scooter's odometer has wheels with digits 0–9. When a wheel passes 9, it rolls back to 0 and pushes the next wheel up by one: 0009 becomes 0010.
+
+A **binary odometer** would have wheels with only 0 and 1. It rolls over after 1: 0001 becomes 0010. A **hex odometer** would roll over after F: 000F becomes 0010. Same machine, different number of digits per wheel. That number is the base.
+
+### Real systems
+
+- **Web colours:** `#FF9933` (saffron), `#138808` (India green) are hex.
+- **Linux permissions:** `chmod 755 script.sh` uses octal: each digit packs three permission bits (read, write, execute).
+- **Memory addresses:** Python shows object addresses like `0x7f3a2c` in hex. In Sem 4 Embedded Systems, the 8051's registers are written as `0x80`, `0xA0` and so on.
+- **Network cards:** a MAC address such as `3C:52:82:1A:9F:04` is six hex bytes.
+
 ## Explained
 
 ### Q1. What is a number system? ⭐
@@ -210,35 +239,6 @@ $(645)_8 = 6 \times 8^2 + 4 \times 8^1 + 5 \times 8^0 = 384 + 32 + 5 = (421)_{10
 
 > [!beyond] Beyond the syllabus
 > The positional decimal system with a symbol for zero was developed in India. Brahmagupta (628 CE) gave rules for calculating with zero, and the system reached Europe through Arab mathematicians, which is why the digits are called "Hindu-Arabic numerals". Binary, octal and hex are the same place-value idea with a different base.
-
-## Analogy and real-life example
-
-### Analogy: the odometer
-
-A scooter's odometer has wheels with digits 0–9. When a wheel passes 9, it rolls back to 0 and pushes the next wheel up by one: 0009 becomes 0010.
-
-A **binary odometer** would have wheels with only 0 and 1. It rolls over after 1: 0001 becomes 0010. A **hex odometer** would roll over after F: 000F becomes 0010. Same machine, different number of digits per wheel. That number is the base.
-
-### Real systems
-
-- **Web colours:** `#FF9933` (saffron), `#138808` (India green) are hex.
-- **Linux permissions:** `chmod 755 script.sh` uses octal: each digit packs three permission bits (read, write, execute).
-- **Memory addresses:** Python shows object addresses like `0x7f3a2c` in hex. In Sem 4 Embedded Systems, the 8051's registers are written as `0x80`, `0xA0` and so on.
-- **Network cards:** a MAC address such as `3C:52:82:1A:9F:04` is six hex bytes.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Converting hexadecimal 2AF to decimal
-  accDescr: Each digit of 2AF is multiplied by its positional weight, 2 times 256, A (10) times 16 and F (15) times 1, giving 512, 160 and 15, which add up to 687.
-  H["(2AF) base 16"] --> D2["2 × 16² = 512"]
-  H --> DA["A(10) × 16¹ = 160"]
-  H --> DF["F(15) × 16⁰ = 15"]
-  D2 --> S["512 + 160 + 15 = (687) base 10"]
-  DA --> S
-  DF --> S
-```
 
 ## Key points
 

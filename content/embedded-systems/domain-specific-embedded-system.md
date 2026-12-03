@@ -23,6 +23,40 @@ Pune and Bengaluru employ thousands of engineers who write software for exactly 
 
 A domain-specific embedded system is designed for a whole field of use, such as automotive, where many electronic control units (ECUs) for engine, brakes, safety, body and infotainment work together over in-vehicle networks such as CAN, LIN and MOST.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: ECUs in a car connected by in-vehicle networks
+  accDescr: A high-speed CAN bus connects the engine controller, ABS controller and airbag controller. A gateway links it to a LIN bus with door, window and seat modules, and to a MOST or Ethernet network for the infotainment unit.
+  subgraph CAN[High-speed CAN]
+    E[Engine ECU]
+    A[ABS / ESC ECU]
+    B[Airbag ECU]
+  end
+  subgraph LIN[LIN]
+    W[Window / door module]
+    S[Seat module]
+  end
+  G[Gateway / body control] --- CAN
+  G --- LIN
+  G --- I[Infotainment: MOST / Ethernet]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+A car is like a hospital. Each department (ECU) has its own specialists and equipment: emergency (airbags), cardiology (engine), physiotherapy (seats and windows). They work independently but share patient records over the hospital network (CAN bus). An emergency message always gets priority over a routine one, just as a brake message gets priority over a window message on CAN.
+
+### Real system: pressing the brake pedal
+
+1. The **brake pedal sensor** reports pressure to the **ABS/ESC controller**.
+2. If a wheel starts to lock, the ABS controller pulses the brake pressure many times a second.
+3. It sends a CAN message; the **engine controller** reduces engine torque.
+4. The **body control module** switches on the brake lights.
+5. The **instrument cluster** shows an ABS warning if something fails.
+
 ## Explained
 
 ### Q1. What is a domain-specific embedded system? ⭐
@@ -82,40 +116,6 @@ The automotive embedded industry has three kinds of players:
 
 > [!beyond] Beyond the syllabus
 > Car makers are moving from many small ECUs to a few powerful **zonal and central computers**, often called the **software-defined vehicle**. New features then arrive as over-the-air software updates, as in phones.
-
-## Analogy and real-life example
-
-### Analogy
-
-A car is like a hospital. Each department (ECU) has its own specialists and equipment: emergency (airbags), cardiology (engine), physiotherapy (seats and windows). They work independently but share patient records over the hospital network (CAN bus). An emergency message always gets priority over a routine one, just as a brake message gets priority over a window message on CAN.
-
-### Real system: pressing the brake pedal
-
-1. The **brake pedal sensor** reports pressure to the **ABS/ESC controller**.
-2. If a wheel starts to lock, the ABS controller pulses the brake pressure many times a second.
-3. It sends a CAN message; the **engine controller** reduces engine torque.
-4. The **body control module** switches on the brake lights.
-5. The **instrument cluster** shows an ABS warning if something fails.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: ECUs in a car connected by in-vehicle networks
-  accDescr: A high-speed CAN bus connects the engine controller, ABS controller and airbag controller. A gateway links it to a LIN bus with door, window and seat modules, and to a MOST or Ethernet network for the infotainment unit.
-  subgraph CAN[High-speed CAN]
-    E[Engine ECU]
-    A[ABS / ESC ECU]
-    B[Airbag ECU]
-  end
-  subgraph LIN[LIN]
-    W[Window / door module]
-    S[Seat module]
-  end
-  G[Gateway / body control] --- CAN
-  G --- LIN
-  G --- I[Infotainment: MOST / Ethernet]
-```
 
 ## Key points
 

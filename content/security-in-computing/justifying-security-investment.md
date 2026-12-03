@@ -22,6 +22,25 @@ If your only answer is "it is safer", you will not get the money. Security spend
 
 Justifying security investment means showing management, in business terms, that the benefit of a security control (losses avoided, efficiency gained, compliance met, new business enabled) is worth more than its cost.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Deciding whether a security control is justified
+  accDescr: Estimate the expected yearly loss before the control, estimate it after the control, subtract to get the loss avoided, and compare that with the yearly cost of the control. If the loss avoided is greater, the investment is justified.
+  A[ALE before control] --> C[Loss avoided = ALE before minus ALE after]
+  B[ALE after control] --> C
+  C --> D{Loss avoided greater than cost of control?}
+  D -->|Yes| E[Invest]
+  D -->|No| F[Cheaper control or accept risk]
+```
+
+## Analogy and real-life example
+
+**Analogy: a helmet and vehicle insurance.** You pay for a helmet and insurance every year even though you have never had an accident. You do it because the cost is small compared with the possible loss, and because the law requires it. Security investment follows the same logic, but the security team must show the numbers, because the "accident" is less visible.
+
+**Real example: digital payments.** Indian banks spend heavily on fraud detection and two-factor checks for UPI and cards. This spending is what lets them offer instant payments to crores of customers (business agility) while keeping fraud losses and RBI penalties low.
+
 ## Explained
 
 ### Q1. Why is security investment hard to justify? ⭐
@@ -122,25 +141,6 @@ Every rupee spent saves ₹2.50 more than it costs, so the investment is justifi
 
 > [!beyond] Beyond the syllabus
 > Large companies also use Total Cost of Ownership (TCO), which adds staff time, licences, training and maintenance over several years to the purchase price, and cyber-insurance, which transfers part of the financial risk.
-
-## Analogy and real-life example
-
-**Analogy: a helmet and vehicle insurance.** You pay for a helmet and insurance every year even though you have never had an accident. You do it because the cost is small compared with the possible loss, and because the law requires it. Security investment follows the same logic, but the security team must show the numbers, because the "accident" is less visible.
-
-**Real example: digital payments.** Indian banks spend heavily on fraud detection and two-factor checks for UPI and cards. This spending is what lets them offer instant payments to crores of customers (business agility) while keeping fraud losses and RBI penalties low.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Deciding whether a security control is justified
-  accDescr: Estimate the expected yearly loss before the control, estimate it after the control, subtract to get the loss avoided, and compare that with the yearly cost of the control. If the loss avoided is greater, the investment is justified.
-  A[ALE before control] --> C[Loss avoided = ALE before minus ALE after]
-  B[ALE after control] --> C
-  C --> D{Loss avoided greater than cost of control?}
-  D -->|Yes| E[Invest]
-  D -->|No| F[Cheaper control or accept risk]
-```
 
 ## Key points
 

@@ -25,6 +25,32 @@ A microcontroller alone may not suit all three. Company A should consider an **A
 
 An ASIC is a chip designed for one application, a PLD is a chip whose hardware logic can be programmed by the user, and COTS components are ready-made, commercially available parts used to build systems quickly.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Choosing between ASIC, PLD and COTS
+  accDescr: An ASIC suits very high volumes and lowest power but has high design cost. A PLD such as an FPGA suits custom fast logic that may change and low volumes. COTS components suit fast development and prototypes.
+  Q{Design need} --> A[Huge volume, lowest power: ASIC]
+  Q --> P[Custom fast logic, may change: PLD / FPGA]
+  Q --> C[Fast development, prototype: COTS]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+Building a house:
+- **ASIC** = a house designed by an architect for one family: perfect fit, expensive to design, cannot be changed easily.
+- **FPGA** = modular walls you can rearrange whenever you want: flexible, but each piece costs more.
+- **COTS** = buying ready-made furniture from a shop: quick and cheap, but you take what is available.
+
+### Real system: a smart-farm sensor start-up
+
+- **Version 1 (prototype):** a microcontroller board with COTS modules (soil-moisture sensor, GSM module, solar charger). Working in weeks.
+- **Version 2 (1,000 units):** same design on a custom board, still using COTS modules.
+- **Version 3 (10 lakh units):** the company may move the main circuits into an ASIC to cut cost and power per device.
+
 ## Explained
 
 ### Q1. What is an ASIC? ⭐
@@ -96,32 +122,6 @@ Examples:
 | ==Time to market== | Long (months) | Short (weeks) |
 
 ==Choose an **ASIC** for very high volumes with a fixed design== (fitness bands, phone chips). ==Choose an **FPGA** for low volumes, prototypes, or designs that may change== (radar, test equipment, ASIC prototyping).
-
-## Analogy and real-life example
-
-### Analogy
-
-Building a house:
-- **ASIC** = a house designed by an architect for one family: perfect fit, expensive to design, cannot be changed easily.
-- **FPGA** = modular walls you can rearrange whenever you want: flexible, but each piece costs more.
-- **COTS** = buying ready-made furniture from a shop: quick and cheap, but you take what is available.
-
-### Real system: a smart-farm sensor start-up
-
-- **Version 1 (prototype):** a microcontroller board with COTS modules (soil-moisture sensor, GSM module, solar charger). Working in weeks.
-- **Version 2 (1,000 units):** same design on a custom board, still using COTS modules.
-- **Version 3 (10 lakh units):** the company may move the main circuits into an ASIC to cut cost and power per device.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Choosing between ASIC, PLD and COTS
-  accDescr: An ASIC suits very high volumes and lowest power but has high design cost. A PLD such as an FPGA suits custom fast logic that may change and low volumes. COTS components suit fast development and prototypes.
-  Q{Design need} --> A[Huge volume, lowest power: ASIC]
-  Q --> P[Custom fast logic, may change: PLD / FPGA]
-  Q --> C[Fast development, prototype: COTS]
-```
 
 ## Key points
 

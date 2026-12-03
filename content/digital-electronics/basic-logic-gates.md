@@ -24,6 +24,33 @@ Every processor, phone and calculator is made of billions of gates. The three in
 
 A logic gate is an electronic circuit that takes one or more binary inputs and produces one binary output according to a fixed logical rule; the three basic gates are AND (1 only if all inputs are 1), OR (1 if any input is 1) and NOT (inverts the input).
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: The three basic gates and their rules
+  accDescr: The AND gate gives 1 only when all inputs are 1. The OR gate gives 1 when any input is 1. The NOT gate has one input and gives its opposite.
+  A1[A] --> AND["AND: Y = A·B, 1 only if all inputs are 1"]
+  B1[B] --> AND
+  A2[A] --> OR["OR: Y = A + B, 1 if any input is 1"]
+  B2[B] --> OR
+  A3[A] --> NOT["NOT: Y = A bar, gives the opposite"]
+```
+
+## Analogy and real-life example
+
+### Analogy: switches and a bulb
+
+- **AND = switches in series.** Two switches in a line with a bulb: current flows only if switch A **and** switch B are both on.
+- **OR = switches in parallel.** Two switches side by side: either one alone lights the bulb.
+- **NOT = a push-to-break switch.** The bulb is on when you are **not** pressing the button.
+
+### Real system: a lift door and a fire alarm
+
+- A lift moves only if **door closed AND weight within limit AND floor selected**: a 3-input AND.
+- A building's fire panel sounds the siren if **smoke detector 1 OR smoke detector 2 OR a manual call point** is triggered: a 3-input OR.
+- An automatic street light uses a light sensor and a NOT: light present (1) gives lamp off (0).
+
 ## Explained
 
 ### Q1. What is a logic gate? [2M]
@@ -134,33 +161,6 @@ Y is 1 when C = 1, or when A = 0 and B = 1.
 > 3. Drag wires from each input to the gate, and from the gate to the output.
 > 4. Click the inputs to switch them between 0 and 1. The output changes to 1 only when both are 1.
 > 5. Replace the AND gate with **OR** and **NOT** and check their truth tables the same way.
-
-## Analogy and real-life example
-
-### Analogy: switches and a bulb
-
-- **AND = switches in series.** Two switches in a line with a bulb: current flows only if switch A **and** switch B are both on.
-- **OR = switches in parallel.** Two switches side by side: either one alone lights the bulb.
-- **NOT = a push-to-break switch.** The bulb is on when you are **not** pressing the button.
-
-### Real system: a lift door and a fire alarm
-
-- A lift moves only if **door closed AND weight within limit AND floor selected**: a 3-input AND.
-- A building's fire panel sounds the siren if **smoke detector 1 OR smoke detector 2 OR a manual call point** is triggered: a 3-input OR.
-- An automatic street light uses a light sensor and a NOT: light present (1) gives lamp off (0).
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: The three basic gates and their rules
-  accDescr: The AND gate gives 1 only when all inputs are 1. The OR gate gives 1 when any input is 1. The NOT gate has one input and gives its opposite.
-  A1[A] --> AND["AND: Y = A·B, 1 only if all inputs are 1"]
-  B1[B] --> AND
-  A2[A] --> OR["OR: Y = A + B, 1 if any input is 1"]
-  B2[B] --> OR
-  A3[A] --> NOT["NOT: Y = A bar, gives the opposite"]
-```
 
 ## Key points
 

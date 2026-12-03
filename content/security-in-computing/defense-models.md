@@ -23,6 +23,28 @@ This happens again and again. The problem is not a bad firewall; it is a bad **m
 
 The lollipop model protects a network with a single hard outer perimeter and little inside it, while the onion model uses many layers of defence so that if one fails, others still protect the assets.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Lollipop model versus onion model
+  accDescr: In the lollipop model an attacker passes one perimeter firewall and reaches all assets directly. In the onion model the attacker must pass policies, physical security, perimeter, internal network, host and application layers before reaching the data.
+  subgraph L[Lollipop model]
+    direction LR
+    A1[Attacker] --> F1[Perimeter firewall] --> D1[All assets: soft inside]
+  end
+  subgraph O[Onion model]
+    direction LR
+    A2[Attacker] --> P[Policy and awareness] --> PH[Physical] --> PE[Perimeter] --> N[Internal network] --> H[Host] --> AP[Application] --> D2[Data]
+  end
+```
+
+## Analogy and real-life example
+
+**Analogy: a bank branch versus a lollipop.** A shop with one strong shutter and nothing inside is a lollipop: break the shutter and the cash counter is open. A bank branch is an onion: a guard at the door, CCTV, a counter with glass, a strong room with a time lock, a locker that needs two keys, and an alarm linked to the police. A thief who passes the guard still faces five more layers.
+
+**Real example: the AIIMS ransomware attack, 2022.** Once the malware was inside, it spread across many servers and computers, which suggests weak inner layers. What saved the data was one inner layer that held: secondary database servers that were not infected and were disconnected quickly. One working layer made recovery possible.
+
 ## Explained
 
 ### Q1. What is a defense model?
@@ -106,28 +128,6 @@ Example: an employee opens a phishing attachment, so malware is already inside t
 
 > [!beyond] Beyond the syllabus
 > Modern organisations go one step further with **zero trust**: no user or device is trusted just because it is inside the network. Every request is checked for identity, device health and permission, every time (NIST SP 800-207).
-
-## Analogy and real-life example
-
-**Analogy: a bank branch versus a lollipop.** A shop with one strong shutter and nothing inside is a lollipop: break the shutter and the cash counter is open. A bank branch is an onion: a guard at the door, CCTV, a counter with glass, a strong room with a time lock, a locker that needs two keys, and an alarm linked to the police. A thief who passes the guard still faces five more layers.
-
-**Real example: the AIIMS ransomware attack, 2022.** Once the malware was inside, it spread across many servers and computers, which suggests weak inner layers. What saved the data was one inner layer that held: secondary database servers that were not infected and were disconnected quickly. One working layer made recovery possible.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Lollipop model versus onion model
-  accDescr: In the lollipop model an attacker passes one perimeter firewall and reaches all assets directly. In the onion model the attacker must pass policies, physical security, perimeter, internal network, host and application layers before reaching the data.
-  subgraph L[Lollipop model]
-    direction LR
-    A1[Attacker] --> F1[Perimeter firewall] --> D1[All assets: soft inside]
-  end
-  subgraph O[Onion model]
-    direction LR
-    A2[Attacker] --> P[Policy and awareness] --> PH[Physical] --> PE[Perimeter] --> N[Internal network] --> H[Host] --> AP[Application] --> D2[Data]
-  end
-```
 
 ## Key points
 

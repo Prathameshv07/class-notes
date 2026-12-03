@@ -23,6 +23,29 @@ This lecture lists the laws. The next two lectures use them to simplify expressi
 
 Boolean algebra is the algebra of variables that take only the values 0 and 1, using the operations AND (·), OR (+) and NOT (‾), and its laws let us rewrite and simplify logic expressions without changing their truth tables.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Groups of Boolean laws
+  accDescr: Boolean laws fall into basic laws (identity, null, idempotent, complement, involution), structural laws (commutative, associative, distributive), absorption laws, and De Morgan's theorem, all linked by the principle of duality.
+  L[Boolean algebra laws] --> B1["Basic: identity, null, idempotent, complement, involution"]
+  L --> B2["Structural: commutative, associative, distributive"]
+  L --> B3["Absorption: A + AB = A, A + A bar B = A + B"]
+  L --> B4["De Morgan's theorem (later lecture)"]
+  L --> D["Duality: swap + with · and 0 with 1"]
+```
+
+## Analogy and real-life example
+
+### Analogy: an online shopping filter
+
+Search for "phones under ₹15,000" (A) AND "phones under ₹15,000 OR 5G" (A + B). Every phone in the first list is already in the second, so the combined filter is just "under ₹15,000". That is absorption: $A(A + B) = A$.
+
+### Real system: chip design software
+
+Engineers describe a chip in a hardware language such as Verilog. A **logic synthesis** tool then applies Boolean laws automatically to reduce millions of gates before the chip is made. The rules it uses are the same identities in this note.
+
 ## Explained
 
 ### Q1. What is Boolean algebra? [2M]
@@ -113,29 +136,6 @@ The last two columns match in every row, so the identity is true.
 
 > [!beyond] Beyond the syllabus
 > Boolean algebra is used far outside circuits. Every `if` condition in Python, every SQL `WHERE` clause and every search filter ("price under ₹500 AND rating above 4") is a Boolean expression. Compilers and database query optimisers apply these same laws to make conditions run faster.
-
-## Analogy and real-life example
-
-### Analogy: an online shopping filter
-
-Search for "phones under ₹15,000" (A) AND "phones under ₹15,000 OR 5G" (A + B). Every phone in the first list is already in the second, so the combined filter is just "under ₹15,000". That is absorption: $A(A + B) = A$.
-
-### Real system: chip design software
-
-Engineers describe a chip in a hardware language such as Verilog. A **logic synthesis** tool then applies Boolean laws automatically to reduce millions of gates before the chip is made. The rules it uses are the same identities in this note.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Groups of Boolean laws
-  accDescr: Boolean laws fall into basic laws (identity, null, idempotent, complement, involution), structural laws (commutative, associative, distributive), absorption laws, and De Morgan's theorem, all linked by the principle of duality.
-  L[Boolean algebra laws] --> B1["Basic: identity, null, idempotent, complement, involution"]
-  L --> B2["Structural: commutative, associative, distributive"]
-  L --> B3["Absorption: A + AB = A, A + A bar B = A + B"]
-  L --> B4["De Morgan's theorem (later lecture)"]
-  L --> D["Duality: swap + with · and 0 with 1"]
-```
 
 ## Key points
 

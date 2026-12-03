@@ -26,6 +26,24 @@ These are three different failures, needing three different defences. Every secu
 
 The CIA triad is the three core goals of information security: Confidentiality (only authorised people can see data), Integrity (data is accurate and changed only by authorised means) and Availability (data and systems work when needed).
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: The CIA triad
+  accDescr: Information security sits at the centre of three goals: confidentiality, protected by encryption and access control; integrity, protected by hashes, signatures and audit logs; and availability, protected by backups, redundancy and anti-DDoS measures.
+  IS((Information security))
+  IS --- C[Confidentiality: encryption, access control]
+  IS --- I[Integrity: hashes, signatures, audit logs]
+  IS --- A[Availability: backups, redundancy, anti-DDoS]
+```
+
+## Analogy and real-life example
+
+**Analogy: a sealed exam paper.** The university sends question papers to colleges. **Confidentiality:** the packet is sealed and nobody sees the paper before the exam. **Integrity:** the seal proves nobody swapped or changed the questions. **Availability:** the packet reaches every centre on time on exam day. A leak, a wrong paper or a late paper are each a different failure.
+
+**Real example: UPI.** Your UPI PIN is never shown to the merchant (confidentiality). The amount and recipient are protected so they cannot be altered in transit (integrity). The system must work at any hour for crores of transactions a day (availability). If any one fails, people stop trusting digital payments.
+
 ## Explained
 
 ### Q1. What is the CIA triad? ⭐
@@ -117,24 +135,6 @@ When you analyse an incident, ask: was data disclosed, altered or destroyed?
 
 > [!beyond] Beyond the syllabus
 > The Parkerian hexad extends CIA to six elements by adding possession (control), authenticity and utility. For example, an encrypted backup whose key is lost still has confidentiality and integrity, but no utility.
-
-## Analogy and real-life example
-
-**Analogy: a sealed exam paper.** The university sends question papers to colleges. **Confidentiality:** the packet is sealed and nobody sees the paper before the exam. **Integrity:** the seal proves nobody swapped or changed the questions. **Availability:** the packet reaches every centre on time on exam day. A leak, a wrong paper or a late paper are each a different failure.
-
-**Real example: UPI.** Your UPI PIN is never shown to the merchant (confidentiality). The amount and recipient are protected so they cannot be altered in transit (integrity). The system must work at any hour for crores of transactions a day (availability). If any one fails, people stop trusting digital payments.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: The CIA triad
-  accDescr: Information security sits at the centre of three goals: confidentiality, protected by encryption and access control; integrity, protected by hashes, signatures and audit logs; and availability, protected by backups, redundancy and anti-DDoS measures.
-  IS((Information security))
-  IS --- C[Confidentiality: encryption, access control]
-  IS --- I[Integrity: hashes, signatures, audit logs]
-  IS --- A[Availability: backups, redundancy, anti-DDoS]
-```
 
 ## Key points
 

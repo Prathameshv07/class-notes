@@ -25,6 +25,23 @@ We need a trusted third party that vouches: "this public key belongs to this ban
 
 Public Key Infrastructure (PKI) is the system of certificate authorities, digital certificates, policies and procedures that binds public keys to verified identities, so that people and systems can trust whose key they are using.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: PKI chain of trust
+  accDescr: A root CA, trusted by the browser, signs an intermediate CA certificate. The intermediate CA signs the bank website's certificate. The browser verifies each signature up the chain to the root before trusting the website's public key.
+  R[Root CA: in browser trust store] -->|signs| I[Intermediate CA]
+  I -->|signs| W[Website certificate: www.examplebank.in + public key]
+  B[Browser] -->|verifies chain up to root| W
+```
+
+## Analogy and real-life example
+
+**Analogy: a passport.** You trust a stranger's passport not because you know the person, but because you trust the government that issued it. The passport office (RA) checks documents, the government (CA) issues and stamps it, the passport has an expiry date, and a lost passport is reported and cancelled (revocation). Immigration officers check the stamp against known government seals (root certificates).
+
+**Real example: HTTPS on a bank website.** When you open your bank's site, it sends its certificate. Your browser checks that a trusted CA signed it, that the name matches the address bar, that it has not expired, and that it is not revoked. Only then does it show the padlock and use the bank's public key to set up the encrypted session.
+
 ## Explained
 
 ### Q1. What is PKI and why is it needed? ⭐
@@ -116,23 +133,6 @@ Without these checks, an attacker on fake Wi-Fi could send his own key and read 
 
 > [!beyond] Beyond the syllabus
 > Certificate Transparency logs publicly record every website certificate a CA issues, so wrongly issued certificates can be spotted quickly. Browsers today require it for trusted website certificates.
-
-## Analogy and real-life example
-
-**Analogy: a passport.** You trust a stranger's passport not because you know the person, but because you trust the government that issued it. The passport office (RA) checks documents, the government (CA) issues and stamps it, the passport has an expiry date, and a lost passport is reported and cancelled (revocation). Immigration officers check the stamp against known government seals (root certificates).
-
-**Real example: HTTPS on a bank website.** When you open your bank's site, it sends its certificate. Your browser checks that a trusted CA signed it, that the name matches the address bar, that it has not expired, and that it is not revoked. Only then does it show the padlock and use the bank's public key to set up the encrypted session.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: PKI chain of trust
-  accDescr: A root CA, trusted by the browser, signs an intermediate CA certificate. The intermediate CA signs the bank website's certificate. The browser verifies each signature up the chain to the root before trusting the website's public key.
-  R[Root CA: in browser trust store] -->|signs| I[Intermediate CA]
-  I -->|signs| W[Website certificate: www.examplebank.in + public key]
-  B[Browser] -->|verifies chain up to root| W
-```
 
 ## Key points
 

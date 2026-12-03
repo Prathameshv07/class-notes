@@ -24,6 +24,23 @@ Neither case involved hacking a server. Data sitting **at rest**, on disks, file
 
 Storage security protects data at rest, on disks, storage networks, backups and cloud storage, through access control, encryption, isolation, backup and secure disposal, so that stored data stays confidential, intact and available.
 
+## Diagram
+
+```mermaid
+flowchart LR
+  accTitle: Evolution of storage and its security focus
+  accDescr: Storage moved from direct-attached disks protected mainly by physical security, to network-attached storage protected by file permissions, to storage area networks protected by zoning and LUN masking, to cloud storage protected by identity, encryption and correct configuration.
+  A[DAS: physical security] --> B[NAS: file permissions]
+  B --> C[SAN: zoning, LUN masking]
+  C --> D[Cloud: identity, encryption, configuration]
+```
+
+## Analogy and real-life example
+
+**Analogy: a bank's locker room.** Lockers are inside a strong room (physical security), each customer's key opens only their locker (access control), the bank keeps a register of every visit (logging), and old lockers are emptied and re-keyed before reuse (secure disposal). Storage security applies the same habits to data.
+
+**Real example: the AIIMS ransomware attack, 2022.** The ransomware encrypted the primary and first backup servers because they were reachable from the infected network. Data was recovered from secondary servers that were not infected and were quickly disconnected. An offline or immutable backup is exactly the control that turns a disaster into an inconvenience.
+
 ## Explained
 
 ### Q1. What is storage security? ⭐
@@ -107,23 +124,6 @@ Together they ensure each server sees only its own storage.
 
 > [!beyond] Beyond the syllabus
 > In the cloud, security follows the **shared responsibility model**: the provider secures the physical disks and data centres, but the customer is responsible for who can access the data and how it is configured. Most cloud storage leaks are configuration mistakes by the customer.
-
-## Analogy and real-life example
-
-**Analogy: a bank's locker room.** Lockers are inside a strong room (physical security), each customer's key opens only their locker (access control), the bank keeps a register of every visit (logging), and old lockers are emptied and re-keyed before reuse (secure disposal). Storage security applies the same habits to data.
-
-**Real example: the AIIMS ransomware attack, 2022.** The ransomware encrypted the primary and first backup servers because they were reachable from the infected network. Data was recovered from secondary servers that were not infected and were quickly disconnected. An offline or immutable backup is exactly the control that turns a disaster into an inconvenience.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Evolution of storage and its security focus
-  accDescr: Storage moved from direct-attached disks protected mainly by physical security, to network-attached storage protected by file permissions, to storage area networks protected by zoning and LUN masking, to cloud storage protected by identity, encryption and correct configuration.
-  A[DAS: physical security] --> B[NAS: file permissions]
-  B --> C[SAN: zoning, LUN masking]
-  C --> D[Cloud: identity, encryption, configuration]
-```
 
 ## Key points
 

@@ -25,6 +25,36 @@ None of these is just "a small computer". Each is shaped by a set of **character
 
 Embedded systems are application- and domain-specific, reactive and real-time, able to work in harsh environments, often distributed, small and light, and designed for low power consumption.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Characteristics of embedded systems
+  accDescr: Six characteristics of embedded systems: application and domain specific, reactive and real-time, operates in harsh environments, distributed, small size and weight, and power concerns.
+  ES[Embedded system characteristics] --> A[Application and domain specific]
+  ES --> B[Reactive and real-time]
+  ES --> C[Harsh environments]
+  ES --> D[Distributed]
+  ES --> E[Small size and weight]
+  ES --> F[Power concerns]
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+Compare a Swiss army knife (PC) with a surgeon's scalpel (embedded system). The scalpel does one job only (application specific), must perform perfectly at the right moment (real-time), works in a demanding setting (harsh environment), is small and light, and needs no extra power. Its limits are exactly what make it good at its job.
+
+### Real system: an ATM
+
+| Characteristic | In an ATM |
+|---|---|
+| Application specific | Only dispenses cash and handles accounts |
+| Reactive, real-time | Responds to card, PIN and keys within seconds |
+| Harsh environment | Runs 24×7, often outdoors, in heat and dust |
+| Distributed | Separate controllers for card reader, cash dispenser, printer, network |
+| Power concern | UPS keeps it running during power cuts |
+
 ## Explained
 
 ### Q1. What are the characteristics of an embedded system?
@@ -79,36 +109,6 @@ Example: an ABS (anti-lock braking) controller reads wheel-speed sensors many ti
 - ==**Distributed:**== separate controllers handle the card reader, cash dispenser, printer and network link.
 - ==**Power concerns:**== a UPS keeps it running during power cuts.
 - ==**Small size where possible:**== each controller is a compact board inside the cabinet.
-
-## Analogy and real-life example
-
-### Analogy
-
-Compare a Swiss army knife (PC) with a surgeon's scalpel (embedded system). The scalpel does one job only (application specific), must perform perfectly at the right moment (real-time), works in a demanding setting (harsh environment), is small and light, and needs no extra power. Its limits are exactly what make it good at its job.
-
-### Real system: an ATM
-
-| Characteristic | In an ATM |
-|---|---|
-| Application specific | Only dispenses cash and handles accounts |
-| Reactive, real-time | Responds to card, PIN and keys within seconds |
-| Harsh environment | Runs 24×7, often outdoors, in heat and dust |
-| Distributed | Separate controllers for card reader, cash dispenser, printer, network |
-| Power concern | UPS keeps it running during power cuts |
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Characteristics of embedded systems
-  accDescr: Six characteristics of embedded systems: application and domain specific, reactive and real-time, operates in harsh environments, distributed, small size and weight, and power concerns.
-  ES[Embedded system characteristics] --> A[Application and domain specific]
-  ES --> B[Reactive and real-time]
-  ES --> C[Harsh environments]
-  ES --> D[Distributed]
-  ES --> E[Small size and weight]
-  ES --> F[Power concerns]
-```
 
 ## Key points
 

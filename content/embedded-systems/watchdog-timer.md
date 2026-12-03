@@ -24,6 +24,29 @@ The fix is a small hardware timer that keeps watching the program, like a watchd
 
 A watchdog timer (WDT) is a hardware timer that resets the microcontroller if the program fails to restart ("kick" or "feed") it within a set time, so that a system stuck because of a software bug or electrical noise recovers automatically.
 
+## Diagram
+
+```mermaid
+flowchart TB
+  accTitle: Working of a watchdog timer
+  accDescr: After the watchdog is enabled it counts up. If the main loop kicks it before the timeout, the count restarts and the program continues normally. If the program hangs and no kick arrives before the timeout, the watchdog resets the microcontroller, which restarts the program.
+  E[Enable WDT] --> C[WDT counts up]
+  C --> Q{Kick before timeout?}
+  Q -- Yes --> R[Count restarts; normal running] --> C
+  Q -- No: program hung --> RST[WDT resets the microcontroller]
+  RST --> E
+```
+
+## Analogy and real-life example
+
+### Analogy
+
+A security guard on night duty must press a button at the control desk every 15 minutes. If he presses it on time, nothing happens. If he falls asleep and misses it, an alarm rings and the supervisor arrives to restart the shift. The button press is the "kick"; the alarm and restart are the watchdog reset.
+
+### Real system: a mobile tower's power controller
+
+A controller at a remote mobile tower switches between grid power, batteries and a diesel generator. No technician is on site. Its firmware kicks the watchdog at the end of each main-loop pass. If lightning-induced noise ever hangs the controller, the watchdog resets it within a fraction of a second, and power switching continues without anyone travelling to the site.
+
 ## Explained
 
 ### Q1. What is a watchdog timer? ⭐
@@ -74,29 +97,6 @@ Embedded systems often run **unattended**, so they must recover on their own. A 
 - ==**An interrupt routine can keep running when the main loop is stuck**==, for example a timer ISR firing every millisecond.
 - ==**The watchdog would keep being kicked**==, never time out, and never reset the stuck system.
 - ==**So kick it only from the main loop**==, after all tasks have run.
-
-## Analogy and real-life example
-
-### Analogy
-
-A security guard on night duty must press a button at the control desk every 15 minutes. If he presses it on time, nothing happens. If he falls asleep and misses it, an alarm rings and the supervisor arrives to restart the shift. The button press is the "kick"; the alarm and restart are the watchdog reset.
-
-### Real system: a mobile tower's power controller
-
-A controller at a remote mobile tower switches between grid power, batteries and a diesel generator. No technician is on site. Its firmware kicks the watchdog at the end of each main-loop pass. If lightning-induced noise ever hangs the controller, the watchdog resets it within a fraction of a second, and power switching continues without anyone travelling to the site.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Working of a watchdog timer
-  accDescr: After the watchdog is enabled it counts up. If the main loop kicks it before the timeout, the count restarts and the program continues normally. If the program hangs and no kick arrives before the timeout, the watchdog resets the microcontroller, which restarts the program.
-  E[Enable WDT] --> C[WDT counts up]
-  C --> Q{Kick before timeout?}
-  Q -- Yes --> R[Count restarts; normal running] --> C
-  Q -- No: program hung --> RST[WDT resets the microcontroller]
-  RST --> E
-```
 
 ## Key points
 

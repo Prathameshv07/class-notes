@@ -5,7 +5,7 @@ subject: digital-electronics
 unit: 1
 type: theory
 syllabus: [UITII-004, UDSII-005]
-status: draft
+status: reviewed
 sources:
   - "M. Morris Mano, Digital Logic and Computer Design, Ch. 1 (verify)"
   - "R. P. Jain, Modern Digital Electronics, Ch. 2 (verify)"

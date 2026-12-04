@@ -5,7 +5,7 @@ subject: embedded-systems
 unit: 1
 type: theory
 syllabus: [UITIV-005, UDSIV-005]
-status: draft
+status: reviewed
 sources:
   - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 2 (verify)"
   - "NXP Semiconductors, UM10204 I2C-bus specification and user manual (verify)"

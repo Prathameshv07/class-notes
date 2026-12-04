@@ -5,7 +5,7 @@ subject: embedded-systems
 unit: 1
 type: theory
 syllabus: [UITIV-005, UDSIV-005]
-status: draft
+status: reviewed
 sources:
   - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 2 and Ch. 9 (verify)"
   - "Muhammad Ali Mazidi and Janice Mazidi, The 8051 Microcontroller and Embedded Systems, Pearson, Ch. 7 (verify)"

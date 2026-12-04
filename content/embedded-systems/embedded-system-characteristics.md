@@ -5,7 +5,7 @@ subject: embedded-systems
 unit: 1
 type: theory
 syllabus: [UITIV-005, UDSIV-005]
-status: draft
+status: reviewed
 sources:
   - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 3 (verify)"
   - "Frank Vahid and Tony Givargis, Embedded System Design, Wiley India, Ch. 1 (verify)"

@@ -5,7 +5,7 @@ subject: embedded-systems
 unit: 1
 type: theory
 syllabus: [UITIV-005, UDSIV-005]
-status: draft
+status: reviewed
 sources:
   - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 2 (verify)"
   - "Arm Keil, Knowledge Base article 799: C51 Little-Endian CAN Registers, Big-Endian Compiler"

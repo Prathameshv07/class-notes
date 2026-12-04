@@ -101,4 +101,4 @@ Tools: Keil µVision (C51) for every practical; Proteus whenever a circuit is si
 16. [[traffic-signal-controller-practical]]
 17. [[temperature-monitoring-practical]]
 18. [[elevator-control-practical]]
-19. [[proteus-keil-simulation-practical]]
+19. [[proteus-keil-simulation-practical]]: interrupt-driven stopwatch

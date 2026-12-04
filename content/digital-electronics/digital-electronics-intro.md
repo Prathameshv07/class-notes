@@ -5,7 +5,7 @@ subject: digital-electronics
 unit: 0
 type: intro
 syllabus: [UITII-004, UDSII-005]
-status: draft
+status: reviewed
 sources:
   - "M. Morris Mano, Digital Logic and Computer Design, Ch. 1 (verify)"
   - "Floyd, Digital Fundamentals, Ch. 1 (verify)"

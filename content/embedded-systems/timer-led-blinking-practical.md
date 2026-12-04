@@ -18,76 +18,56 @@ To blink an LED every 500 ms using Timer 0 of the 8051, and to compare this time
 
 <!-- Covers syllabus Unit 2 practicals 5 (timer-based LED blinking) and 6 (compare timer delay with software loop delay). -->
 
-## Concepts used
-
-- [[8051-timer-registers-practical]] (Timer 0, mode 1, 50 ms delay)
-- [[8051-debugging-practical]] (measuring time with the stopwatch)
-
 ## Before the lab
 
-- **Install:** Keil µVision 5 (C51); Proteus is optional.
-- **Revise first:** practical 4 ([[8051-timer-registers-practical]]): the 4C00H calculation and TF0/TR0; and practical 3's stopwatch method.
-- **Have ready:** the `delay_ms` function from practical 2, for the software-delay version.
-- **Prepare in your journal:** a table with columns Method, Measured time, Depends on compiler?, CPU free?
-
-## Setup
-
-### Tools
-
-- **Keil µVision 5 (C51)**, AT89C51, Xtal 11.0592 MHz: measure each delay with the **sec** counter (practical 3) or the Logic Analyzer.
-- **Proteus**: one LED with 330 Ω on P1.0, active-low.
+- **Software:** Keil µVision 5 (C51), AT89C51, Xtal 11.0592 MHz. Proteus optional: one LED with 330 Ω on P1.0, active-low.
+- **Revise:** [[8051-timer-registers-practical]] (4C00H, TF0, TR0), the **sec** stopwatch from [[8051-debugging-practical]], and practical 2's `delay_ms`.
+- **In your journal:** a table with columns Method, Measured time, Depends on compiler?, CPU free?
 
 ## Steps
 
-1. Create Keil project `tblink` (as in practical 1 steps 1–6), add the code below and press **F7**.
-   *You should see:* `"tblink" - 0 Error(s), 0 Warning(s).`
-2. Press **Ctrl+F5** and put a breakpoint (F9) on the line `LED = ~LED;`.
-   *You should see:* a red dot on that line.
-3. Press **F5**, note **sec**; press **F5** again and note **sec** again.
-   *You should see:* a difference of about **0.500** s. Record it as "Timer".
-4. End the session. Add `delay_ms` from practical 2 above `main`, and change `delay_500ms();` to `delay_ms(500);`. Build.
-   *You should see:* `0 Error(s)`, and possibly the harmless warning L16 for the now-unused timer functions.
-5. Debug again and repeat step 3.
-   *You should see:* a time near 0.5 s, but not exact. Record it as "Software loop".
-6. Change **Options for Target → C51 → Optimization** to a different level, rebuild and measure again.
-   *You should see:* the software-loop time may change; the timer version cannot, because the crystal sets its time. Record what you measure.
-7. Fill in the comparison table in your journal using the Explanation below.
-   *You should see:* that only the timer method is exact and compiler-independent.
+1. ==**Build the timer-based blink**== in project `tblink` (practical 1 Steps 1–5), **F7**. ⭐
+   ```c
+   #include <reg51.h>
 
-## Code
+   sbit LED = P1^0;
 
-```c
-#include <reg51.h>
+   void delay_50ms(void)                 // exact 50 ms with Timer 0 (practical 4)
+   {
+       TMOD = (TMOD & 0xF0) | 0x01;
+       TH0 = 0x4C;  TL0 = 0x00;          // 4C00H
+       TR0 = 1;
+       while (TF0 == 0);
+       TR0 = 0;  TF0 = 0;
+   }
 
-sbit LED = P1^0;
+   void delay_500ms(void)                // 10 x 50 ms
+   {
+       unsigned char k;
+       for (k = 0; k < 10; k++) delay_50ms();
+   }
 
-void delay_50ms(void)                 // exact 50 ms with Timer 0 (practical 4)
-{
-    TMOD = (TMOD & 0xF0) | 0x01;      // Timer 0, mode 1
-    TH0 = 0x4C;                       // 65536 - 46080 = 4C00H
-    TL0 = 0x00;
-    TR0 = 1;
-    while (TF0 == 0);
-    TR0 = 0;
-    TF0 = 0;
-}
+   void main(void)
+   {
+       while (1) { LED = ~LED;  delay_500ms(); }   // 1 blink per second
+   }
+   ```
+   → **You should see:** `"tblink" - 0 Error(s), 0 Warning(s).`
+2. ==**Breakpoint on `LED = ~LED;`**== after Ctrl+F5 (**F9**).
+   → **You should see:** a red dot on that line.
+3. ==**Time the timer delay.**== F5, note **sec**; F5 again, note **sec**. ⭐
+   → **You should see:** a difference of about **0.500 s**. Record it as "Timer".
+4. ==**Swap in the software loop.**== End the session; add `delay_ms` from practical 2 above `main` and change the call to `delay_ms(500);`. Build.
+   → **You should see:** `0 Error(s)`, perhaps the harmless warning L16 for the unused timer functions.
+5. ==**Time the software loop**== the same way. ⭐
+   → **You should see:** near 0.5 s but not exact. Record it as "Software loop".
+6. ==**Change the optimisation level**== (**Options for Target → C51 → Optimization**), rebuild, time again. ⭐
+   → **You should see:** the loop time may change; the timer time cannot. Record both.
 
-void delay_500ms(void)                // 10 x 50 ms = 500 ms
-{
-    unsigned char k;
-    for (k = 0; k < 10; k++)
-        delay_50ms();
-}
+## Verify it worked
 
-void main(void)
-{
-    while (1)
-    {
-        LED = ~LED;                   // toggle the LED
-        delay_500ms();                // on 500 ms, off 500 ms: 1 blink per second
-    }
-}
-```
+- The timer version measures **500 ms** (±0.2 ms) every time.
+- Your table shows the software loop changing with the compiler setting and the timer not.
 
 ## Output
 
@@ -99,73 +79,99 @@ Software loop delay_ms(500) with the 1275-count loop:
   SDCC (another 8051 C compiler), same C code:         4851 ms        (almost 10 times longer)
 ```
 
+| Point | Software loop delay | Timer-based delay |
+|---|---|---|
+| Accuracy | Approximate; found by trial | Exact; calculated from the crystal |
+| Depends on compiler and optimisation? | Yes | No |
+| Depends on crystal? | Yes | Yes (recalculate the count) |
+| CPU use | Busy counting all the time | Only waits for TF0 (free with an interrupt) |
+| Best for | Rough, short delays (switch debounce) | Precise timing: clocks, baud rates, waveforms |
+
 <!-- For Prathamesh: 500.2 ms (5,532,216 clock cycles) was measured with SDCC + s51 at 11.0592 MHz; the timer
      value depends only on the crystal, so Keil gives the same apart from a few microseconds of overhead.
      4851 ms is the SDCC + s51 measurement of the software loop (53,646,276 cycles). The Keil figure is not
      measured here: students record it with the stopwatch. Add a Logic Analyzer screenshot, with alt text. -->
 
-## Explanation
-
-### Why does the timer version give exactly 500 ms?
-
-- ==**The timer counts machine cycles in hardware**==: one count every 1.085 µs at 11.0592 MHz, whatever the program is doing.
-- ==**The count is calculated**==: 46,080 counts = 50 ms, repeated 10 times = 500 ms.
-- ==**Only a few instructions add overhead**==: reloading TH0/TL0 and looping add about 0.2 ms in total.
-
-==A timer delay depends only on the crystal frequency, so it is accurate and repeatable.==
-
-### Why did the same software loop give such different times?
-
-A software delay is just the CPU running empty loops. Its time depends on **how many machine instructions** the compiler produces for `for (j = 0; j < 1275; j++);`:
-
-- Keil C51 produces a short, fast loop, so 1275 passes take about 1 ms.
-- SDCC produced a longer loop for the same C line, so 1275 passes took about 9.7 ms.
-- Changing Keil's **optimisation level** can also change the time.
-
-So a loop count found by trial on one compiler is wrong on another. This is why practical 3 asked you to **measure** the delay instead of trusting the number 1275.
-
-### How do the two methods compare?
-
-| Point | Software loop delay | Timer-based delay |
-|---|---|---|
-| ==Accuracy== | Approximate; found by trial | Exact; calculated from the crystal |
-| ==Depends on compiler and optimisation?== | Yes | No |
-| ==Depends on crystal frequency?== | Yes | Yes (recalculate the count) |
-| ==CPU use== | CPU is busy counting all the time | CPU only waits for TF0 (or is free, with an interrupt) |
-| ==Hardware needed== | None | Uses Timer 0 |
-| ==Best for== | Rough, short delays (switch debounce) | Precise timing: clocks, baud rates, waveforms |
-
-### How can the CPU be freed completely?
-
-In this practical the CPU still **polls** TF0 in a loop. With a **Timer 0 interrupt** (vector 000BH), the timer interrupts the CPU every 50 ms, a small ISR counts to 10 and toggles the LED, and the main loop is free for other work such as reading switches. This is how real products blink a status LED while doing their main job.
-
 ## Common errors and fixes
 
 | Message or symptom | Cause | Fix |
 |---|---|---|
-| `*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS` | One of the delay functions is no longer called | Harmless; delete the unused function to remove it |
-| Measured time is 50 ms, not 500 ms | The breakpoint is inside `delay_50ms`, not on `LED = ~LED;` | Put the breakpoint in `main` |
-| Measured time is 0 or does not change | The program was stepped (F10/F11) instead of run | Use **F5** between the two stops |
-| Program hangs in `while (TF0 == 0);` | `TR0 = 1;` missing | Start the timer before waiting |
-| LED blinks at the wrong speed in Proteus but the Keil time is right | Proteus clock frequency not set to 11.0592 MHz | Set **Clock Frequency** in the AT89C51's properties |
+| `*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS` | A delay function is no longer called | Harmless; delete the unused function |
+| Measured 50 ms, not 500 ms | Breakpoint inside `delay_50ms` | Put it on `LED = ~LED;` in `main` |
+| Time is 0 or does not change | Stepped (F10/F11) instead of run | Use **F5** between the two stops |
+| Hangs in `while (TF0 == 0);` | `TR0 = 1;` missing | Start the timer before waiting |
+| Proteus blinks at the wrong speed, Keil time right | Proteus clock not 11.0592 MHz | Set **Clock Frequency** in the AT89C51 |
+
+## Journal
+
+Write these in your journal:
+
+- **Aim:** as above.
+- **Requirements:** Keil µVision 5 (C51), AT89C51, 11.0592 MHz; optional Proteus LED on P1.0.
+- **Main steps:** 50 ms Timer 0 delay (TMOD = 01H, 4C00H, TR0, TF0) repeated 10 times; toggle P1.0; time with **sec**; replace with `delay_ms(500)` and time again; change optimisation and repeat.
+- **Output:** your measured times and the comparison table.
+- **Conclusion:** the timer gave an exact 500 ms set by the crystal; the software loop's time depended on the compiler and its settings.
+
+## Full configuration
+
+> [!example]- Full program, timer version (reference)
+> ```c
+> #include <reg51.h>
+>
+> sbit LED = P1^0;
+>
+> void delay_50ms(void)
+> {
+>     TMOD = (TMOD & 0xF0) | 0x01;
+>     TH0 = 0x4C;
+>     TL0 = 0x00;
+>     TR0 = 1;
+>     while (TF0 == 0);
+>     TR0 = 0;
+>     TF0 = 0;
+> }
+>
+> void delay_500ms(void)
+> {
+>     unsigned char k;
+>     for (k = 0; k < 10; k++)
+>         delay_50ms();
+> }
+>
+> void main(void)
+> {
+>     while (1) {
+>         LED = ~LED;
+>         delay_500ms();
+>     }
+> }
+> ```
+
+## Why it works
+
+==A timer delay depends only on the crystal frequency, so it is accurate and repeatable.== Timer 0 counts every 1.085 µs in hardware; 46,080 counts = 50 ms, ten times = 500 ms, plus about 0.2 ms of instruction overhead.
+
+- A software loop's time depends on the machine code the compiler makes: Keil's 1275-pass loop takes about 1 ms, SDCC's about 9.7 ms, and optimisation can change it too.
+- Mode 1 reaches only about 71 ms, so longer delays repeat a shorter one.
+- Here the CPU still **polls** TF0. A **Timer 0 interrupt** (vector 000BH) frees it: the ISR counts overflows and toggles the LED.
 
 ## Try it
 
-Change the timer program to blink the LED **twice per second** (on 250 ms, off 250 ms). Which number changes?
+Blink **twice per second** (250 ms on, 250 ms off). What changes?
 
 > [!answer]- Answer
-> In `delay_500ms()`, loop 5 times instead of 10 (5 × 50 ms = 250 ms), and rename it `delay_250ms()`. The timer values TH0 = 4CH, TL0 = 00H stay the same.
+> Loop 5 times instead of 10 in `delay_500ms()` (rename it `delay_250ms()`). TH0 and TL0 stay the same.
 
 ## Viva questions
 
-1. **Why is a timer delay more accurate than a software loop?** The timer counts hardware machine cycles at a fixed rate; a loop's time depends on the instructions the compiler generates.
-2. **Why did the same C delay loop take different times with Keil and SDCC?** Each compiler generates different machine code for the loop.
-3. **How is a 500 ms delay made with a 16-bit timer that can count only about 71 ms?** By repeating a 50 ms timer delay 10 times.
-4. **What is polling?** Checking a flag (here TF0) repeatedly in a loop until it changes.
-5. **How does an interrupt improve timer-based blinking?** The CPU is free between timer overflows; an ISR handles the LED.
-6. **What is the vector address of the Timer 0 interrupt?** 000BH.
-7. **When is a software delay acceptable?** For short, non-critical delays, such as waiting 20 ms for a switch to stop bouncing.
-8. **If the crystal is changed to 12 MHz, what must change in the timer program?** The count: 12 MHz / 12 = 1 MHz, so 50 ms = 50,000 counts; load 65,536 − 50,000 = 15,536 = 3CB0H.
+1. **Why is a timer delay more accurate than a software loop?** The timer counts hardware cycles at a fixed rate; a loop's time depends on the compiler's code.
+2. **Why did the same C loop take different times with Keil and SDCC?** Each compiler generates different machine code.
+3. **How is 500 ms made with a timer that reaches only about 71 ms?** Repeat a 50 ms delay 10 times.
+4. **What is polling?** Checking a flag (TF0) repeatedly until it changes.
+5. **How does an interrupt improve timer blinking?** The CPU is free between overflows; an ISR handles the LED.
+6. **Vector address of the Timer 0 interrupt?** 000BH.
+7. **When is a software delay acceptable?** Short, non-critical waits, such as 20 ms switch debounce.
+8. **With a 12 MHz crystal, what changes?** The count: 50 ms = 50,000 counts; load 65,536 − 50,000 = 3CB0H.
 
 ## Sources
 

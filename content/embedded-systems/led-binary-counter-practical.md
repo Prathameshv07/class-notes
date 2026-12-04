@@ -57,7 +57,7 @@ Each LED is one bit; +5 V → 330 Ω → LED → pin (active-low).
    → **You should see:** P1 going FF, FE, FD, FC … End with Ctrl+F5.
 3. ==**Order the LEDs like a binary number**== in Proteus: P1.7 left, P1.0 right. ⭐
    → **You should see:** the most significant LED on the left.
-4. ==**Load counter.hex and run.**==
+4. ==**Load counter.hex**== into the AT89C51 and run.
    → **You should see:** P1.0 change every step, P1.1 every two steps, and so on.
 5. ==**Watch the wrap-round**== after all eight LEDs are on. ⭐
    → **You should see:** all LEDs go off: 255 wraps to 0 (about 2 minutes 8 seconds per full count).

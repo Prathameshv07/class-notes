@@ -86,7 +86,7 @@ Proteus supplies clock and reset. A real board also needs an 11.0592 MHz crystal
    → **You should see:** the labels change from 10k to 330.
 8. ==**Load blink.hex into the 8051.**== Double-click the AT89C51: **Program File** = `blink.hex`, **Clock Frequency** = `11.0592MHz`, **OK**. ⭐
    → **You should see:** the dialog close; nothing moves yet.
-9. ==**Run.**==
+9. ==**Run**== the simulation.
    → **You should see:** all eight LEDs turn on and off together.
 10. ==**Reprogram: stop, load runlight.hex, run again.**== ⭐
     → **You should see:** one LED moving from P1.0 to P1.7 and starting again. Same circuit, new behaviour.

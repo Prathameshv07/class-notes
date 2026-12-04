@@ -88,7 +88,7 @@ flowchart LR
    → **You should see:** LEDs only on the receiver.
 6. ==**Load a different HEX into each chip.**== U1 → `sender.hex`, U2 → `receiver.hex`, both 11.0592 MHz. ⭐
    → **You should see:** each chip holding its own program.
-7. ==**Run.**==
+7. ==**Run**== the simulation.
    → **You should see:** the receiver's LEDs count up in binary, one step every half second.
 8. ==**Test the handshake.**== Stop, delete the strobe wire, run again; then put it back.
    → **You should see:** the LEDs freeze without the strobe: the receiver never reads.

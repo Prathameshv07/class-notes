@@ -70,7 +70,7 @@ To configure the general-purpose I/O ports of the 8051 as inputs and outputs, by
    → **You should see:** all LEDs off (no switch closed).
 6. ==**Close the switches on P2.1 and P2.3**== (click them while running).
    → **You should see:** the LEDs on P1.1 and P1.3 light.
-7. ==**Hold the P3.2 button down.**==
+7. ==**Hold the P3.2 button**== down with the mouse.
    → **You should see:** the green LED on while you hold it, off when you release.
 
 ## Verify it worked

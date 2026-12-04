@@ -75,7 +75,7 @@ To generate sequential and alternate LED patterns using the 8051's I/O ports, an
    → **You should see:** `"patterns" - 0 Error(s), 0 Warning(s).`
 6. ==**Check in the Keil simulator**==: Ctrl+F5, **Peripherals → I/O-Ports → Port 1**, F5.
    → **You should see:** 55 and AA four times, then FE, FC, F8 … 00. End with Ctrl+F5.
-7. ==**Load patterns.hex in Proteus and run.**==
+7. ==**Load patterns.hex**== in Proteus and run.
    → **You should see:** odd/even LEDs alternating, then filling from the right, then two lights meeting in the middle; then it repeats.
 
 ## Verify it worked

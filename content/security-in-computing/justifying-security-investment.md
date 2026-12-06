@@ -98,7 +98,7 @@ $$ROSI = \frac{(ALE_{before} - ALE_{after}) - \text{Annual cost of control}}{\te
 
 ==A control is worth buying when the reduction in expected yearly loss is greater than its yearly cost.==
 
-### Q6. Worked example
+### Q6. Worked example ⭐
 
 A college ERP server is hit by ransomware about once in 4 years (ARO = 0.25). Each attack costs ₹8,00,000 in downtime and recovery (SLE).
 

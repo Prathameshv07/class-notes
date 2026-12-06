@@ -100,10 +100,9 @@ $$ROSI = \frac{(ALE_{before} - ALE_{after}) - \text{Annual cost of control}}{\te
 
 ### Q6. Worked example ⭐
 
-A college ERP server is hit by ransomware about once in 4 years (ARO = 0.25). Each attack costs ₹8,00,000 in downtime and recovery (SLE).
+A college ERP server is hit by ransomware about once in 4 years (ARO = 0.25). Each attack costs ₹8,00,000 in downtime and recovery (SLE). An offline backup system plus endpoint protection costs **₹50,000 per year** and is expected to cut the loss per attack to ₹1,00,000.
 
 - ALE before = ₹8,00,000 × 0.25 = **₹2,00,000 per year**.
-- An offline backup system plus endpoint protection costs **₹50,000 per year** and is expected to cut the loss per attack to ₹1,00,000.
 - ALE after = ₹1,00,000 × 0.25 = **₹25,000 per year**.
 - Loss avoided = 2,00,000 − 25,000 = ₹1,75,000.
 - ROSI = (1,75,000 − 50,000) / 50,000 = **2.5**, that is 250%.

@@ -65,6 +65,14 @@ Faded links are not written yet.
 6. [[physical-security-basics]]: asset classification, vulnerability assessment, site selection
 7. [[physical-access-control]]: access control systems, locks, intrusion detection
 
+## Revision for practicals
+
+Networking basics from earlier semesters that the practicals assume.
+
+- [[ip-addressing-and-subnet-masks]]
+- [[ospf-basics]]
+- [[cisco-cli-basics]]
+
 ## Practicals
 
 Tool: Cisco Packet Tracer (GNS3 also works). Course code UITVI-002.

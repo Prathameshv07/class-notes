@@ -92,8 +92,8 @@ The next /30 starts at 10.1.1.4. In our lab, the R2–R3 link uses a different n
 | Range | Example in our lab |
 |---|---|
 | 10.0.0.0 – 10.255.255.255 | Router links 10.1.1.0, 10.2.2.0 |
-| 172.16.0.0 – 172.31.255.255 | Outside host 172.16.3.3 (Practicals 12–14) |
-| 192.168.0.0 – 192.168.255.255 | LANs 192.168.1.0, 192.168.3.0 |
+| 172.16.0.0 – 172.31.255.255 | Not used in our lab |
+| 192.168.0.0 – 192.168.255.255 | LANs 192.168.1.0, 192.168.3.0, DMZ 192.168.2.0 |
 
 To reach the internet, private addresses are translated to a public one by **NAT** (you configure this on the ASA in Practical 12).
 

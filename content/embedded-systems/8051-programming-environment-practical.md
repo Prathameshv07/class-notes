@@ -6,7 +6,7 @@ unit: 1
 type: practical
 practical: 1
 syllabus: [UITIV-006, UDSIV-006]
-status: reviewed
+status: draft
 sources:
   - "Muhammad Ali Mazidi and Janice Mazidi, The 8051 Microcontroller and Embedded Systems, Pearson, Ch. 1 and Ch. 7 (verify)"
   - "Arm Keil, µVision User's Guide and C51 documentation (keil.com)"
@@ -21,9 +21,8 @@ To study the architecture and programming environment of the 8051 microcontrolle
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 with the **C51** compiler (free evaluation version from keil.com; its 2 KB code limit is enough for all our practicals). No board is needed: Keil's built-in simulator runs the program.
-- **Folder:** one folder on your PC for Embedded Systems practicals, with a sub-folder per practical.
-- **Revise:** [[embedded-vs-general-purpose-systems]] (what firmware is), [[microprocessor-vs-microcontroller]], and hex-to-binary conversion (0x59 = 0101 1001).
+- **Tool:** **Keil µVision 5** with the **C51** compiler only (free evaluation version from keil.com). No Proteus and no board: Keil's built-in simulator runs the program.
+- **Revise:** [[8051-architecture]] (CPU, ROM, RAM, ports), [[8051-pins-and-ports]] (Port 1 = 8 pins), [[8051-c-data-types]] (`unsigned char`), and hex ↔ binary from [[binary-octal-hex-conversion]] (0x59 = 0101 1001).
 
 ## Diagram
 
@@ -71,17 +70,17 @@ flowchart LR
    → **You should see:** `"add_p1" - 0 Error(s), 0 Warning(s).` and `creating hex file from "add_p1"...`.
 7. ==**Start the simulator with Ctrl+F5.**== Click **OK** on the evaluation-limit message.
    → **You should see:** the debug layout, with registers on the left.
-8. ==**Open the Port 1 window.**== **Peripherals → I/O-Ports → Port 1**.
-   → **You should see:** P1 = 0xFF, all eight boxes ticked (the reset value).
+8. ==**Open the Port 1 window.**== **Peripherals → I/O-Ports → Port 1**. Its 8 tick boxes are the 8 pins, **P1.7 on the left … P1.0 on the right**; ticked = 1 = high.
+   → **You should see:** P1 = 0xFF, all eight boxes ticked (every port is FFH after reset).
 9. ==**Run with F5.**== ⭐
-   → **You should see:** P1 change to **0x59**, with bits 0, 3, 4 and 6 ticked.
+   → **You should see:** P1 change to **0x59**: boxes ticked in the pattern 0 1 0 1 1 0 0 1 (bits 6, 4, 3 and 0). This change is the proof the program ran.
 10. ==**End the debug session**== with Ctrl+F5.
     → **You should see:** the normal editor layout.
 
 ## Verify it worked
 
 - Build Output ends with **0 Error(s)** and a `.hex` file appears in the project folder.
-- After F5, the Port 1 window shows **0x59** (pins P1.0, P1.3, P1.4, P1.6 high).
+- In the Port 1 window, **0xFF before F5 changes to 0x59 after F5** (P1.6, P1.4, P1.3, P1.0 ticked).
 
 ## Output
 
@@ -92,9 +91,8 @@ Peripherals -> I/O-Ports -> Port 1
 P1 = 0x59     bits 7..0 = 0 1 0 1 1 0 0 1
 ```
 
-<!-- For Prathamesh: P1 = 0x59 (0b01011001) was verified by compiling the same program with SDCC and running it
-     in the s51 8051 simulator (Keil's reg51.h swapped for SDCC's 8051.h). Take a Keil screenshot of the Port 1
-     window for the journal and save it as ../assets/img/embedded-systems/add-p1-port1.png, with alt text. -->
+<!-- For Prathamesh: P1 = 0x59 verified with SDCC + s51. Add a Keil Port 1 screenshot as
+     ../assets/img/embedded-systems/add-p1-port1.png, with alt text. -->
 
 ## Common errors and fixes
 
@@ -117,31 +115,24 @@ Write these in your journal:
 - **Output:** the Build Output line and P1 = 0x59 (or your screenshot).
 - **Conclusion:** the Embedded C program was written, compiled into a HEX file and executed in the Keil simulator; Port 1 showed the sum 0x59.
 
-## Full configuration
-
-> [!example]- Full program (reference)
-> ```c
-> #include <reg51.h>
->
-> void main(void)
-> {
->     unsigned char a = 0x25;   // 37
->     unsigned char b = 0x34;   // 52
->     unsigned char sum;
->     sum = a + b;              // 0x59 = 89
->     P1 = sum;
->     while (1);
-> }
-> ```
-
 ## Why it works
 
-==Embedded C → cross compiler → HEX file → simulator or chip.== **C51** runs on the PC but makes 8051 code, so it is a **cross compiler**; the **HEX file** is that machine code in text form, later burnt into the chip's ROM.
+==Embedded C → cross compiler → HEX file → simulator or chip.== **C51** runs on the PC but makes 8051 code (a **cross compiler**); the **HEX file** is that machine code as text, later burnt into the chip.
 
-- `reg51.h` tells the compiler that `P1` is the Port 1 register.
-- `unsigned char` is 8 bits (0–255), the 8051's natural size.
-- `P1 = sum;` puts each bit on one pin: 1 = high, 0 = low. 0x25 + 0x34 = 0x59 = 0101 1001, so P1.0, P1.3, P1.4 and P1.6 go high.
-- `while (1);` keeps the CPU busy: there is no operating system to return to.
+| What you typed or saw | What it means |
+|---|---|
+| AT89C51 | A Microchip (Atmel) 8051 with 4 KB flash; selecting it tells Keil which registers and memory exist |
+| **No** to STARTUP.A51 | Keil links its own standard start-up code (clears RAM, sets the stack, jumps to `main`) |
+| Xtal 11.0592 MHz | The crystal clock. One machine cycle = 12 clock ticks = 1.085 µs. It divides exactly into baud rates such as 9600; it does not change this program's result, only its timing |
+| Create HEX File | Makes `add_p1.hex`, the file a programmer or Proteus loads |
+| 2 KB evaluation message | The free Keil version builds programs up to 2 KB; ours are far smaller |
+| `0 Error(s), 0 Warning(s)` | The grammar is correct; it does not prove the logic is correct |
+| `#include <reg51.h>` | Gives the name `P1` to Port 1's register (address 90H) |
+| `unsigned char` | 8 bits, 0–255, the 8051's natural size |
+| 0x25, 0x34 | Hex for 37 and 52; the `0x` prefix means hexadecimal |
+| 0x59 | 37 + 52 = 89 = 59H = 0101 1001: each 1 makes one pin high |
+| P1 = 0xFF at the start | Reset value of every port: all pins high |
+| `while (1);` | Keeps the CPU here; there is no operating system to return to |
 
 ## Try it
 

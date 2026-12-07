@@ -18,9 +18,9 @@ To demonstrate parallel data transfer between two 8051 microcontrollers using ge
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8.
+- **Tools:** **Keil µVision 5** (C51) for both programs and for testing the receiver alone; **Proteus 8** for the two-chip circuit (Keil simulates only one chip at a time).
 - **Folders:** `sender` and `receiver`, one Keil project in each.
-- **Revise:** [[8051-gpio-ports-practical]] (write 1 to make an input) and parallel communication in [[communication-interfaces]].
+- **Revise:** [[8051-gpio-ports-practical]] (write 1 to make an input), [[8051-io-programming]], parallel communication in [[communication-interfaces]], and hex ↔ binary from [[binary-octal-hex-conversion]].
 - **Idea:** a **strobe** is a "data ready" signal on its own wire.
 
 ## Diagram
@@ -43,9 +43,18 @@ flowchart LR
 
 ## Steps
 
-1. ==**Build the sender**== in project `sender`: practical 2's `delay_ms` above this `main`. **F7**. ⭐
+1. ==**Build the sender**== in project `sender` and press **F7**. ⭐
    ```c
-   sbit STB = P3^2;                  // strobe line (put above main)
+   #include <reg51.h>
+
+   sbit STB = P3^2;                  // strobe line
+
+   void delay_ms(unsigned int ms)    // practical 2
+   {
+       unsigned int i, j;
+       for (i = 0; i < ms; i++)
+           for (j = 0; j < 1275; j++);
+   }
 
    void main(void)
    {
@@ -80,17 +89,19 @@ flowchart LR
    }
    ```
    → **You should see:** `"receiver" - 0 Error(s), 0 Warning(s).` and `receiver.hex`.
-3. ==**Place two AT89C51s**==, eight LED-RED and eight 330 Ω in Proteus.
+3. ==**Test the receiver alone in Keil.**== In the `receiver` project: Ctrl+F5, open **Port 1**, **Port 2** and **Port 3**, F5. Type `0x05` in Port 1's **Pins** value, then untick P3.2's Pins box and tick it again (a strobe pulse).
+   → **You should see:** Port 2 change from 0xFF to **0xFA** only after the strobe pulse. End with Ctrl+F5.
+4. ==**Place two AT89C51s**==, eight LED-RED and eight 330 Ω in Proteus.
    → **You should see:** U1 and U2 on the sheet.
-4. ==**Connect data and strobe**==: U1 P1.0–P1.7 to U2 P1.0–P1.7, U1 P3.2 to U2 P3.2. (Tip: same **net label**, D0 … D7 and STB, on both ends.)
+5. ==**Connect data and strobe**==: U1 P1.0–P1.7 to U2 P1.0–P1.7, U1 P3.2 to U2 P3.2. (Tip: same **net label**, D0 … D7 and STB, on both ends.)
    → **You should see:** nine connections between the chips.
-5. ==**Wire the LEDs on U2's Port 2**==, active-low.
+6. ==**Wire the LEDs on U2's Port 2**==, active-low.
    → **You should see:** LEDs only on the receiver.
-6. ==**Load a different HEX into each chip.**== U1 → `sender.hex`, U2 → `receiver.hex`, both 11.0592 MHz. ⭐
+7. ==**Load a different HEX into each chip.**== U1 → `sender.hex`, U2 → `receiver.hex`, both 11.0592 MHz. ⭐
    → **You should see:** each chip holding its own program.
-7. ==**Run**== the simulation.
+8. ==**Run**== the simulation.
    → **You should see:** the receiver's LEDs count up in binary, one step every half second.
-8. ==**Test the handshake.**== Stop, delete the strobe wire, run again; then put it back.
+9. ==**Test the handshake.**== Stop, delete the strobe wire, run again; then put it back.
    → **You should see:** the LEDs freeze without the strobe: the receiver never reads.
 
 ## Verify it worked
@@ -134,44 +145,21 @@ Write these in your journal:
 - **Output:** the sender/receiver trace (or a screenshot).
 - **Conclusion:** bytes were transferred in parallel over 8 port lines, and the strobe made the receiver read each byte exactly once.
 
-## Full configuration
-
-> [!example]- Full sender program (reference)
-> ```c
-> #include <reg51.h>
->
-> sbit STB = P3^2;
->
-> void delay_ms(unsigned int ms)
-> {
->     unsigned int i, j;
->     for (i = 0; i < ms; i++)
->         for (j = 0; j < 1275; j++);
-> }
->
-> void main(void)
-> {
->     unsigned char count = 0;
->     STB = 1;
->     while (1) {
->         P1 = count;
->         STB = 0;
->         delay_ms(1);
->         STB = 1;
->         count++;
->         delay_ms(500);
->     }
-> }
-> ```
-
 ## Why it works
 
-==Parallel transfer sends all 8 bits of a byte at once, one bit per wire==: fast and simple, but it needs many pins and suits short distances.
+==Parallel transfer sends all 8 bits of a byte at once, one bit per wire==: fast and simple, but it needs many pins and suits short distances. Data goes out first, then the strobe, so the receiver never reads half-changed data; waiting for the strobe to end makes it read each byte once.
 
-- **Data first, then strobe:** the receiver reads only while the strobe is low, so it never catches half-changed data.
-- **Wait for the end:** waiting for the strobe to go high again means each byte is read once.
-- This is a one-way handshake; an **acknowledge** line back to the sender makes it reliable for slow receivers.
-- P3.2 is also INT0, so the strobe could trigger an interrupt instead of polling. The UART (practical 11) needs only 2 wires.
+| What you typed or saw | What it means |
+|---|---|
+| `STB = 1` idle, `STB = 0` pulse | Strobe high = nothing new; low = "data ready" |
+| `delay_ms(1)` | Holds the strobe low about 1 ms, long enough for the receiver to see it |
+| `count++`, `delay_ms(500)` | Sends 0, 1, 2 … one byte every half second |
+| `P1 = 0xFF;` (receiver) | Makes Port 1 an input |
+| `while (STB == 1);` / `while (STB == 0);` | Wait for the strobe to start / to end (polling) |
+| `P2 = ~P1;` | Shows the byte on active-low LEDs: a 1-bit must become 0 to light |
+| 05H → FAH, 06H → F9H | 0000 0101 inverted is 1111 1010; 0000 0110 inverted is 1111 1001 |
+| Net labels D0 … D7, STB | Same label = same wire in Proteus, without drawing it |
+| Common GND | Both chips measure voltages from the same 0 V |
 
 ## Try it
 

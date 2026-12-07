@@ -18,10 +18,10 @@ To configure the general-purpose I/O ports of the 8051 as inputs and outputs, by
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8.
+- **Tools:** **Keil µVision 5** (C51) to build and test with simulated pins; **Proteus 8** for the switch and LED circuit.
 - **File:** the eight-LED Proteus circuit from [[8051-reprogrammable-system-practical]]; you add switches to it.
 - **Proteus parts:** **SWITCH** (click it while running to open/close), **BUTTON** (pressed while you hold the mouse), **GROUND** terminal.
-- **Revise:** active-low LEDs (practical 2) and [[memory-io-interrupt-map]] (ports P0–P3 as SFRs).
+- **Revise:** [[8051-pins-and-ports]] (port structure, pull-ups, Port 3 functions), [[8051-io-programming]] (byte and bit I/O) and hex ↔ binary from [[binary-octal-hex-conversion]].
 
 ## Diagram
 
@@ -62,15 +62,17 @@ To configure the general-purpose I/O ports of the 8051 as inputs and outputs, by
    }
    ```
    → **You should see:** `"gpio" - 0 Error(s), 0 Warning(s).` and a HEX file created.
-3. ==**Add eight switches from P2 to ground**== in the practical 2 circuit. ⭐
+3. ==**Test it in Keil first.**== Ctrl+F5, open **Peripherals → I/O-Ports → Port 1** and **Port 2**, press F5. In the Port 2 window, untick the **Pins** boxes for P2.1 and P2.3 (a closed switch pulls a pin to 0).
+   → **You should see:** Port 1 change from 0xFF to **0xF5**, the same two boxes empty. End with Ctrl+F5.
+4. ==**Add eight switches from P2 to ground**== in the practical 2 circuit. ⭐
    → **You should see:** each switch with one side on a P2 pin, the other on a ground symbol.
-4. ==**Add the P3 button and green LED**==: BUTTON from P3.2 to ground; +5 V → 330 Ω → green LED → P3.7.
+5. ==**Add the P3 button and green LED**==: BUTTON from P3.2 to ground; +5 V → 330 Ω → green LED → P3.7.
    → **You should see:** both wired to Port 3.
-5. ==**Load gpio.hex and run.**== Double-click the AT89C51: **Program File** = `gpio.hex`, clock 11.0592 MHz; **Run**.
+6. ==**Load gpio.hex and run.**== Double-click the AT89C51: **Program File** = `gpio.hex`, clock 11.0592 MHz; **Run**.
    → **You should see:** all LEDs off (no switch closed).
-6. ==**Close the switches on P2.1 and P2.3**== (click them while running).
+7. ==**Close the switches on P2.1 and P2.3**== (click them while running).
    → **You should see:** the LEDs on P1.1 and P1.3 light.
-7. ==**Hold the P3.2 button**== down with the mouse.
+8. ==**Hold the P3.2 button**== down with the mouse.
    → **You should see:** the green LED on while you hold it, off when you release.
 
 ## Verify it worked
@@ -116,34 +118,20 @@ Write these in your journal:
 - **Output:** the switch/LED table.
 - **Conclusion:** Port 2 and P3.2 were configured as inputs and Port 1 and P3.7 as outputs; byte-wise and bit-wise I/O both worked.
 
-## Full configuration
-
-> [!example]- Full program (reference)
-> ```c
-> #include <reg51.h>
->
-> sbit SW  = P3^2;
-> sbit LED = P3^7;
->
-> void main(void)
-> {
->     P2 = 0xFF;
->     SW = 1;
->     while (1) {
->         P1 = P2;
->         LED = SW;
->     }
-> }
-> ```
-
 ## Why it works
 
-==8051 port pins have no direction register: write 1 to use a pin as an input; write any value to use it as an output.==
+==8051 port pins have no direction register: write 1 to use a pin as an input; write any value to use it as an output.== Writing 1 turns the pin's output transistor off; the internal pull-up holds it high, so a switch to ground can pull it to 0.
 
-- Writing 1 turns the output transistor off; the internal pull-up holds the pin high, so a switch to ground can pull it to 0. A pressed switch reads **0** (active-low input).
-- All ports hold FFH after reset; writing 1 again makes the intent clear.
-- **Byte I/O** (`P1 = P2;`) moves all 8 pins; **bit I/O** uses `sbit` to name one pin of a bit-addressable SFR.
-- Pressed switch = 0 and active-low LED on 0, so each LED lights while its switch is pressed.
+| What you typed or saw | What it means |
+|---|---|
+| `P2 = 0xFF;`, `SW = 1;` | Write 1s so Port 2 and P3.2 can be used as inputs (they are FFH after reset too) |
+| `P1 = P2;` | **Byte I/O**: all 8 switch states copied to the 8 LEDs at once |
+| `sbit SW = P3^2;`, `LED = SW;` | **Bit I/O**: names one pin and copies one bit |
+| Keil Port 2 window, **Pins** row | The voltage on the pins; unticking a box acts like a closed switch |
+| 0xF5 = 1111 0101 | P2.1 and P2.3 are 0 (switches closed); P1 gets the same value, so LEDs P1.1 and P1.3 light |
+| 0x7E = 0111 1110 | P2.7 and P2.0 pressed |
+| Pressed = 0, LED on = 0 | Active-low input and active-low LED, so each LED lights while its switch is pressed |
+| Port 0 has no pull-ups | Its pins cannot go high by themselves; use P1–P3 or add 10 kΩ pull-ups |
 
 ## Try it
 

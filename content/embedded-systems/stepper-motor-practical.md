@@ -21,8 +21,8 @@ To interface a unipolar stepper motor with the 8051 through a ULN2003 driver, an
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8: AT89C51, **ULN2003A**, **MOTOR-STEPPER** (unipolar), SWITCH.
-- **Revise:** lookup tables from [[led-patterns-practical]], switches as inputs from [[8051-gpio-ports-practical]], and actuators in [[sensors-and-actuators]].
+- **Tools:** **Keil µVision 5** (C51) to build and check the Port 2 sequence; **Proteus 8** for the motor: AT89C51, **ULN2003A**, **MOTOR-STEPPER** (unipolar), SWITCH.
+- **Revise:** lookup tables from [[led-patterns-practical]], switches as inputs from [[8051-gpio-ports-practical]], `&` masking in [[8051-logic-operations]], and actuators in [[sensors-and-actuators]].
 - **Know:** a port pin gives only milliamps; a motor coil needs hundreds of milliamps, so a **driver** (ULN2003) switches the coils for the 8051.
 
 ## Diagram
@@ -70,15 +70,17 @@ Clockwise: 09 → 0C → 06 → 03 → 09 …; anticlockwise: the same table rea
    }
    ```
    → **You should see:** `"stepper" - 0 Error(s), 0 Warning(s).`
-4. ==**Place the parts**== in Proteus: AT89C51, ULN2003A, MOTOR-STEPPER, SWITCH, POWER (+12V).
+4. ==**Check the step sequence in Keil.**== Ctrl+F5, open **Port 2** and **Port 3**, F5; then untick P3.2's **Pins** box (switch closed).
+   → **You should see:** Port 2 cycling 0x09, 0x0C, 0x06, 0x03 (low four boxes), then the reverse order 0x09, 0x03, 0x06, 0x0C after unticking. End with Ctrl+F5.
+5. ==**Place the parts**== in Proteus: AT89C51, ULN2003A, MOTOR-STEPPER, SWITCH, POWER (+12V).
    → **You should see:** the four parts on the sheet.
-5. ==**Wire 8051 → ULN2003 → motor**== as in the Diagram table; centre taps and COM to +12 V. ⭐
+6. ==**Wire 8051 → ULN2003 → motor**== as in the Diagram table; centre taps and COM to +12 V. ⭐
    → **You should see:** four wires from P2.0–P2.3 to the ULN2003 inputs, four from its outputs to the motor.
-6. ==**Wire the direction switch**== from P3.2 to ground.
+7. ==**Wire the direction switch**== from P3.2 to ground.
    → **You should see:** the switch open.
-7. ==**Load stepper.hex and run**== with the switch open.
+8. ==**Load stepper.hex and run**== with the switch open.
    → **You should see:** the motor's angle display increasing: clockwise rotation.
-8. ==**Close the switch**== while running. ⭐
+9. ==**Close the switch**== while running. ⭐
    → **You should see:** the motor stop and turn the other way (angle decreasing).
 
 ## Verify it worked
@@ -152,13 +154,17 @@ Write these in your journal:
 
 ## Why it works
 
-==A stepper motor turns by a fixed angle each time its coils are energised in the next order of a sequence.==
+==A stepper motor turns by a fixed angle each time its coils are energised in the next order of a sequence.== Reading the table forwards or backwards reverses the rotation; the delay per step sets the speed.
 
-- **Full-step drive:** two coils on at a time (09, 0C, 06, 03) gives more torque than one coil (wave drive).
-- **Direction:** reading the table forwards or backwards reverses the rotation.
-- **Speed:** set by the delay per step. Step angle 1.8° → 200 steps per revolution.
-- `(k + 1) & 0x03` keeps the index in 0–3, so after step 3 it returns to 0 (and 0 − 1 wraps to 3).
-- **ULN2003:** each input switches a Darlington transistor that sinks the coil current; its built-in diodes absorb the coil's back-EMF.
+| What you typed or saw | What it means |
+|---|---|
+| 09, 0C, 06, 03 | Coils D C B A = 1001, 1100, 0110, 0011: two coils on at a time (**full-step**, more torque than one coil) |
+| `(k + 1) & 0x03` | Next index 0–3; after 3 it returns to 0. `(k − 1) & 0x03` turns 0 − 1 into 3 |
+| `delay_ms(20)` | 20 ms per step: 50 steps per second |
+| 1.8° per step, 200 steps | 360° ÷ 1.8° = 200 steps for one revolution; 4 steps = 7.2° |
+| `sbit DIR = P3^2`, `DIR = 1` | Direction switch input: open = 1 = clockwise, closed = 0 = anticlockwise |
+| ULN2003, logic 1 = coil on | Each input switches a Darlington transistor that sinks the coil current (the port cannot) |
+| COM to +12 V | Connects the ULN2003's built-in diodes, which absorb the coil's back-EMF |
 
 ## Try it
 

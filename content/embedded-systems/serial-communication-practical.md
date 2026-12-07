@@ -21,8 +21,8 @@ To configure the serial port (UART) of the 8051 for 9600 baud, 8 data bits, no p
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51), Xtal **11.0592 MHz**; Proteus 8 with the **Virtual Terminal** instrument. On a real board: a MAX232 (or USB-to-TTL adapter) and a terminal program such as PuTTY or Tera Term.
-- **Revise:** [[communication-interfaces]] (UART, baud rate, start and stop bits), [[8051-pins-and-ports]] (P3.0 RXD, P3.1 TXD) and Timer 1 modes from [[8051-time-delay-programs]].
+- **Tools:** **Keil µVision 5** (C51), Xtal **11.0592 MHz**, with its **UART #1** serial window (enough to prove it works); **Proteus 8** with the **Virtual Terminal** instrument. On a real board: a MAX232 (or USB-to-TTL adapter) and a terminal program such as PuTTY or Tera Term.
+- **Revise:** [[communication-interfaces]] (UART, baud rate, start and stop bits), [[8051-pins-and-ports]] (P3.0 RXD, P3.1 TXD), Timer 1 modes from [[8051-time-delay-programs]] and ASCII codes in [[8051-data-conversion]].
 - **Know these registers:** **SCON** (serial control; TI = byte sent, RI = byte received), **SBUF** (serial buffer), **TMOD/TH1** (Timer 1 sets the baud rate).
 
 ## Diagram
@@ -192,12 +192,20 @@ Write these in your journal:
 
 ## Why it works
 
-==The 8051 UART sends and receives bytes serially through SBUF; Timer 1 in mode 2 sets the baud rate, and the TI and RI flags signal "sent" and "received".==
+==The 8051 UART sends and receives bytes serially through SBUF; Timer 1 in mode 2 sets the baud rate, and the TI and RI flags signal "sent" and "received".== Writing SBUF starts sending; reading SBUF collects a received byte.
 
-- **Baud rate:** 11.0592 MHz ÷ 12 ÷ 32 ÷ 3 = 9600, so TH1 = 256 − 3 = FDH. This is why the odd crystal value is used.
-- **SCON = 50H:** mode 1 (start bit, 8 data bits, stop bit) with REN = 1 to receive.
-- Writing SBUF starts transmission; TI = 1 when done. RI = 1 when a byte arrives; reading SBUF collects it.
-- A real PC port uses RS-232 levels (±12 V): a MAX232 or USB-TTL adapter converts them.
+| What you typed or saw | What it means |
+|---|---|
+| `TMOD = 0x20` | 0010 0000: Timer 1 (high nibble) in mode 2, 8-bit auto-reload; Timer 0 unused |
+| `TH1 = 0xFD` | Baud = 11,059,200 ÷ 12 ÷ 32 ÷ (256 − TH1) = 28,800 ÷ 3 = **9600**; 256 − 3 = 253 = FDH. 11.0592 MHz is chosen because this divides exactly |
+| `SCON = 0x50` | 0101 0000: mode 1 (start bit, 8 data bits, stop bit, rate from Timer 1) and REN = 1 (receive on) |
+| `TR1 = 1` | Starts Timer 1, which clocks the UART |
+| TI / RI | Set by hardware when a byte has been sent / received; cleared by your program |
+| 9600 8N1 | 9600 bits per second, 8 data bits, no parity, 1 stop bit: both ends must match |
+| `\r\n` | Carriage return (0DH) and line feed (0AH): start a new line on the terminal |
+| P1 = 0x69 | ASCII code of `i`, the last character received (A = 41H) |
+| Keil **UART #1** window | Keil's built-in terminal: shows what the 8051 sends and sends what you type |
+| MAX232 / USB-TTL | Converts the 8051's 0/5 V levels to a PC's RS-232 (±12 V) or USB |
 
 ## Try it
 

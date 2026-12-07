@@ -17,9 +17,9 @@ To simulate an 8-bit binary up-counter (0 to 255) using eight LEDs on Port 1 of 
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8.
+- **Tools:** **Keil µVision 5** (C51) to build and check P1 in the Port window; **Proteus 8** for the eight LEDs.
 - **File:** the eight-LED active-low circuit from [[8051-reprogrammable-system-practical]], with **P1.7 on the left** and P1.0 on the right. On a real board use a driver chip or 2.2 kΩ resistors, as up to eight LEDs are lit together.
-- **Revise:** binary place values, the `unsigned char` range (0–255), and [[led-interfacing-practical]] (`~` for active-low LEDs).
+- **Revise:** binary place values in [[number-systems]] and [[binary-octal-hex-conversion]], the `unsigned char` range in [[8051-c-data-types]], and `~` for active-low LEDs from [[led-interfacing-practical]].
 
 ## Diagram
 
@@ -105,38 +105,18 @@ Write these in your journal:
 - **Output:** the count/binary/P1 table.
 - **Conclusion:** eight LEDs displayed an 8-bit binary up-count from 0 to 255, restarting automatically by overflow.
 
-## Full configuration
-
-> [!example]- Full program (reference)
-> ```c
-> #include <reg51.h>
->
-> void delay_ms(unsigned int ms)
-> {
->     unsigned int i, j;
->     for (i = 0; i < ms; i++)
->         for (j = 0; j < 1275; j++);
-> }
->
-> void main(void)
-> {
->     unsigned char count = 0;
->     while (1) {
->         P1 = ~count;
->         delay_ms(500);
->         count++;
->     }
-> }
-> ```
-
 ## Why it works
 
-==An `unsigned char` holds 0 to 255, exactly what 8 LEDs can show, and wraps to 0 after 255.==
+==An `unsigned char` holds 0 to 255, exactly what 8 LEDs can show, and wraps to 0 after 255.== Each bit changes at half the speed of the bit to its right.
 
-- `~count` inverts every bit, because the LEDs light on 0.
-- `count++` adds one each pass; at 1111 1111 the next addition overflows to 0, so no `if` is needed.
-- Each bit changes at half the speed of the bit to its right: P1.0 every step, P1.7 every 128 steps.
-- A full cycle is 256 × 0.5 s = 128 s.
+| What you typed or saw | What it means |
+|---|---|
+| Place values 128 … 1 | Bit 7 is worth 128, bit 0 is worth 1; the lit LEDs add up to the count |
+| `P1 = ~count;` | Inverts every bit, because the LEDs light on 0 |
+| P1 = FF, FE, FD, FC … | ~0, ~1, ~2, ~3: the count with 0s and 1s swapped |
+| Keil Port window | Ticked boxes = 1 = LED off here; the **empty** boxes show the count in binary |
+| `count++` after 255 | 1111 1111 + 1 overflows to 0000 0000, so no `if` is needed |
+| `delay_ms(500)` | Half a second per count; 256 counts × 0.5 s = 128 s for a full cycle |
 
 ## Try it
 

@@ -18,8 +18,8 @@ To design and implement a traffic signal controller for a two-road junction (Nor
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8: AT89C51, LED-RED, LED-YELLOW, LED-GREEN, RES (330 Ω).
-- **Revise:** active-low LEDs from [[led-interfacing-practical]], the timer delay from [[timer-led-blinking-practical]] and lookup tables from [[led-patterns-practical]].
+- **Tools:** **Keil µVision 5** (C51) to build and check the P1 states in the Port window; **Proteus 8** for the lights: AT89C51, LED-RED, LED-YELLOW, LED-GREEN, RES (330 Ω).
+- **Revise:** active-low LEDs from [[led-interfacing-practical]], the timer delay from [[timer-led-blinking-practical]] and [[8051-time-delay-programs]], lookup tables from [[led-patterns-practical]], and hex ↔ binary from [[binary-octal-hex-conversion]].
 - **On paper first:** draw the four states (who is green, who is red) and work out each P1 value using the bit table below.
 
 ## Diagram
@@ -171,12 +171,16 @@ Write these in your journal:
 
 ## Why it works
 
-==A traffic controller is a state machine: it moves through fixed states, each with its own outputs and duration.==
+==A traffic controller is a state machine: it moves through fixed states, each with its own outputs and duration.== The tables hold each state's pattern and time, so the program is just "show, wait, next". Yellow always comes between green and red, and no state has two greens.
 
-- The **tables** hold each state's light pattern and time, so the program is just "show, wait, next"; changing timings means editing one table.
-- The **timer delay** makes the timing depend on the crystal, not the compiler.
-- **Safety:** the yellow state always comes between green and red, and no state has two greens.
-- Real controllers add pedestrian buttons, vehicle sensors and a watchdog timer (Unit 2) so a hang never freezes the junction.
+| What you typed or saw | What it means |
+|---|---|
+| F3H for state 1 | Lights on: P1.2 (NS green) and P1.3 (EW red) = 0000 1100 = 0CH; inverted for active-low LEDs = 1111 0011 = F3H |
+| F5, DE, EE | The same method for states 2, 3, 4 (lights on 0AH, 21H, 11H, inverted) |
+| `secs[4] = {10, 3, 10, 3}` | Green 10 s, yellow 3 s; one full cycle = 26 s |
+| `k < 20` in `delay_s` | 20 × 50 ms Timer 0 delays = 1 s, accurate to the crystal |
+| `state = (state + 1) & 0x03` | Next state 0, 1, 2, 3, then back to 0 |
+| Keil Port 1 window | Empty boxes = lights on; four patterns in turn (simulated time can be slower than real time) |
 
 ## Try it
 

@@ -20,9 +20,9 @@ To generate sequential and alternate LED patterns using the 8051's I/O ports, an
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8.
+- **Tools:** **Keil µVision 5** (C51) to build and check the P1 sequence in the Port window; **Proteus 8** to see the patterns.
 - **File:** the eight-LED circuit from [[led-binary-counter-practical]] (active-low, P1.7 on the left).
-- **Revise:** the bit operators `<<`, `|`, `~`, and [[embedded-firmware]] (super loop).
+- **Revise:** the bit operators in [[8051-logic-operations]] (`<<`, `|`, `~`), lookup tables in [[8051-c-data-types]] (`code`), and the super loop in [[embedded-program-structure]].
 - **On paper first:** 0x55 and 0xAA in binary, and which LEDs each lights.
 
 ## Steps
@@ -167,12 +167,18 @@ Write these in your journal:
 
 ## Why it works
 
-==An LED pattern is a sequence of bytes written to a port, with a delay between them.== Each byte is one frame; the delay sets the speed.
+==An LED pattern is a sequence of bytes written to a port, with a delay between them.== Each byte is one frame; the delay sets the speed. One function per pattern makes `main` read like a playlist.
 
-- **Alternate:** 0x55 (0101 0101) and 0xAA (1010 1010) are exact opposites.
-- **Fill up:** each shift left plus `| 0x01` adds one more 1: 0000 0001, 0000 0011 … 1111 1111.
-- **Table:** patterns hard to calculate are stored; `code` puts the table in flash, saving the 128-byte RAM.
-- One function per pattern makes `main` read like a playlist. Festival light controllers and LED bar meters work the same way.
+| What you typed or saw | What it means |
+|---|---|
+| 0x55 / 0xAA | 0101 0101 / 1010 1010: exact opposites, so odd and even LEDs take turns |
+| `k < 4` in `alternate` | Four on-off pairs before the next pattern |
+| `(led << 1) \| 0x01` | Shift left and add a 1 on the right: 01, 03, 07 … FF (one more LED each time) |
+| FE, FC, F8 … 00 | Those values inverted by `~` for the active-low LEDs |
+| `code meet[6]` = 81, 42, 24, 18 | 1000 0001, 0100 0010 …: two lights moving towards the middle; `code` keeps the table in flash, not in the 128-byte RAM |
+| 7E, BD, DB, E7 | The table values inverted for the LEDs |
+| `delay_ms(300)` | About 0.3 s per frame |
+| Keil Port window | Empty boxes = LEDs on, so the boxes show each pattern as it plays |
 
 ## Try it
 

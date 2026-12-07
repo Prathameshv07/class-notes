@@ -18,8 +18,8 @@ To interface LEDs with the 8051 microcontroller: calculate the series resistor, 
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8 (AT89C51, LED-RED, LED-GREEN, RES).
-- **Revise:** Ohm's law (V = I × R), active-low wiring from [[8051-reprogrammable-system-practical]], `sbit` from [[8051-gpio-ports-practical]], and [[sensors-and-actuators]] (an LED is an actuator).
+- **Tools:** **Keil µVision 5** (C51) for the program and its Port window; **Proteus 8** for the LEDs (AT89C51, LED-RED, LED-GREEN, RES).
+- **Revise:** Ohm's law (V = I × R), [[8051-pins-and-ports]] (sink and source current), `sbit` from [[8051-io-programming]], and [[sensors-and-actuators]] (an LED is an actuator).
 - **On paper first, the series resistor:** a red LED drops about 2 V; for about 10 mA from 5 V,
 
   $$R = \frac{V_{CC} - V_{LED}}{I_{LED}} = \frac{5 - 2}{0.010} = 300\ \Omega$$
@@ -76,6 +76,8 @@ To interface LEDs with the 8051 microcontroller: calculate the series resistor, 
    → **You should see:** the green LED on all the time, the red LED blinking.
 6. ==**Watch the pin-state square**== beside P1.0.
    → **You should see:** it turn red (high: LED off) and blue (low: LED on) in turn.
+7. ==**Link Keil's tick boxes to the LEDs.**== Keep Proteus running. In Keil: Ctrl+F5, **Peripherals → I/O-Ports → Port 1**, F5. Place the Keil Port 1 window beside the Proteus LEDs. ⭐
+   → **You should see:** the **P1.7** box always **empty** while the green LED is **on**, and the **P1.0** box switching between empty and ticked like the red LED blinks (the two simulators run separately, so not in step). **Empty box = 0 = LED on; ticked = 1 = LED off** (active-low).
 
 ## Verify it worked
 
@@ -116,39 +118,21 @@ Write these in your journal:
 - **Output:** P1 = 7E / 7F; green steady, red blinking.
 - **Conclusion:** LEDs were interfaced active-low with calculated series resistors and controlled one bit at a time.
 
-## Full configuration
-
-> [!example]- Full program (reference)
-> ```c
-> #include <reg51.h>
->
-> sbit LED = P1^0;
-> sbit PWR = P1^7;
->
-> void delay_ms(unsigned int ms)
-> {
->     unsigned int i, j;
->     for (i = 0; i < ms; i++)
->         for (j = 0; j < 1275; j++);
-> }
->
-> void main(void)
-> {
->     PWR = 0;
->     while (1) {
->         LED = 0;  delay_ms(500);
->         LED = 1;  delay_ms(500);
->     }
-> }
-> ```
-
 ## Why it works
 
-==On the 8051, LEDs are wired active-low because a pin sinks far more current than it sources.==
+==On the 8051, LEDs are wired active-low because a pin sinks far more current than it sources.== A lit LED has almost no resistance, so the series resistor sets the current.
 
-- A lit LED has almost no resistance, so the **series resistor sets the current** (Ohm's law). Colours differ: about 2 V for red, 3 V for blue or white.
-- **Port limits (AT89C51):** 10 mA per pin, 15 mA per port (P1–P3), 71 mA in total. Two LEDs at 9 mA (18 mA) slightly exceed one port; on a real board use 470 Ω.
-- `sbit` changes one pin only, so `PWR = 0;` stays on while `LED` toggles; a byte write like `P1 = 0x00` would change all eight.
+| What you typed or saw | What it means |
+|---|---|
+| 2 V, 10 mA, 300 Ω → 330 Ω | LED voltage drop (red; about 3 V for blue or white), target current, calculated and nearest standard resistor |
+| 9 mA | (5 − 2) ÷ 330 with the standard resistor |
+| `sbit LED = P1^0;`, `PWR = P1^7;` | Names for the two pins; writing one changes only that pin |
+| `PWR = 0;` once | Green LED on for good (0 = on, active-low) |
+| `LED = 0` / `LED = 1`, `delay_ms(500)` | Red on / off, each for about half a second: one blink per second |
+| P1 = 0x7E / 0x7F | 0111 1110 (P1.7 and P1.0 low: both on) / 0111 1111 (only P1.7 low: red off) |
+| Pin-state square: red / blue | Proteus shows high (1) in red and low (0) in blue |
+| Keil box empty / ticked | 0 / 1 on that pin: empty = LED on here |
+| 10 mA, 15 mA, 71 mA | AT89C51 sink limits per pin, per port (P1–P3), total; two LEDs (18 mA) slightly exceed one port: use 470 Ω on a real board |
 
 ## Try it
 

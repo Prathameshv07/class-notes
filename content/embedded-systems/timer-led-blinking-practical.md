@@ -20,8 +20,8 @@ To blink an LED every 500 ms using Timer 0 of the 8051, and to compare this time
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51), AT89C51, Xtal 11.0592 MHz. Proteus optional: one LED with 330 Ω on P1.0, active-low.
-- **Revise:** [[8051-timer-registers-practical]] (4C00H, TF0, TR0), the **sec** stopwatch from [[8051-debugging-practical]], and practical 2's `delay_ms`.
+- **Tool:** **Keil µVision 5** (C51), AT89C51, Xtal 11.0592 MHz; all measurements in Keil. Proteus optional: one LED with 330 Ω on P1.0, active-low.
+- **Revise:** [[8051-time-delay-programs]] (both delay methods), [[8051-timer-registers-practical]] (4C00H, TF0, TR0), the **sec** stopwatch from [[8051-debugging-practical]], and practical 2's `delay_ms`.
 - **In your journal:** a table with columns Method, Measured time, Depends on compiler?, CPU free?
 
 ## Steps
@@ -112,48 +112,21 @@ Write these in your journal:
 - **Output:** your measured times and the comparison table.
 - **Conclusion:** the timer gave an exact 500 ms set by the crystal; the software loop's time depended on the compiler and its settings.
 
-## Full configuration
-
-> [!example]- Full program, timer version (reference)
-> ```c
-> #include <reg51.h>
->
-> sbit LED = P1^0;
->
-> void delay_50ms(void)
-> {
->     TMOD = (TMOD & 0xF0) | 0x01;
->     TH0 = 0x4C;
->     TL0 = 0x00;
->     TR0 = 1;
->     while (TF0 == 0);
->     TR0 = 0;
->     TF0 = 0;
-> }
->
-> void delay_500ms(void)
-> {
->     unsigned char k;
->     for (k = 0; k < 10; k++)
->         delay_50ms();
-> }
->
-> void main(void)
-> {
->     while (1) {
->         LED = ~LED;
->         delay_500ms();
->     }
-> }
-> ```
-
 ## Why it works
 
-==A timer delay depends only on the crystal frequency, so it is accurate and repeatable.== Timer 0 counts every 1.085 µs in hardware; 46,080 counts = 50 ms, ten times = 500 ms, plus about 0.2 ms of instruction overhead.
+==A timer delay depends only on the crystal frequency, so it is accurate and repeatable.== A software loop's time depends on the machine code the compiler makes. Here the CPU still **polls** TF0; a Timer 0 interrupt (vector 000BH) would free it.
 
-- A software loop's time depends on the machine code the compiler makes: Keil's 1275-pass loop takes about 1 ms, SDCC's about 9.7 ms, and optimisation can change it too.
-- Mode 1 reaches only about 71 ms, so longer delays repeat a shorter one.
-- Here the CPU still **polls** TF0. A **Timer 0 interrupt** (vector 000BH) frees it: the ISR counts overflows and toggles the LED.
+| What you typed or saw | What it means |
+|---|---|
+| TH0 = 4CH, TL0 = 00H | Start value for 46,080 counts × 1.085 µs = 50 ms (practical 4) |
+| `k < 10` in `delay_500ms` | 10 × 50 ms = 500 ms, because one mode 1 delay reaches only about 71 ms |
+| `LED = ~LED;` | Toggles P1.0: 500 ms on, 500 ms off, one blink per second |
+| 500.2 ms | 500 ms of counting plus about 0.2 ms for reloading and calling ten times |
+| 1275 in `delay_ms` | Inner-loop count that makes about 1 ms with Keil C51 (found by trial) |
+| 4851 ms with SDCC | The same C loop compiled by another compiler: almost 10 × longer (about 9.7 ms per count) |
+| Optimisation level | How hard the compiler shortens code; it changes loop times, never timer times |
+| `WARNING L16` | A delay function left in the file but no longer called; harmless |
+| sec difference | Simulated time between two stops at `LED = ~LED;`: one half-period |
 
 ## Try it
 

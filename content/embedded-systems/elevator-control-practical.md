@@ -18,8 +18,8 @@ To design and implement a four-floor elevator control system with the 8051: read
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8: AT89C51, 7SEG-COM-ANODE, 4 × BUTTON, 3 LEDs (UP, DOWN, DOOR), RES.
-- **Revise:** switches from [[8051-gpio-ports-practical]], the segment table from [[seven-segment-display-practical]], and the timer delay and state idea from [[traffic-signal-controller-practical]].
+- **Tools:** **Keil µVision 5** (C51) to build and test with simulated buttons; **Proteus 8** for the panel: AT89C51, 7SEG-COM-ANODE, 4 × BUTTON, 3 LEDs (UP, DOWN, DOOR), RES.
+- **Revise:** switches from [[8051-gpio-ports-practical]], `&` masking in [[8051-logic-operations]], the segment table from [[seven-segment-display-practical]], and the timer delay and state idea from [[traffic-signal-controller-practical]].
 - **On paper first:** if the car is at floor 0 and floor 3 is pressed, list what the display and lamps show each second until the door opens.
 
 ## Diagram
@@ -87,11 +87,13 @@ flowchart LR
    }
    ```
    → **You should see:** `"lift" - 0 Error(s), 0 Warning(s).`
-5. ==**Build the Proteus circuit**== from the Diagram table (buttons to ground, display common to +5 V, lamps active-low with 330 Ω). ⭐
+5. ==**Test it in Keil.**== Ctrl+F5; open **Port 1**, **Port 2**, **Port 3**; F5. In Port 2, untick P2.3's **Pins** box briefly, then tick it again (floor 3 pressed).
+   → **You should see:** P1 go C0 → F9 → A4 → B0 (0, 1, 2, 3) with P3.6 empty (UP on), then P3.5 empty for 2 s (door). End with Ctrl+F5.
+6. ==**Build the Proteus circuit**== from the Diagram table (buttons to ground, display common to +5 V, lamps active-low with 330 Ω). ⭐
    → **You should see:** four buttons on P2, the display on P1, three lamps on P3.5–P3.7.
-6. ==**Load lift.hex**== into the AT89C51 and run.
+7. ==**Load lift.hex**== into the AT89C51 and run.
    → **You should see:** display **0**, all lamps off.
-7. ==**Press floor 3, then floor 1**== (click and hold each button briefly). ⭐
+8. ==**Press floor 3, then floor 1**== (click and hold each button briefly). ⭐
    → **You should see:** UP on, display 1, 2, 3, then UP off and DOOR on for 2 s; then DOWN on, display 2, 1, DOOR on again.
 
 ## Verify it worked
@@ -186,12 +188,17 @@ Write these in your journal:
 
 ## Why it works
 
-==The elevator is a state machine: idle, moving up, moving down, door open, driven by comparing the requested floor with the current floor.==
+==The elevator is a state machine: idle, moving up, moving down, door open, driven by comparing the requested floor with the current floor.== UP and DOWN are never on together, and the door opens only when stopped.
 
-- **Requests:** buttons pull P2 pins low; `get_request` turns the lowest pressed bit into a floor number.
-- **Movement:** one floor per loop pass with a 1 s delay simulates the travel time; the display updates every floor.
-- **Safety rules in code:** UP and DOWN are never on together; the door opens only when stopped.
-- Real elevators add floor sensors (instead of timing), a request queue, door sensors, overload detection and a watchdog.
+| What you typed or saw | What it means |
+|---|---|
+| `(k & 0x01) == 0` … `0x08` | Tests P2.0 … P2.3 one at a time; a pressed button reads 0 |
+| `0xFF` from `get_request` | "No button pressed" (not a floor number) |
+| `seg[4]` = C0, F9, A4, B0 | Common-anode codes for 0, 1, 2, 3 (practical 12) |
+| `UP = 0`, `DOWN = 0`, `DOOR = 0` | Active-low lamps: 0 = on |
+| P3 = BF / 7F / DF | 1011 1111 (P3.6 low, UP), 0111 1111 (P3.7 low, DOWN), 1101 1111 (P3.5 low, DOOR) |
+| `delay_s(1)`, `delay_s(2)` | 1 s travel per floor; door open 2 s (20 × 50 ms timer delays per second) |
+| `continue` | Skips the rest of the loop when there is no request, and checks again |
 
 ## Try it
 

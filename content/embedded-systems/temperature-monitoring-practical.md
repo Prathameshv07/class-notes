@@ -19,8 +19,8 @@ To design and implement a temperature monitoring and control system with the 805
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51), Xtal 11.0592 MHz; Proteus 8: AT89C51, **LM35**, **ADC0804**, BC547, MOTOR (DC), DIODE, RES, CAP, Virtual Terminal.
-- **Revise:** [[sensors-and-actuators]] (LM35 as a sensor, fan as an actuator), the UART functions from [[serial-communication-practical]], and binary-to-ASCII from [[8051-data-conversion]].
+- **Tools:** **Keil µVision 5** (C51), Xtal 11.0592 MHz, to test the logic with typed-in readings; **Proteus 8** for the sensor circuit: AT89C51, **LM35**, **ADC0804**, BC547, MOTOR (DC), DIODE, RES, CAP, Virtual Terminal.
+- **Revise:** [[sensors-and-actuators]] (LM35 as a sensor, fan as an actuator), the UART functions from [[serial-communication-practical]], binary-to-ASCII from [[8051-data-conversion]], and bit I/O from [[8051-io-programming]].
 - **On paper first:** LM35 gives **10 mV per °C**. With Vref/2 = 1.28 V, the ADC0804 full scale is 2.56 V and one step is **10 mV**, so the ADC reading equals the temperature in °C. What does the ADC give at 36 °C? (36 = 24H.)
 
 ## Diagram
@@ -84,11 +84,13 @@ To design and implement a temperature monitoring and control system with the 805
    }
    ```
    → **You should see:** `"tempctl" - 0 Error(s), 0 Warning(s).`
-5. ==**Build the circuit in Proteus**== from the Diagram table. ⭐
+5. ==**Test the logic in Keil with pretend readings.**== Ctrl+F5; open **View → Serial Windows → UART #1** and **Port 1**, **Port 2**; untick P2.7's **Pins** box (INTR low = "conversion done"); type `0x24` (36) in Port 1's Pins value; F5. Then try `0x22` (34) and `0x20` (32).
+   → **You should see:** `Temp: 36 C  Fan ON` and P2.0 ticked; 34 keeps the fan ON; 32 gives `Fan OFF` and P2.0 empty. End with Ctrl+F5.
+6. ==**Build the circuit in Proteus**== from the Diagram table. ⭐
    → **You should see:** sensor → ADC → Port 1; ADC control on P2.5–P2.7; fan driver on P2.0; terminal on P3.0/P3.1.
-6. ==**Load tempctl.hex and run**==; set the LM35 to **30 °C** (click its arrows).
+7. ==**Load tempctl.hex and run**==; set the LM35 to **30 °C** (click its arrows).
    → **You should see:** `Temp: 30 C  Fan OFF` on the terminal.
-7. ==**Raise the LM35 to 36 °C, then lower it to 34 °C and 32 °C.**== ⭐
+8. ==**Raise the LM35 to 36 °C, then lower it to 34 °C and 32 °C.**== ⭐
    → **You should see:** fan ON at 36, still ON at 34, OFF at 32.
 
 ## Verify it worked
@@ -187,10 +189,18 @@ Write these in your journal:
 
 ==The LM35 turns temperature into a voltage, the ADC0804 turns the voltage into a number, and the 8051 compares it with set points to control the fan.==
 
-- **Scaling:** LM35 = 10 mV/°C; ADC step = Vref ÷ 256 = 2.56 V ÷ 256 = 10 mV, so reading = °C (0–255 °C range, 1 °C resolution).
-- **ADC handshake:** WR starts the conversion, INTR signals the end, RD puts the result on the data pins.
-- **Hysteresis:** on at 35, off at 33; between them the fan keeps its state, so it does not switch rapidly at the threshold.
-- **Driver:** the port cannot power a motor (and sources only about 60 µA); the external pull-up feeds the transistor's base, the transistor switches the fan current, and the diode absorbs the motor's back-EMF.
+| What you typed or saw | What it means |
+|---|---|
+| 10 mV/°C, Vref/2 = 1.28 V | Full scale 2.56 V ÷ 256 = 10 mV per step, so the reading equals °C (0–255 °C, 1 °C steps) |
+| WR pulse, INTR low, RD low | Start conversion; conversion finished; put the result on DB0–DB7 (P1) |
+| CS to ground | ADC always selected |
+| 10 kΩ + 150 pF | The ADC's own clock (about 640 kHz) |
+| 35 °C on, 33 °C off | **Hysteresis**: between them the fan keeps its state, so it does not switch rapidly |
+| `fan` variable | The fan state is kept in RAM; reading the P2.0 pin back would give 0 on a real board |
+| `t / 10 + '0'` | Tens digit as ASCII ('0' = 30H), as in practical 11 |
+| `delay_ms(2000)` | One report about every 2 seconds |
+| 4.7 kΩ pull-up, BC547, diode | Base current for the transistor (the port sources only about 60 µA); the transistor switches the fan; the diode absorbs back-EMF |
+| `0x24` typed in Keil | 36 in hex: pretend sensor reading without Proteus |
 
 ## Try it
 

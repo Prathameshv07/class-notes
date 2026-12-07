@@ -19,9 +19,9 @@ To design and develop a reprogrammable embedded system using the 8051 microcontr
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) for the programs and HEX files; **Proteus 8** (ISIS) to simulate the circuit. A real lab board (for example with an AT89S52) can run the same HEX files through the lab's programmer.
+- **Tools:** **Keil µVision 5** (C51) for the programs and HEX files; **Proteus 8** to simulate the circuit. A real lab board (for example with an AT89S52) can run the same HEX files through the lab's programmer.
 - **Folders:** `blink` and `runlight`, one Keil project in each.
-- **Revise:** [[8051-programming-environment-practical]] (project and HEX file) and [[embedded-firmware]].
+- **Revise:** [[8051-programming-environment-practical]] (project, HEX file, Port window), [[8051-pins-and-ports]] (Port 1, EA pin, sink current), [[embedded-firmware]] and hex ↔ binary from [[binary-octal-hex-conversion]].
 
 ## Diagram
 
@@ -65,14 +65,19 @@ Proteus supplies clock and reset. A real board also needs an 11.0592 MHz crystal
    }
    ```
    → **You should see:** `"blink" - 0 Error(s), 0 Warning(s).` and `creating hex file from "blink"...`.
-3. ==**Create project `runlight` with Program 2**== and build. Same `delay_ms` as Program 1; only the body of `main` changes:
+   **Check it in Keil:** Ctrl+F5, **Peripherals → I/O-Ports → Port 1**, F5.
+   → **You should see:** the 8 boxes switch between all empty (P1 = 0x00, LEDs on) and all ticked (0xFF, LEDs off). End with Ctrl+F5.
+3. ==**Create project `runlight` with Program 2**== and build. Keep `#include` and `delay_ms` from Program 1; replace `main` with:
    ```c
-   unsigned char led = 0x01;          // the 1-bit marks the LED that is ON
-   while (1) {
-       P1 = ~led;                     // invert: LEDs are active-low
-       delay_ms(300);
-       led = led << 1;                // next LED
-       if (led == 0) led = 0x01;      // after P1.7, start again at P1.0
+   void main(void)
+   {
+       unsigned char led = 0x01;      // the 1-bit marks the LED that is ON
+       while (1) {
+           P1 = ~led;                 // invert: LEDs are active-low
+           delay_ms(300);
+           led = led << 1;            // next LED
+           if (led == 0) led = 0x01;  // after P1.7, start again at P1.0
+       }
    }
    ```
    → **You should see:** `"runlight" - 0 Error(s), 0 Warning(s).`
@@ -132,38 +137,21 @@ Write these in your journal:
 - **Output:** the two P1 sequences (or two screenshots).
 - **Conclusion:** the same hardware showed two behaviours by changing only the firmware, so the 8051 system is reprogrammable.
 
-## Full configuration
-
-> [!example]- Full program 2, runlight (reference)
-> ```c
-> #include <reg51.h>
->
-> void delay_ms(unsigned int ms)
-> {
->     unsigned int i, j;
->     for (i = 0; i < ms; i++)
->         for (j = 0; j < 1275; j++);
-> }
->
-> void main(void)
-> {
->     unsigned char led = 0x01;
->     while (1) {
->         P1 = ~led;
->         delay_ms(300);
->         led = led << 1;
->         if (led == 0) led = 0x01;
->     }
-> }
-> ```
-
 ## Why it works
 
-==A reprogrammable system changes its function by loading new firmware, not new hardware.== The AT89C51 keeps its program in **flash**, which can be erased and rewritten; older chips used **mask ROM** (fixed at the factory) or **OTP** (written once).
+==A reprogrammable system changes its function by loading new firmware, not new hardware.== The AT89C51 keeps its program in **flash**, which can be erased and rewritten (older chips used mask ROM or one-time-programmable ROM).
 
-- **Active-low:** pin 0 lets current flow from +5 V through the LED into the pin (ON); pin 1 stops it (OFF). Port pins sink current better than they source it.
-- **330 Ω** limits each LED to about 9 mA. On real hardware eight LEDs (about 72 mA) exceed the AT89C51's 15 mA per-port limit: use a driver chip or about 2.2 kΩ resistors.
-- `~led` inverts the bits for active-low; `led << 1` moves the ON position to the next pin.
+| What you typed or saw | What it means |
+|---|---|
+| `P1 = 0x00` / `0xFF` | All pins low (all LEDs on) / all pins high (all off): the LEDs are **active-low** |
+| `delay_ms(500)`, count 1275 | About 1 ms per count in Keil C51 (found by trial, measured in practical 3); 500 ≈ half a second |
+| `led = 0x01`, `~led` | 0000 0001 marks P1.0; `~` inverts it to 1111 1110 (FEH), so only P1.0 is low (on) |
+| `led << 1` | Moves the 1 to the next pin: 01, 02, 04 … 80H; after 80H it becomes 00, so the program restarts at 01 |
+| FE, FD, FB … 7F | The P1 values of Program 2: one 0 moving from bit 0 to bit 7 |
+| 330 Ω | (5 V − 2 V) ÷ 330 Ω ≈ 9 mA per LED. Eight together (72 mA) exceed the AT89C51's 15 mA per-port limit on real hardware: use a driver or 2.2 kΩ |
+| EA (pin 31) to +5 V | Run from internal flash |
+| Proteus **Program File**, **Clock Frequency 11.0592MHz** | The HEX file the virtual chip runs, and its crystal (same as Keil's Xtal) |
+| "not running in real time" message | The PC is slower than a real 11.0592 MHz chip; only the speed changes |
 
 ## Try it
 

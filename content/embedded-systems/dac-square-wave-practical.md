@@ -20,8 +20,8 @@ To interface a DAC0808 digital-to-analog converter with Port 1 of the 8051, conv
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8: AT89C51, **DAC0808**, **741** op-amp, RES, CAP, POWER terminals, and the **Oscilloscope** instrument (and a DC voltmeter).
-- **Revise:** [[sensors-and-actuators]] and the idea of analog versus digital signals; byte I/O from [[8051-io-programming]].
+- **Tools:** **Keil µVision 5** (C51) to build and check P1 in the Port window; **Proteus 8** for the analog part: AT89C51, **DAC0808**, **741** op-amp, RES, CAP, POWER terminals, the **Oscilloscope** instrument and a DC voltmeter.
+- **Revise:** [[sensors-and-actuators]] (analog versus digital), byte I/O from [[8051-io-programming]], and binary place values from [[number-systems]] (D = 0–255).
 - **On paper first:** with a 5 V reference and equal resistors, Vout = 5 V × (D ÷ 256). Work out Vout for D = 0, 64, 128 and 255.
 
 ## Diagram
@@ -63,17 +63,19 @@ The 741 converts the DAC's output current into a voltage: **Vout = 5 V × D / 25
    }
    ```
    → **You should see:** `"dac" - 0 Error(s), 0 Warning(s).`
-2. ==**Place the parts**== in Proteus: AT89C51, DAC0808, 741, four 5 kΩ resistors (3 used, 1 spare), one 0.1 µF capacitor.
+2. ==**Check the digital side in Keil.**== Ctrl+F5, **Peripherals → I/O-Ports → Port 1**, F5.
+   → **You should see:** P1 = **0x80** first (only the P1.7 box ticked), then all boxes switching between ticked (0xFF) and empty (0x00). These are the numbers the DAC will turn into voltages. End with Ctrl+F5.
+3. ==**Place the parts**== in Proteus: AT89C51, DAC0808, 741, four 5 kΩ resistors (3 used, 1 spare), one 0.1 µF capacitor.
    → **You should see:** the parts on the sheet.
-3. ==**Wire the data lines with A1 as the MSB**==: P1.7 → A1 … P1.0 → A8. ⭐
+4. ==**Wire the data lines with A1 as the MSB**==: P1.7 → A1 … P1.0 → A8. ⭐
    → **You should see:** eight wires, crossed in order (P1.7 at the top goes to A1).
-4. ==**Wire supplies, reference and op-amp**== as in the Diagram table (POWER terminals set to +5V, +12V, −12V).
+5. ==**Wire supplies, reference and op-amp**== as in the Diagram table (POWER terminals set to +5V, +12V, −12V).
    → **You should see:** Iout going into the 741's inverting input, 5 kΩ feedback.
-5. ==**Add a DC voltmeter and the oscilloscope**== on the 741 output (channel A).
+6. ==**Add a DC voltmeter and the oscilloscope**== on the 741 output (channel A).
    → **You should see:** both instruments connected to pin 6 of the 741.
-6. ==**Load dac.hex and run.**== Read the voltmeter in the first second. ⭐
+7. ==**Load dac.hex and run.**== Read the voltmeter in the first second. ⭐
    → **You should see:** about **2.5 V** (D = 80H = 128), then the meter jumping between 0 V and 5 V.
-7. ==**Read the square wave**== on the oscilloscope (set about 2 V/div, 5 ms/div). ⭐
+8. ==**Read the square wave**== on the oscilloscope (set about 2 V/div, 5 ms/div). ⭐
    → **You should see:** a square wave from 0 V to about 5 V, roughly 10 ms per cycle.
 
 ## Verify it worked
@@ -120,38 +122,22 @@ Write these in your journal:
 - **Output:** the D/Vout table and the square wave.
 - **Conclusion:** the DAC0808 converted 8-bit values from Port 1 into voltages (Vout = 5 V × D/256), and alternating FFH and 00H produced a square wave.
 
-## Full configuration
-
-> [!example]- Full program (reference)
-> ```c
-> #include <reg51.h>
->
-> void delay_ms(unsigned int ms)
-> {
->     unsigned int i, j;
->     for (i = 0; i < ms; i++)
->         for (j = 0; j < 1275; j++);
-> }
->
-> void main(void)
-> {
->     P1 = 0x80;
->     delay_ms(1000);
->     while (1) {
->         P1 = 0xFF;  delay_ms(5);
->         P1 = 0x00;  delay_ms(5);
->     }
-> }
-> ```
-
 ## Why it works
 
-==A DAC converts a binary number into a proportional analog output.== The DAC0808 gives an output current proportional to the 8-bit input: Io = Iref × D / 256.
+==A DAC converts a binary number into a proportional analog output.== The DAC0808 gives a current Io = Iref × D / 256; the 741 turns it into a voltage. A square wave needs only two values, held for equal times.
 
-- **Reference:** 5 V through 5 kΩ gives Iref = 1 mA, the full-scale current.
-- **Current to voltage:** the 741 with a 5 kΩ feedback resistor gives Vout = Io × 5 kΩ = 5 V × D / 256.
-- **Resolution:** one step = 5 V / 256 ≈ 19.5 mV, because the DAC has 8 bits.
-- **Square wave:** only two values, 00H and FFH, held for equal times. Changing the delays changes the frequency and duty cycle.
+| What you typed or saw | What it means |
+|---|---|
+| D (0–255) on P1 | The 8-bit number the DAC converts; P1.7 → A1 because **A1 is the MSB** |
+| +5 V through 5 kΩ to Vref+ | Iref = 5 V ÷ 5 kΩ = 1 mA, the full-scale current |
+| 5 kΩ feedback on the 741 | Vout = Io × 5 kΩ = 5 V × D / 256 |
+| −12 V (VEE), ±12 V for the 741 | Negative supply the DAC and op-amp need to work |
+| 0.1 µF on pin 16 | Compensation: keeps the DAC's reference amplifier stable |
+| 0x80 → 2.50 V | 128 / 256 × 5 V: a quick check that wiring and scaling are right |
+| 0xFF → 4.98 V | 255 / 256 × 5 V (the DAC never quite reaches 5 V) |
+| 19.5 mV | One step: 5 V ÷ 256 (8-bit resolution) |
+| `delay_ms(5)` twice | About 5 ms high + 5 ms low = 10 ms period ≈ 100 Hz |
+| 2 V/div, 5 ms/div | Oscilloscope scale: each grid square is 2 V tall and 5 ms wide |
 
 ## Try it
 

@@ -19,8 +19,8 @@ To simulate a complete embedded system using Keil µVision and Proteus: an inter
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51), Xtal 11.0592 MHz; Proteus 8: AT89C51, 2 × 7SEG-COM-ANODE, BUTTON.
-- **Revise:** the 00–99 display from [[seven-segment-display-practical]], the 50 ms timer from [[8051-timer-registers-practical]], [[memory-io-interrupt-map]] (interrupt vectors) and [[simulators-emulators-debuggers]].
+- **Tools:** **Keil µVision 5** (C51), Xtal 11.0592 MHz, with its Interrupt and Port windows; **Proteus 8**: AT89C51, 2 × 7SEG-COM-ANODE, BUTTON.
+- **Revise:** the 00–99 display from [[seven-segment-display-practical]], the 50 ms timer from [[8051-timer-registers-practical]], [[memory-io-interrupt-map]] (interrupt vectors), [[embedded-program-structure]] (foreground/background) and [[simulators-emulators-debuggers]].
 - **Know:** an **interrupt** makes the CPU leave the main loop, run a short function (ISR) and come back. Keil marks an ISR with `interrupt n`: Timer 0 is **1** (vector 000BH), INT0 is **0** (vector 0003H).
 
 ## Diagram
@@ -84,13 +84,15 @@ timer: Timer 0 overflows every 50 ms -> zap: ISR counts 20 ticks -> plus: second
    }
    ```
    → **You should see:** `"stopwatch" - 0 Error(s), 0 Warning(s).`
-5. ==**Draw the circuit in Proteus**== from the Diagram table.
+5. ==**Test it in Keil.**== Ctrl+F5; open **Peripherals → Interrupt**, **Port 1** and **Port 2**; F5. Untick P3.2's **Pins** box in **Port 3** and tick it again (one button press).
+   → **You should see:** EA, ET0 and EX0 ticked in the Interrupt window; Port 2 stepping C0 → F9 → A4 … (00, 01, 02 …) after the press. End with Ctrl+F5.
+6. ==**Draw the circuit in Proteus**== from the Diagram table.
    → **You should see:** two displays on P1 and P2, the button from P3.2 to ground.
-6. ==**Load stopwatch.hex**== (11.0592 MHz) and run.
+7. ==**Load stopwatch.hex**== (11.0592 MHz) and run.
    → **You should see:** **00** on the displays; nothing counts yet.
-7. ==**Press the button, wait, press again.**== ⭐
+8. ==**Press the button, wait, press again.**== ⭐
    → **You should see:** 01, 02, 03 … one per second; the second press freezes the count; a third press continues.
-8. ==**Inspect the chip with Proteus's debugger**==: click **Pause**, then open **Debug → 8051 CPU → Registers** and **Special Function Registers** (window names vary slightly by version).
+9. ==**Inspect the chip with Proteus's debugger**==: click **Pause**, then open **Debug → 8051 CPU → Registers** and **Special Function Registers** (window names vary slightly by version).
    → **You should see:** the program paused, with TH0/TL0 counting up from 4C00H and IE = 83H (EA, ET0, EX0 set).
 
 ## Verify it worked
@@ -176,12 +178,20 @@ Write these in your journal:
 
 ## Why it works
 
-==With interrupts, the timer and the button get attention exactly when they need it, and the main loop is free for other work.==
+==With interrupts, the timer and the button get attention exactly when they need it, and the main loop is free for other work.== Keil checks the code; Proteus runs the same HEX in a circuit with displays, buttons and debug windows.
 
-- **Timer 0 interrupt:** every 50 ms the overflow calls `timer0_isr`; 20 calls = 1 s, set by the crystal, not by loop timing.
-- **INT0:** `IT0 = 1` makes P3.2 edge-triggered, so each press (high to low) calls `ext0_isr` once.
-- **Enables:** IE = 83H: EA (bit 7) global, ET0 (bit 1) Timer 0, EX0 (bit 0) INT0.
-- **Keil + Proteus:** Keil compiles and checks the code; Proteus runs the same HEX in a simulated circuit, with displays, buttons and debug windows, before any hardware is built.
+| What you typed or saw | What it means |
+|---|---|
+| `interrupt 1`, `interrupt 0` | Timer 0 ISR (vector 000BH) and INT0 ISR (vector 0003H) |
+| TH0 = 4CH, TL0 = 00H in the ISR | 50 ms per overflow (practical 4); mode 1 does not reload by itself |
+| `++ticks == 20` | 20 × 50 ms = 1 s |
+| `++seconds == 100` | After 99 the stopwatch returns to 00 |
+| `bit running` | A 1-bit flag in bit-addressable RAM: 1 = counting |
+| `IT0 = 1` | INT0 edge-triggered: one interrupt per press (high to low) |
+| ET0, EX0, EA | Enable the Timer 0 interrupt, the INT0 interrupt, and all interrupts |
+| IE = 83H | 1000 0011: EA (bit 7), ET0 (bit 1), EX0 (bit 0) set |
+| TMOD = 01H | Timer 0, mode 1 (16-bit) |
+| 1.9 s → 01 | One whole second counted after the press (it shows whole seconds) |
 
 ## Try it
 

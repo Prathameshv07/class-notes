@@ -20,9 +20,9 @@ To generate triangular and sine waveforms with the 8051 and a DAC0808: the trian
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8.
+- **Tools:** **Keil µVision 5** (C51), whose Logic Analyzer can draw P1 as a curve; **Proteus 8** for the DAC circuit and oscilloscope.
 - **File:** the DAC0808 + 741 circuit from [[dac-square-wave-practical]] (Vout = 5 V × D / 256), with the oscilloscope.
-- **Revise:** lookup tables in `code` memory from [[led-patterns-practical]].
+- **Revise:** lookup tables in `code` memory from [[led-patterns-practical]] and [[8051-c-data-types]], and loops in [[8051-time-delay-programs]].
 - **On paper first:** the sine table value for angle θ is D = 128 + 127 × sin θ. Work out D for 0°, 90°, 180° and 270° (128, 255, 128, 1).
 
 ## Diagram
@@ -75,9 +75,11 @@ The program uses the same formula every 10° (36 values) for a smoother wave.
    }
    ```
    → **You should see:** `"waves" - 0 Error(s), 0 Warning(s).`
-5. ==**Load waves.hex into the practical 13 circuit**== and run.
+5. ==**See the waves in Keil's Logic Analyzer.**== Ctrl+F5, **View → Analysis Windows → Logic Analyzer**, **Setup**, add `PORT1` (or `P1`), set **Display Type** to **Analog**, range 0x00–0xFF; F5, stop after a second. (Setup names vary slightly by Keil version.)
+   → **You should see:** P1 drawn as a triangle, then as a sine curve: the numbers already have the wave's shape before any DAC. End with Ctrl+F5.
+6. ==**Load waves.hex into the practical 13 circuit**== and run.
    → **You should see:** the oscilloscope trace start.
-6. ==**Set the oscilloscope**== to about 1 V/div and 1–2 ms/div. ⭐
+7. ==**Set the oscilloscope**== to about 1 V/div and 1–2 ms/div. ⭐
    → **You should see:** a triangle wave from 0 V to about 5 V, then a sine wave between about 0 V and 5 V, centred on 2.5 V; the two take turns.
 
 ## Verify it worked
@@ -157,12 +159,18 @@ Write these in your journal:
 
 ## Why it works
 
-==A DAC turns a sequence of numbers into a voltage that follows them; the shape of the wave is the shape of the number sequence.==
+==A DAC turns a sequence of numbers into a voltage that follows them; the shape of the wave is the shape of the number sequence.== The triangle can be calculated; sin θ is too slow to calculate on an 8-bit CPU with no floating point, so its values are stored in advance.
 
-- **Triangle:** numbers rising by 1 then falling by 1 give straight lines; it can be calculated, so no table is needed.
-- **Sine:** sin θ is slow to calculate on an 8-bit CPU (no floating point), so its values are worked out in advance and stored in a **lookup table** in flash.
-- D = 128 + 127 sin θ shifts the wave up so it never goes below 0 (the DAC cannot give negative values) and keeps it within 255.
-- More table entries make a smoother wave but lower its frequency.
+| What you typed or saw | What it means |
+|---|---|
+| `++d != 255`, `--d != 0` | Count 0 → 255, then 255 → 0: 510 steps per triangle cycle. (`d <= 255` would loop forever: a `char` is always ≤ 255) |
+| D = 128 + 127 sin θ | 128 is the middle (2.5 V); ±127 swings to 255 and 1, never below 0, which the DAC cannot give |
+| 36 entries, 10° apart | One full cycle (360°); more entries = smoother but slower wave |
+| `code sine[36]` | Table kept in flash, not in the 128-byte RAM |
+| 50 triangles, 200 sines | Shows both waves in turn on the oscilloscope |
+| 2.50 V → 4.98 V → 0.02 V | Sine peaks: 5 V × 128, 255 and 1 ÷ 256 |
+| Logic Analyzer, Analog display | Keil draws a port's value over time as a curve: proof without any hardware |
+| 1 V/div, 1–2 ms/div | Oscilloscope scale per grid square |
 
 ## Try it
 

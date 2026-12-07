@@ -20,8 +20,8 @@ To configure the timer control registers (TMOD, TCON) of the 8051 and use Timer 
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) simulator, AT89C51, Xtal **11.0592 MHz**. Proteus is optional (a virtual oscilloscope on P1.0 shows the wave).
-- **Revise:** [[control-and-status-registers]] (TMOD, TCON, TF0, TR0) and the **sec** stopwatch from [[8051-debugging-practical]].
+- **Tool:** **Keil µVision 5** (C51) simulator, AT89C51, Xtal **11.0592 MHz**. Proteus is optional (a virtual oscilloscope on P1.0 shows the wave).
+- **Revise:** [[8051-time-delay-programs]] (timer delay steps), [[control-and-status-registers]] (TMOD, TCON, TF0, TR0), the **sec** stopwatch from [[8051-debugging-practical]], and hex from [[binary-octal-hex-conversion]].
 - **On paper first, the count for 50 ms:**
   1. Timer clock = 11.0592 MHz ÷ 12 = **921.6 kHz**; one count ≈ **1.085 µs**.
   2. Counts for 50 ms = 0.050 × 921,600 = **46,080**.
@@ -120,42 +120,23 @@ Write these in your journal:
 - **Output:** 50.02 ms between toggles; 10 Hz square wave on P1.0.
 - **Conclusion:** Timer 0 in mode 1, loaded with 4C00H, gave an exact 50 ms delay set by the crystal, not by the compiler.
 
-## Full configuration
-
-> [!example]- Full program (reference)
-> ```c
-> #include <reg51.h>
->
-> sbit WAVE = P1^0;
->
-> void delay_50ms(void)
-> {
->     TMOD = (TMOD & 0xF0) | 0x01;
->     TH0 = 0x4C;
->     TL0 = 0x00;
->     TR0 = 1;
->     while (TF0 == 0);
->     TR0 = 0;
->     TF0 = 0;
-> }
->
-> void main(void)
-> {
->     while (1) {
->         WAVE = ~WAVE;
->         delay_50ms();
->     }
-> }
-> ```
-
 ## Why it works
 
-==Timer 0 is set by TMOD (mode), run and watched through TCON (TR0, TF0), and counts in TH0/TL0.== Once TR0 = 1 it counts up every 1.085 µs by itself; at FFFFH → 0000H it sets TF0.
+==Timer 0 is set by TMOD (mode), run and watched through TCON (TR0, TF0), and counts in TH0/TL0.== Once TR0 = 1 it counts up every 1.085 µs by itself; at FFFFH → 0000H it sets TF0. The delay depends only on the crystal, not the compiler.
 
-- **Modes (M1 M0):** 00 = 13-bit, **01 = 16-bit**, 10 = 8-bit auto-reload (baud rates), 11 = split timer.
-- Mode 1's longest delay is 65,536 × 1.085 µs ≈ 71.1 ms; longer delays repeat a shorter one (practical 10).
-- `(TMOD & 0xF0) | 0x01` changes only Timer 0's nibble.
-- Unlike a loop, the delay depends only on the crystal, is calculated exactly, and can run in the background with an interrupt.
+| What you typed or saw | What it means |
+|---|---|
+| 11.0592 MHz ÷ 12 = 921.6 kHz | The timer counts once per machine cycle (12 clock ticks): one count = 1.085 µs |
+| 46,080 and 4C00H | Counts for 50 ms, and the start value 65,536 − 46,080 = 19,456 = 4C00H (the timer counts **up** to the overflow) |
+| TH0 = 4CH, TL0 = 00H | The high and low bytes of 4C00H |
+| `TMOD = (TMOD & 0xF0) \| 0x01` | Mode 1 (16-bit) for Timer 0 (low 4 bits = 0001); `& 0xF0` keeps Timer 1's bits unchanged |
+| Modes M1 M0 | 00 = 13-bit, **01 = 16-bit**, 10 = 8-bit auto-reload, 11 = split |
+| `sbit WAVE = P1^0` | The name WAVE for pin P1.0 |
+| Timer 0 window: TH0, TL0, TR0, TF0 | Count going up from 4C00; TR0 ticked = running; TF0 ticked for an instant at each overflow |
+| sec difference ≈ 0.0500 | 50 ms between two toggles: the proof the delay is right |
+| 50.02 ms, 553,176 cycles | 46,080 × 12 clock cycles plus 216 cycles (0.02 ms) for reloading, starting and toggling |
+| 10 Hz | 50 ms high + 50 ms low = 100 ms period → 1 ÷ 0.1 s = 10 Hz |
+| 71.1 ms | Longest mode 1 delay (65,536 counts); longer delays repeat a shorter one |
 
 ## Try it
 

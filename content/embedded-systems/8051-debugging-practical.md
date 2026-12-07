@@ -18,10 +18,10 @@ To debug and test an 8051 program in Keil µVision using breakpoints, single-ste
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and its simulator. No Proteus or board.
-- **Revise:** [[8051-programming-environment-practical]] and data-type ranges: `unsigned char` 0–255, `unsigned int` 0–65535.
+- **Tool:** **Keil µVision 5** (C51) and its simulator only. No Proteus or board.
+- **Revise:** [[8051-programming-environment-practical]], data-type ranges in [[8051-c-data-types]] (`unsigned char` 0–255, `unsigned int` 0–65535), debugging in [[compiling-linking-debugging]], and hex from [[binary-octal-hex-conversion]].
 - **On paper first:** the total and average of 85, 90, 78, 92 and 88. You will compare the program's answer with yours.
-- **Debug keys:** **F9** breakpoint (red dot) · **F5** run to breakpoint · **F11** step one line · **F10** step over a function · **Ctrl+F5** start/stop debugging. The **sec** counter (Registers window, **Sys** group) is simulated time.
+- **Debug keys:** **F9** breakpoint (red dot) · **F5** run to breakpoint · **F11** step one line · **F10** step over a function · **Ctrl+F5** start/stop debugging.
 
 ## Steps
 
@@ -107,42 +107,22 @@ Write these in your journal:
 - **Output:** the bug/fixed table and your measured delay.
 - **Conclusion:** breakpoints, single-stepping and the Watch window located an overflow bug, which was fixed by choosing a larger data type; the stopwatch measured the software delay.
 
-## Full configuration
-
-> [!example]- Full program, fixed, with Part B (reference)
-> ```c
-> #include <reg51.h>
->
-> unsigned char marks[5] = {85, 90, 78, 92, 88};
->
-> void delay_ms(unsigned int ms)
-> {
->     unsigned int i, j;
->     for (i = 0; i < ms; i++)
->         for (j = 0; j < 1275; j++);
-> }
->
-> void main(void)
-> {
->     unsigned int sum = 0;
->     unsigned char i, avg;
->     for (i = 0; i < 5; i++)
->         sum = sum + marks[i];
->     avg = sum / 5;
->     P1 = avg;
->     delay_ms(1);
->     while (1);
-> }
-> ```
-
 ## Why it works
 
-==Debugging is finding and fixing the cause of wrong behaviour.== A program can build with 0 errors and still be wrong: the compiler checks grammar, not logic.
+==Debugging is finding and fixing the cause of wrong behaviour.== A program can build with 0 errors and still be wrong: the compiler checks grammar, not logic. Method: reproduce → predict → observe → fix the cause → re-test.
 
-- `sum` was 8 bits, so 433 **overflowed**: it wrapped past 255, leaving 433 − 256 = 177, and avg = 35. `unsigned int` holds it.
-- Breakpoints pause, stepping runs one line, Watch shows values: together they show **where** a prediction fails.
-- Method: reproduce → predict → observe → fix the cause → re-test, also with extreme inputs.
-- The **sec** counter shows that loop delays depend on the compiler; practical 10 uses a hardware timer instead.
+| What you typed or saw | What it means |
+|---|---|
+| 85, 90, 78, 92, 88 | Total 433, average 86 (your paper answer) |
+| sum = 0xB1 (177) | 433 does not fit in 8 bits: it wraps past 255, 433 − 256 = 177 (**overflow**) |
+| 85 → 175 → 253 → 89 | Adding 92 to 253 gives 345 − 256 = 89: the exact step where it breaks |
+| avg = 0x23 (35) | 177 ÷ 5 = 35 (integer division drops the remainder) |
+| sum = 0x01B1 (433), avg = 0x56 (86) | Correct once `sum` is `unsigned int` (16 bits, up to 65,535) |
+| Red dot / yellow arrow | Breakpoint / the next line to run |
+| Watch 1 | Shows chosen variables, in hex or decimal, while paused |
+| Optimisation level 0 | Compiler keeps every line as written, so breakpoints and Watch work reliably |
+| **sec** (Registers window, Sys group) | Simulated time since reset; the difference between two stops is the time of the code between them |
+| `WARNING L16: UNCALLED SEGMENT` | A function is written but never called; harmless |
 
 ## Try it
 

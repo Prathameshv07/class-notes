@@ -20,8 +20,8 @@ To interface common-anode seven-segment displays with the 8051, display the digi
 
 ## Before the lab
 
-- **Software:** Keil µVision 5 (C51) and Proteus 8 (parts **7SEG-COM-ANODE**, AT89C51).
-- **Revise:** active-low outputs from [[led-interfacing-practical]] and lookup tables (`code`) from [[led-patterns-practical]].
+- **Tools:** **Keil µVision 5** (C51) to build and check P1/P2 in the Port windows; **Proteus 8** for the displays (parts **7SEG-COM-ANODE**, AT89C51).
+- **Revise:** active-low outputs from [[led-interfacing-practical]], lookup tables (`code`) from [[led-patterns-practical]], `/` and `%` in [[8051-data-conversion]], and hex ↔ binary from [[binary-octal-hex-conversion]].
 - **On paper first:** for a common-anode display a segment lights on **0**. Work out the code for "2": segments a, b, d, e, g on → bits g f e d c b a = 0 1 0 0 1 0 0 → with dp off, **A4H**.
 
 ## Diagram
@@ -116,42 +116,19 @@ Write these in your journal:
 - **Output:** the count/P1/P2 table.
 - **Conclusion:** two common-anode seven-segment displays were interfaced and showed a 00–99 count using a lookup table of segment codes.
 
-## Full configuration
-
-> [!example]- Full program (reference)
-> ```c
-> #include <reg51.h>
->
-> unsigned char code seg[10] = {0xC0, 0xF9, 0xA4, 0xB0, 0x99,
->                               0x92, 0x82, 0xF8, 0x80, 0x90};
->
-> void delay_ms(unsigned int ms)
-> {
->     unsigned int i, j;
->     for (i = 0; i < ms; i++)
->         for (j = 0; j < 1275; j++);
-> }
->
-> void main(void)
-> {
->     unsigned char count = 0;
->     while (1) {
->         P1 = seg[count / 10];
->         P2 = seg[count % 10];
->         delay_ms(500);
->         count++;
->         if (count == 100) count = 0;
->     }
-> }
-> ```
-
 ## Why it works
 
-==A seven-segment display is eight LEDs (a–g and dp) in one package; a lookup table turns each digit into the byte that lights the right segments.==
+==A seven-segment display is eight LEDs (a–g and dp) in one package; a lookup table turns each digit into the byte that lights the right segments.== Two ports drive two displays directly (static drive); four or more digits share segment lines and are switched on one at a time very fast (**multiplexing**).
 
-- **Common anode:** all anodes join to +5 V; a port bit of 0 sinks current and lights that segment, matching the 8051's strong sink.
-- `count / 10` gives the tens digit, `count % 10` the units: 47 → 4 and 7.
-- Two ports drive two displays directly (static drive). For four or more digits, displays share the segment lines and are switched on one at a time very fast (**multiplexing**), saving pins.
+| What you typed or saw | What it means |
+|---|---|
+| Common anode to +5 V | All segment anodes joined; a port bit of **0** lights that segment |
+| Bit order dp g f e d c b a | P2.7 = dp … P2.0 = a, the wiring order |
+| C0, F9, A4 … 90 | Segment codes for 0–9: e.g. 0 = 1100 0000 (all on except g and dp) |
+| `count / 10`, `count % 10` | Tens and units digits: 47 → 4 and 7 |
+| `if (count == 100) count = 0;` | Restart after 99 |
+| P1 = C0, P2 = F9 | Display "01" in the Keil Port windows |
+| 330 Ω per segment | Each segment is an LED and needs its current limited (real board) |
 
 ## Try it
 

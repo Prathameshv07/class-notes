@@ -19,7 +19,7 @@ To configure IOS IPS on a router using the CLI, modify a signature to alert and 
 ## Before the lab
 
 - **Software:** Cisco Packet Tracer 8.x or later.
-- **File:** your saved **practical4.pkt** (no ACLs or firewall). The syslog server from Practical 2 must work. IPS goes on **R1**.
+- **File:** **Base A** (`practical4.pkt`, see [[lab-network]]). The syslog server must be on. IPS goes on **R1**, the head-office router.
 - **Logins:** R1 console **Admin1 / admin1pa55**, enable **ciscoenpa55**.
 - **Revise:** [[ids-ips]] (signatures, IDS versus IPS); syslog levels from [[ntp-syslog-practical]].
 
@@ -159,9 +159,26 @@ flowchart LR
 ## Why it works
 
 - ==An IPS compares traffic with signatures (attack patterns) and can act on a match in real time.==
-- The router has little memory, so ==all signatures are retired first and only the basic set is loaded==.
 - ==`produce-alert` logs the event; `deny-packet-inline` drops the packet==, turning detection into prevention.
-- Applied **out** on G0/0, it inspects packets heading into the protected LAN; PC-A's outgoing pings leave by G0/1 and are not affected.
+- Applied **out** on G0/0, it inspects packets heading into the head-office LAN; PC-A's own outgoing pings leave by G0/1.
+
+| What you see or type | Meaning |
+|---|---|
+| `securityk9` licence | IPS is part of the router's security feature set |
+| `mkdir ipsdir` / `flash:ipsdir` | A folder in the router's flash memory for signature files |
+| `ip ips name iosips` | The IPS rule's name (you choose it) |
+| `ip ips notify log` | Report alerts as syslog messages |
+| `category all` → `retired true` | Unload every signature (to save memory) |
+| `ios_ips basic` → `retired false` | Load back only the basic set |
+| `[confirm]` | Press Enter to accept; anything else discards the changes |
+| `ip ips iosips out` | Inspect packets **leaving** this interface |
+| `signature 2004 0` | Signature 2004 = ICMP echo request; `0` = its sub-signature |
+| `retired false` / `enabled true` | Load the signature and switch it on |
+| `%IPS-6-ENGINE_BUILDS_STARTED` | Signatures are being compiled (severity 6, informational) |
+| `%IPS-4-SIGNATURE` | An alert (severity 4, warning) |
+| `Sig:2004 Subsig:0 Sev:25` | Which signature fired, and its severity score |
+| `[192.168.3.3:0 -> 192.168.1.3:0]` | Source → destination; port `0` because ICMP has no ports |
+| `RiskRating:25` | The IPS's risk score for this event (0–100) |
 
 ## Try it
 

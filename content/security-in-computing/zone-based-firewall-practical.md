@@ -19,7 +19,7 @@ To configure a Zone-Based Policy Firewall on a router so that inside hosts can s
 ## Before the lab
 
 - **Software:** Cisco Packet Tracer 8.x or later.
-- **File:** your saved **practical4.pkt** (no ACLs). The firewall goes on **R3**.
+- **File:** **Base A** (`practical4.pkt`, see [[lab-network]]). The firewall goes on **R3**, the branch router.
 - **Logins:** R3 SSH **SSHadmin / ciscosshpa55**; R1 console **Admin1 / admin1pa55**.
 - **Revise:** [[zones-of-trust]] and stateful inspection in [[firewalls]].
 
@@ -157,9 +157,23 @@ Zone-pair: IN-2-OUT-ZPAIR
 ## Why it works
 
 - ==Zones group interfaces; a class map picks traffic; a policy map picks the action; a zone pair picks the direction.==
-- ==`inspect` makes the firewall stateful==: it records connections PC-C starts and lets only their replies back in.
-- ==Traffic between two different zones is dropped unless a zone pair allows it==, which is why PC-A cannot start a ping inward.
-- Traffic to the router itself (OSPF, SSH) uses the built-in **self zone**, allowed by default.
+- ==`inspect` makes the firewall stateful==: it remembers connections PC-C starts and lets only their replies back in.
+- ==Traffic between two different zones is dropped unless a zone pair allows it.==
+
+| What you see or type | Meaning |
+|---|---|
+| `license boot module c2900 technology-package securityk9` | Turn on the 2911's security feature set (needed for the firewall) |
+| `% use 'write' command …` / `reload` | The licence takes effect only after saving and restarting |
+| `IN-ZONE`, `OUT-ZONE` | Zone names you choose: branch LAN side and ISP side |
+| `access-list 101 permit ip 192.168.3.0 0.0.0.255 any` | Selects traffic coming from the branch LAN |
+| `class-map type inspect match-all` | A traffic class for the firewall; `match-all` = every `match` line must be true |
+| `policy-map type inspect` + `inspect` | What to do with the class: track it statefully |
+| `pass` / `drop` (other actions) | Allow one way without state / discard |
+| `zone-pair … source IN-ZONE destination OUT-ZONE` | The policy applies to traffic **started** from inside going out |
+| `zone-member security IN-ZONE` | Put this interface in that zone |
+| `Session … (192.168.3.3:1025)=>(192.168.1.5:80)` | PC-C's temporary port 1025 talking to the server's web port 80 |
+| `SIS_OPEN` | The session is open and being tracked |
+| Self zone | The router itself; OSPF and SSH to R3 are allowed by default |
 
 ## Try it
 

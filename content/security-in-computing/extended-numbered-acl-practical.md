@@ -19,9 +19,9 @@ To configure, apply and verify an extended numbered ACL that lets a remote LAN r
 ## Before the lab
 
 - **Software:** Cisco Packet Tracer 8.x or later.
-- **File:** your saved **practical4.pkt**. Every Unit 2 practical (5–8) starts from this file, so one practical's ACLs do not affect the next.
+- **File:** **Base A** (`practical4.pkt`, see [[lab-network]]). Save As `practical5.pkt`; never overwrite the base.
 - **Logins:** R1 console **Admin1 / admin1pa55**, enable secret **ciscoenpa55**.
-- **Revise:** wildcard masks (`0.0.0.255` = a /24; `host` = one address); ports HTTP 80 (`www`), FTP 21; [[authorization]] (default deny).
+- **Revise:** wildcard masks in [[ip-addressing-and-subnet-masks]] (Q7); [[authorization]] (default deny).
 
 ## Diagram
 
@@ -120,10 +120,26 @@ Extended IP access list 100
 
 ## Why it works
 
-- ==Extended ACLs (100–199) match source, destination, protocol and port==, so "web to one server" can be allowed while everything else is blocked.
+- ==Extended ACLs match source, destination, protocol and port==, so "web to one server" can be allowed while everything else is blocked.
 - ==The router checks lines top to bottom and stops at the first match==; every ACL ends with an invisible `deny any`, which is why `permit ip any any` is needed.
 - ==Extended ACLs go close to the source== (R3), so unwanted traffic is dropped before it crosses the network.
-- Only one ACL per interface, per direction, per protocol.
+
+| What you see or type | Meaning |
+|---|---|
+| `100` | ACL number; 100–199 (and 2000–2699) mean **extended** |
+| `permit` / `deny` | Allow or drop matching packets |
+| `tcp`, `icmp`, `ip` | Protocol to match; `ip` matches every protocol |
+| `192.168.3.0 0.0.0.255` | Source: the whole branch LAN (wildcard for a /24) |
+| `host 192.168.1.5` | Destination: exactly one address (the server) |
+| `eq www` | Destination port equal to 80 (HTTP) |
+| `echo` | ICMP echo request: the "ping" packet itself |
+| `any` | Any address |
+| `ip access-group 100 in` | Apply ACL 100 to packets **entering** this interface |
+| FTP user `cisco` / `cisco` | Packet Tracer server's default FTP login |
+| `10`, `20`, `30`, `40` | Sequence numbers the router gives each line |
+| `(12 match(es))` | How many packets that line has matched so far |
+| `Reply from 192.168.3.1: Destination host unreachable.` | R3 dropped the packet and told PC-C so |
+| `Inbound access list is 100` | ACL 100 is active in the `in` direction |
 
 ## Try it
 

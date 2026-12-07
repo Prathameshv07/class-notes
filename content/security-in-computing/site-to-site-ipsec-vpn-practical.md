@@ -20,9 +20,9 @@ To configure and verify a site-to-site IPsec VPN between two routers, so that tr
 ## Before the lab
 
 - **Software:** Cisco Packet Tracer 8.x or later.
-- **File:** your saved **practical4.pkt**. R1 and R3 are the VPN gateways; R2 plays the ISP in the middle.
+- **File:** **Base A** (`practical4.pkt`, see [[lab-network]]). R1 (head office) and R3 (branch) are the VPN gateways; R2 plays the ISP.
 - **Logins:** R1 console **Admin1 / admin1pa55**, enable **ciscoenpa55**.
-- **Revise:** [[symmetric-encryption]], [[public-key-encryption]] (key exchange) and hashes for integrity.
+- **Revise:** [[symmetric-encryption]], [[public-key-encryption]] (key exchange) and hashes for integrity; [[lab-network]].
 
 ## Diagram
 
@@ -175,10 +175,31 @@ interface: GigabitEthernet0/1
 
 ## Why it works
 
-- ==Phase 1 (ISAKMP/IKE) authenticates the two routers with the pre-shared key and uses Diffie-Hellman to build a secure channel.==
-- ==Phase 2 creates the IPsec tunnel: ESP with AES encrypts the data, SHA-HMAC proves it was not changed.==
-- ==The crypto ACL decides which traffic is "interesting"==; only LAN-to-LAN traffic is encrypted, while OSPF and other traffic continue normally.
-- R2 forwards the packets but sees only encrypted ESP data.
+**What is the problem?** Head-office and branch traffic crosses R2, the ISP. Anyone at the ISP could read or change it.
+
+**How do the routers agree on a secret?** In **phase 1 (IKE)**, R1 and R3 prove who they are with the pre-shared key and use Diffie-Hellman to agree on keys without sending them.
+
+**How is the data protected?** In **phase 2**, every packet between the two LANs is encrypted (AES) and fingerprinted (SHA) inside an IPsec tunnel. ==R2 still forwards the packets but sees only scrambled data.==
+
+Steps 2–7 set up the tunnel; Steps 8–9 prove it works.
+
+| What you see or type | Meaning |
+|---|---|
+| `access-list 110 permit ip 192.168.1.0 … 192.168.3.0 …` | "Interesting traffic": only head office ↔ branch LAN traffic is encrypted |
+| `crypto isakmp policy 10` | Phase 1 settings; `10` is a priority number (lower is tried first) |
+| `encryption aes 256` | Phase 1 encrypted with AES, 256-bit key |
+| `authentication pre-share` | Routers prove identity with a shared key |
+| `group 5` | Diffie-Hellman group 5 (1536-bit) for agreeing on keys |
+| `crypto isakmp key vpnpa55 address 10.2.2.1` | The shared key, used only with this peer |
+| `transform-set VPN-SET esp-aes esp-sha-hmac` | Phase 2: ESP encrypts with AES and checks integrity with SHA-HMAC |
+| `crypto map VPN-MAP 10 ipsec-isakmp` | Ties it together; `10` = entry number; keys made by IKE |
+| `set peer` / `match address 110` | The router at the other end / which traffic uses the tunnel |
+| `%CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is ON` | The interface is now ready to build tunnels |
+| `local ident` / `remote ident` | The two LANs protected by the tunnel |
+| `current_peer 10.2.2.1 port 500` | IKE talks on UDP port 500 |
+| `#pkts encaps / encrypt / digest` | Packets wrapped, encrypted and fingerprinted on the way out |
+| `#pkts decaps / decrypt / verify` | Packets unwrapped, decrypted and checked on the way in |
+| `QM_IDLE` | Phase 1 is complete and idle, ready for phase 2 ("quick mode") |
 
 ## Try it
 

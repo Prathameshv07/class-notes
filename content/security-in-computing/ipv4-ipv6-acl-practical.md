@@ -20,9 +20,9 @@ To restrict SSH management of a router to one admin PC, block spoofed and unwant
 ## Before the lab
 
 - **Software:** Cisco Packet Tracer 8.x or later.
-- **File:** your saved **practical4.pkt** (no ACLs). Do not start from Practical 5.
+- **File:** **Base A** (`practical4.pkt`, see [[lab-network]]). Do not start from Practical 5.
 - **Logins:** R1 console **Admin1 / admin1pa55** (enable **ciscoenpa55**); R3 SSH **SSHadmin / ciscosshpa55**.
-- **Revise:** ACL order and implicit deny ([[extended-numbered-acl-practical]]); spoofing and ping sweeps ([[threats-and-attacks]]); IPv6 notation (`::`, `/64`).
+- **Revise:** ACL order and implicit deny ([[extended-numbered-acl-practical]]); spoofing and ping sweeps ([[threats-and-attacks]]); [[ospf-basics]].
 
 ## Diagram
 
@@ -163,10 +163,28 @@ IPv6 access list BLOCK-PING-PCA
 
 ## Why it works
 
-- ==`access-class` filters access to the router's own VTY lines==; `ip access-group` filters traffic passing through an interface. A standard ACL is enough because only the source matters.
+- ==`access-class` filters access to the router's own VTY lines==; `ip access-group` filters traffic passing through an interface.
 - ==Packets arriving from outside should never carry R1's own LAN or loopback addresses==; if they do, they are spoofed.
-- Blocking inbound `echo` stops ping sweeps but still lets echo **replies** to inside users return.
-- ==IPv6 ACLs are named, use prefixes, are applied with `ipv6 traffic-filter`==, and IPv4 ACLs never filter IPv6 traffic.
+- ==IPv6 ACLs are named, use prefixes and are applied with `ipv6 traffic-filter`==; IPv4 ACLs never filter IPv6.
+
+| What you see or type | Meaning |
+|---|---|
+| `access-list 10 permit host 192.168.1.3` | ACL 10: numbers 1–99 are **standard** ACLs, which match only the source |
+| `access-class 10 in` | Apply ACL 10 to incoming remote logins on the VTY lines |
+| `access-list 120 …` | Extended ACL on R1 (100–199) |
+| `deny ip 192.168.1.0 0.0.0.255 any` | Arriving from outside with R1's own LAN as source = spoofed |
+| `127.0.0.0 0.255.255.255` | Loopback range (127.x.x.x); never valid on a real network |
+| `deny icmp any 192.168.1.0 0.0.0.255 echo` | Drop incoming ping requests to the head-office LAN; replies still pass |
+| `ip access-group 120 in` on G0/1 | Check packets entering R1 from the ISP side |
+| `Reply from 10.1.1.1 … unreachable` | R1 dropped the ping and answered from its ISP-facing address |
+| `ipv6 unicast-routing` | Let the router forward IPv6 (off by default) |
+| `ipv6 router ospf 10` / `router-id` | OSPF for IPv6 (OSPFv3), process 10; the ID is still written like an IPv4 address |
+| `2001:db8:…/64` | `2001:db8::` is the range reserved for examples; `/64` is the normal LAN prefix |
+| `::` | A run of zero groups written once (2001:db8:1::1 = 2001:db8:1:0:0:0:0:1) |
+| `ipv6 ospf 10 area 0` | Turn OSPFv3 on for this interface (OSPFv3 has no `network` command) |
+| `BLOCK-PING-PCA` | A name you choose; IPv6 ACLs are always named |
+| `ipv6 traffic-filter … in` | Apply the IPv6 ACL to packets entering the interface |
+| `sequence 10`, `20` | Line numbers inside the named ACL |
 
 ## Try it
 

@@ -20,9 +20,9 @@ To configure SSH version 2 on a Cisco router for encrypted remote management, an
 ## Before the lab
 
 - **Software:** Cisco Packet Tracer 8.x or later.
-- **File:** your saved **practical2.pkt**. SSH is configured on **R3**.
+- **File:** your saved **practical2.pkt**. SSH is configured on **R3**, the branch router of the [[lab-network]].
 - **Logins used:** user **SSHadmin** / **ciscosshpa55**; enable secret **ciscoenpa55**; old Telnet password **ciscovtypa55** (Step 2 only).
-- **Revise:** [[public-key-encryption]] in outline (SSH uses a key pair); Telnet is TCP 23, SSH TCP 22.
+- **Revise:** [[public-key-encryption]] in outline (SSH uses a key pair); [[cisco-cli-basics]] (line configuration mode).
 
 ## Diagram
 
@@ -149,10 +149,24 @@ Trying 192.168.3.1 ...
 
 Telnet sends everything, including passwords, as plain text; anyone capturing traffic can read them.
 
-- ==SSH encrypts the whole session using keys created by `crypto key generate rsa`==; the key pair is named from the hostname and domain, so the domain must be set first.
-- SSH version 2 needs a key of at least 768 bits; version 1 is weak.
+- ==SSH encrypts the whole session using keys created by `crypto key generate rsa`.==
 - ==`transport input ssh` refuses Telnet; `login local` checks individual usernames== instead of one shared line password.
-- `authentication-retries 2` slows down password guessing.
+
+| What you see or type | Meaning |
+|---|---|
+| `enable secret ciscoenpa55` | Password for privileged mode, stored as a hash |
+| `line vty 0 4` | The 5 virtual lines (0 to 4) used for remote logins: up to 5 sessions at once |
+| `password …` + `login` | One shared line password (the weak method SSH replaces) |
+| `Trying 192.168.3.1 ...Open` | Telnet reached R3's LAN address, its nearest interface to PC-C |
+| `ip domain-name ccnasecurity.com` | Needed because keys are named hostname.domain (R3.ccnasecurity.com) |
+| `username SSHadmin secret …` | A personal account, password stored as a hash |
+| Modulus `[512]` → `1024` | Key length in bits; 512 is the default but too short for SSH v2 (minimum 768) |
+| `SSH 1.99 has been enabled` | "1.99" means versions 1 and 2 both allowed, until `ip ssh version 2` |
+| `ip ssh time-out 90` | Seconds allowed to finish logging in |
+| `ip ssh authentication-retries 2` | Disconnect after 2 wrong passwords |
+| `% Connection refused by remote host` | R3 rejected Telnet because the lines accept only SSH |
+| `ssh -l SSHadmin 192.168.3.1` | `-l` = login (user) name |
+| `ssh -v 2 -l SSHadmin 10.2.2.1` | `-v 2` = use SSH version 2; 10.2.2.1 is R3's address on the R2–R3 link |
 
 ## Try it
 

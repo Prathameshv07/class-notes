@@ -20,7 +20,7 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
 ## Before the lab
 
 - **Software:** Cisco Packet Tracer 8.x or later (free from Cisco Networking Academy).
-- **File:** none; you build the topology. Practicals 2–8 reuse it, so **save it carefully**.
+- **File:** none; you build the head office–ISP–branch part of the [[lab-network]]. Practicals 2–4 grow it into **Base A**, so save it carefully.
 - **Revise first:** [[ip-addressing-and-subnet-masks]] (/24 and /30), [[ospf-basics]] (neighbours, area 0), [[cisco-cli-basics]] (the `>`, `#` and `(config)#` prompts), and [[authentication]].
 
 ## Diagram

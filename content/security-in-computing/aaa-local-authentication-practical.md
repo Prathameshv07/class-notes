@@ -19,9 +19,9 @@ To enable AAA on a Cisco router and authenticate console and SSH logins against 
 ## Before the lab
 
 - **Software:** Cisco Packet Tracer 8.x or later (free from Cisco Networking Academy).
-- **File:** your saved **practical3.pkt** (Practicals 1–3 working). AAA is configured on **R1**.
+- **File:** your saved **practical3.pkt** (Practicals 1–3 working). AAA is configured on **R1**. Saved at the end, this file is **Base A** of the [[lab-network]]: keep it safe.
 - **Logins used:** user **Admin1** / **admin1pa55**; enable secret **ciscoenpa55**.
-- **Revise:** [[authentication]] and [[authorization]] (what A, A and A mean); the SSH steps in [[ssh-remote-access-practical]].
+- **Revise:** [[authentication]] and [[authorization]] (what A, A and A mean); the SSH steps in [[ssh-remote-access-practical]]; [[cisco-cli-basics]].
 
 > [!warning] Avoid locking yourself out
 > After Step 3 the console asks for a username. Create the user in Step 2 **before** turning AAA on.
@@ -162,9 +162,21 @@ Write these in your journal:
 Shared line passwords cannot tell admins apart. AAA gives each admin an individual account and one login policy for every access method.
 
 - ==`aaa new-model` switches login control from line passwords to AAA method lists.==
-- **Method list:** an ordered list of where to check credentials; `local` means the router's own user database.
-- ==The **default** list applies to every line without a named list; a **named** list applies only where you assign it==, so console and SSH can follow different rules.
-- In companies the list reads `group tacacs+ local`: check the central server first, and fall back to the local account if it is down.
+- ==A **default** list applies to every line without a named list; a **named** list applies only where you assign it.==
+
+| What you see or type | Meaning |
+|---|---|
+| `username Admin1 secret admin1pa55` | Personal account; `secret` stores a hash |
+| `aaa new-model` | Turn on AAA; from now on, method lists decide logins |
+| `aaa authentication login default local` | The **default** list checks the **local** user database |
+| `line console 0` | The physical console port (only one: 0) |
+| `login authentication default` | Use the default list on this line |
+| `User Access Verification` / `Username:` | The AAA login prompt, replacing the old `Password:` prompt |
+| `SSH-LOGIN` | A list name you choose; it must match exactly where it is used |
+| `line vty 0 4` | The 5 remote-login lines |
+| `% Login invalid` | Username or password wrong (both case-sensitive) |
+| `AAA: Warning authentication list … is not defined` | A line uses a list name that was never created |
+| `group tacacs+ local` (in real networks) | Ask the central server first, fall back to local accounts if it is down |
 
 ## Try it
 

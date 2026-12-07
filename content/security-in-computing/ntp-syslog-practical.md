@@ -20,8 +20,8 @@ To synchronise router clocks with an authenticated NTP server and send router lo
 ## Before the lab
 
 - **Software:** Cisco Packet Tracer 8.x or later.
-- **File:** your saved **practical1.pkt** (OSPF with MD5 working).
-- **Revise:** why logs and correct time matter ([[security-methodology]], detective controls); syslog severity levels 0–7; NTP uses UDP 123, syslog UDP 514.
+- **File:** your saved **practical1.pkt** (OSPF with MD5 working). This practical adds the server to the head-office LAN of the [[lab-network]].
+- **Revise:** why logs and correct time matter ([[security-methodology]], detective controls); [[cisco-cli-basics]] (messages and severity numbers).
 
 ## Diagram
 
@@ -136,9 +136,24 @@ Time                      HostName       Message
 Logs answer "what happened, where?"; correct time answers "when?", and lets events from many devices be put in order.
 
 - ==NTP authentication makes routers accept time only from a server that knows the shared key==, so an attacker cannot shift clocks and spoil the logs as evidence.
-- `ntp update-calendar` saves the time to the hardware clock so it survives a reload.
 - ==`logging host` sends a copy of every message to the server==, so an intruder cannot erase the evidence on the router alone.
-- In `%LINK-5-CHANGED`, the **5** is the severity: 0 Emergency … 7 Debugging; lower is more serious.
+
+| What you see or type | Meaning |
+|---|---|
+| Server `192.168.1.5` on S1 Fa0/2 | A free address on the head-office LAN, next to PC-A |
+| NTP Key `1`, Password `NTPpa55` | Key number and shared secret; must match the routers' key 1 |
+| `.!!!!` / `Success rate is 80 percent` | `.` = no reply, `!` = reply; the first packet waits for address lookup (ARP) |
+| `ntp authenticate` | Accept only authenticated time |
+| `ntp authentication-key 1 md5 NTPpa55` | Define key 1, MD5 fingerprint, secret `NTPpa55` |
+| `ntp trusted-key 1` | Key 1 may be used to trust a server |
+| `ntp server 192.168.1.5 key 1` | Take time from this server, checked with key 1 |
+| `ntp update-calendar` | Also set the hardware clock, so the time survives a reload |
+| `*` before the time in `show clock` | Clock not yet trusted (not synchronised) |
+| `stratum 2` | The server is stratum 1 (time source); the router is one step away |
+| `service timestamps log datetime msec` | Stamp each log with date and time to the millisecond |
+| `logging host 192.168.1.5` | Send logs to the server over UDP port 514 |
+| `%LINK-5-CHANGED` | Severity 5 (notification); 0 = emergency … 7 = debugging |
+| HostName 192.168.1.1, 10.1.1.2, 10.2.2.1 | Each router sends from the interface facing the server |
 
 ## Try it
 

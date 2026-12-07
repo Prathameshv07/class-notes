@@ -69,6 +69,7 @@ Faded links are not written yet.
 
 Networking basics from earlier semesters that the practicals assume.
 
+- [[lab-network]]: the one network design and base files used by every practical
 - [[ip-addressing-and-subnet-masks]]
 - [[ospf-basics]]
 - [[cisco-cli-basics]]

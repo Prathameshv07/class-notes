@@ -89,7 +89,7 @@ All three routers run OSPF in area 0 ([[ospf-basics]]).
 | Base | What it contains | How it is made | Practicals that start from it |
 |---|---|---|---|
 | ==Base A (routers)== | Head office, ISP and branch with OSPF + MD5, NTP/syslog, SSH, AAA | End of Practical 4 (`practical4.pkt`) | 5, 6, 7, 8, 11 |
-| ==Base B (switch block)== | Base A plus switch S2 and PC-B under R1, two links S1–S2 | First step of Practical 9 or 10 (`base-B.pkt`) | 9, 10 |
+| ==Base B (switch block)== | Base A plus switch S2 and PC-B (S2 Fa0/18) under R1, two links S1–S2 (Fa0/23–24) | First step of Practical 9 or 10 (`base-B.pkt`) | 9, 10 |
 | ==Base C (firewall)== | Base A with the ASA in place of R3, basic ASA settings working | End of Practical 12 (`practical12.pkt`) | 13, 14 |
 
 Practicals 1–4 build Base A step by step; Practical 12 builds Base C.

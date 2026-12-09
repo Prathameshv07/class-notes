@@ -100,7 +100,7 @@ Most organisations start with this kind of ==**risk matrix**==.
 - **ARO** (Annualised Rate of Occurrence): expected incidents per year.
 - **ALE** (Annualised Loss Expectancy) $= SLE \times ARO$
 
-==`SLE = AV × EF, and ALE = SLE × ARO.`==
+==SLE = AV × EF, and ALE = SLE × ARO.==
 
 - ==**Strength:** objective numbers that management understands==; supports cost–benefit decisions ([[justifying-security-investment]]).
 - ==**Weakness:**== good data on probabilities is often unavailable.

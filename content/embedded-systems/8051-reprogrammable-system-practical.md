@@ -6,7 +6,7 @@ unit: 1
 type: practical
 practical: 2
 syllabus: [UITIV-006, UDSIV-006]
-status: draft
+status: reviewed
 sources:
   - "Muhammad Ali Mazidi and Janice Mazidi, The 8051 Microcontroller and Embedded Systems, Pearson, Ch. 7 (verify)"
   - "Microchip (Atmel), AT89C51 datasheet: DC characteristics, IOL limits"

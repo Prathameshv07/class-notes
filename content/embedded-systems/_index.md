@@ -102,3 +102,9 @@ Tools: Keil µVision (C51) for every practical; Proteus whenever a circuit is si
 17. [[temperature-monitoring-practical]]
 18. [[elevator-control-practical]]
 19. [[proteus-keil-simulation-practical]]: interrupt-driven stopwatch
+
+## Viva
+
+One viva note per unit of practicals: 8–10 understanding questions, answers collapsed.
+
+- Unit 1: [[embedded-systems-unit-1-viva]]

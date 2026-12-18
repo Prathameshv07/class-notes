@@ -36,8 +36,8 @@ One note per lecture: 30 hours, 30 notes. Faded links are not written yet.
 2. [[universal-gates]]: NAND, NOR; building other gates from them
 3. [[xor-xnor-gates]]
 4. [[boolean-algebra-laws]]
-5. [[boolean-simplification]]: worked simplifications
-6. [[de-morgans-theorem]]
+5. [[de-morgans-theorem]]
+6. [[boolean-simplification]]: worked simplifications, incl. De Morgan
 7. [[expression-to-circuit]]: drawing, simplifying and comparing logic circuits
 
 ### Module 2 · Digital Circuit Design

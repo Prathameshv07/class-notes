@@ -5,180 +5,75 @@ subject: digital-electronics
 unit: 2
 type: theory
 syllabus: [UITII-004, UDSII-005]
+lectures: 0.5
 status: draft
 sources:
-  - "M. Morris Mano, Digital Logic and Computer Design, Ch. 2 (verify)"
-  - "Floyd, Digital Fundamentals, Ch. 4 (verify)"
+  - "M. Morris Mano, Digital Logic and Computer Design, Ch. 2, algebraic manipulation (verify)"
+  - "Floyd, Digital Fundamentals, Ch. 4, simplification using Boolean algebra (verify)"
 ---
 
-## Why should you care?
+## Hook
 
-A housing society wants its gate barrier to open when a resident's tag is read. The first design, written straight from the rules, needed ten gates. After simplification it needed two. Same behaviour, a fifth of the hardware.
-
-Simplification is the most common numerical in this unit. You take a long expression and apply the laws from the last lecture, step by step, until nothing more can be removed. Each step must name the law used, so the examiner can follow your reasoning.
-
-The good news: a handful of patterns appear again and again. Once you spot them, most questions take only four or five lines.
-
-## In one line
-
-Simplifying a Boolean expression means applying Boolean laws step by step to get an equivalent expression with fewer terms and fewer variables, so that the circuit needs fewer gates.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Majority function before and after simplification
-  accDescr: The expression with four three-variable terms needs four 3-input AND gates, three NOT gates and a 4-input OR. After simplification to AB plus BC plus AC, it needs three 2-input AND gates and one 3-input OR.
-  O["Before: A bar·BC + A·B bar·C + AB·C bar + ABC (4 AND3, 3 NOT, 1 OR4)"] -->|"idempotent + distributive + complement"| S["After: AB + BC + AC (3 AND2, 1 OR3)"]
-```
-
-## Analogy and real-life example
-
-### Analogy: simplifying directions
-
-"Turn left, walk 100 m, turn right, turn right again, turn right once more" is the same as "turn left, walk 100 m, turn left". Three right turns make one left turn. Simplification removes the wasted moves without changing where you end up.
-
-### Real system: the gate barrier
-
-A society barrier opens if (tag valid AND gate is the main gate) OR (tag valid AND gate is not the main gate) OR (tag valid AND guard override). With T = tag valid, M = main gate, G = override: $Y = TM + T\overline{M} + TG$. Using Q3's pattern, $TM + T\overline{M} = T$, and then $T + TG = T$ by absorption. So $Y = T$: the barrier only needs the tag reader. The "main gate" and "override" inputs never mattered.
+"Turn left, walk 100 m, then turn right three times" gets you to the same place as "turn left, walk 100 m, turn left". The extra turns were wasted. A logic expression written straight from a rule book often has the same kind of waste. **Simplifying** it with the Boolean laws and De Morgan's theorem gives the same truth table with fewer gates: cheaper, faster and using less power.
 
 ## Explained
 
-### Q1. Why do we simplify Boolean expressions? [2M]
+### Q1. Simplify $Y = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$ and compare the circuits. ⭐
 
-==Simplification gives an equivalent expression with fewer terms and literals, so the circuit is smaller.==
+==Simplifying a Boolean expression means applying Boolean laws step by step to get an equivalent expression with fewer terms and literals, so the circuit needs fewer gates.==
 
-- ==**Fewer gates:**== lower cost and less chip area.
-- ==**Fewer gate levels:**== faster circuit (less propagation delay).
-- ==**Lower power use**== and less heat.
-- ==**Fewer connections:**== more reliable, easier to test.
+This is the **majority function** (1 when at least two inputs are 1). The trick is to repeat ABC, because it pairs with each of the other three terms.
 
-A **literal** is a variable or its complement (A, $\overline{A}$). "Simplest" usually means fewest literals and terms.
+1. ==**Idempotent, repeat ABC:**== $\overline{A}BC + A\overline{B}C + AB\overline{C} + ABC + ABC + ABC$
+2. ==**Regroup in pairs:**== $(\overline{A}BC + ABC) + (A\overline{B}C + ABC) + (AB\overline{C} + ABC)$
+3. ==**Distributive, take out the common part:**== $BC(\overline{A} + A) + AC(\overline{B} + B) + AB(\overline{C} + C)$
+4. ==**Complement and identity:**== $Y = AB + BC + AC$
+5. ==**Gate saving:**== from 3 NOT, 4 three-input AND and 1 four-input OR to 3 two-input AND and 1 OR.
 
-### Q2. What steps should you follow to simplify an expression? ⭐
+```mermaid
+flowchart LR
+  accTitle: Majority circuit after simplification
+  accDescr: Inputs A, B and C feed three AND gates producing AB, BC and AC. The three outputs feed one OR gate, giving Y equals AB plus BC plus AC.
+  A["A"] --> G1["AND: AB"]
+  B["B"] --> G1
+  B --> G2["AND: BC"]
+  C["C"] --> G2
+  A --> G3["AND: AC"]
+  C --> G3
+  G1 & G2 & G3 --> OR["OR"]
+  OR --> Y["Y = AB + BC + AC"]
+```
 
-1. ==**Remove brackets**== by multiplying out (distributive law) where it helps.
-2. ==**Look for a common factor**== and take it out: $AB + A\overline{B} = A(B + \overline{B})$.
-3. ==**Apply complement and identity:**== $B + \overline{B} = 1$, $A \cdot 1 = A$.
-4. ==**Apply absorption:**== $A + AB = A$, $A + \overline{A}B = A + B$.
-5. ==**Use idempotent to repeat a term**== when one term can help two others: $X = X + X$.
-6. ==**Stop when no law reduces it further**,== and check with a truth table if time allows.
+**Everyday example:** in a talent show with three judges, a contestant goes through when at least two press "yes". The voting box is exactly $AB + BC + AC$.
 
-Write the law name beside every step.
+### Q2. Simplify $Y = \overline{\overline{A + B} + \overline{A + \overline{B}}}$ using De Morgan's theorem and Boolean laws. ⭐
 
-### Q3. Simplify $Y = AB + A\overline{B}$. [2M]
+==A De Morgan simplification first breaks the outer bar, then uses the Boolean laws on what is left.==
 
-| Step | Expression | Law |
-|---|---|---|
-| 1 | $AB + A\overline{B}$ | Given |
-| 2 | $A(B + \overline{B})$ | Distributive (take out A) |
-| 3 | $A \cdot 1$ | Complement |
-| 4 | $A$ | Identity |
+1. ==**De Morgan on the outer bar:**== $\overline{\overline{A + B}} \cdot \overline{\overline{A + \overline{B}}}$
+2. ==**Involution (double bars cancel):**== $(A + B)(A + \overline{B})$
+3. ==**Special distributive law:**== $A + B\overline{B}$
+4. ==**Complement ($B\overline{B} = 0$):**== $A + 0$
+5. ==**Identity:**== $Y = A$
+6. ==**Name the law at every step:**== the law carries marks in the exam.
 
-$Y = A$. The circuit needs **no gates**: just a wire from A.
+```flow
+scissors: Break the outer bar -> undo-2: Cancel double bars -> split: Distributive law -> sparkles: Y = A
+```
 
-### Q4. Simplify $Y = AB + ABC + A\overline{B}$. [2M]
+**Everyday example:** a society barrier rule reads "open if (tag valid AND main gate) OR (tag valid AND NOT main gate)", that is $TM + T\overline{M}$, which simplifies to **T**. The barrier needs only the tag reader; the main-gate sensor never mattered.
 
-| Step | Expression | Law |
-|---|---|---|
-| 1 | $AB + ABC + A\overline{B}$ | Given |
-| 2 | $AB(1 + C) + A\overline{B}$ | Distributive |
-| 3 | $AB + A\overline{B}$ | Null ($1 + C = 1$), identity |
-| 4 | $A(B + \overline{B}) = A$ | Distributive, complement, identity |
+## Quick quiz
 
-$Y = A$.
+### Q3. Simplify $Y = \overline{A}\,\overline{B} + \overline{A}B + AB$.
 
-### Q5. Simplify $Y = (A + B)(A + \overline{B})$. [2M]
+> [!answer]- Answer
+> $\overline{A}(\overline{B} + B) + AB = \overline{A} + AB$ (distributive, complement), then absorption $\overline{A} + AB = \overline{A} + B$. So $Y = \overline{A} + B$.
 
-| Step | Expression | Law |
-|---|---|---|
-| 1 | $(A + B)(A + \overline{B})$ | Given |
-| 2 | $A + B\overline{B}$ | Distributive: $(A + B)(A + C) = A + BC$ |
-| 3 | $A + 0$ | Complement |
-| 4 | $A$ | Identity |
+## Summary
 
-$Y = A$. (This is the **dual** of Q3.)
-
-### Q6. Simplify $Y = \overline{A}\,\overline{B} + \overline{A}B + AB$. ⭐
-
-| Step | Expression | Law |
-|---|---|---|
-| 1 | $\overline{A}\,\overline{B} + \overline{A}B + AB$ | Given |
-| 2 | $\overline{A}(\overline{B} + B) + AB$ | Distributive (first two terms) |
-| 3 | $\overline{A} \cdot 1 + AB = \overline{A} + AB$ | Complement, identity |
-| 4 | $\overline{A} + B$ | Absorption: $\overline{A} + AB = \overline{A} + B$ |
-
-$Y = \overline{A} + B$.
-
-**Check (truth table):** Y is 0 only for A = 1, B = 0, both in the original (no term matches 10) and in $\overline{A} + B$. Correct.
-
-### Q7. Simplify $Y = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$. ⭐
-
-This is the **majority function**: Y is 1 when at least two inputs are 1. The trick is to **repeat ABC** (idempotent law), because it pairs with each of the other three terms.
-
-| Step | Expression | Law |
-|---|---|---|
-| 1 | $\overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$ | Given |
-| 2 | $\overline{A}BC + A\overline{B}C + AB\overline{C} + ABC + ABC + ABC$ | Idempotent: $ABC = ABC + ABC + ABC$ |
-| 3 | $(\overline{A}BC + ABC) + (A\overline{B}C + ABC) + (AB\overline{C} + ABC)$ | Commutative, associative (regroup) |
-| 4 | $BC(\overline{A} + A) + AC(\overline{B} + B) + AB(\overline{C} + C)$ | Distributive |
-| 5 | $BC + AC + AB$ | Complement, identity |
-
-$Y = AB + BC + AC$: 3 two-input ANDs and one OR, instead of 4 three-input ANDs, 3 NOTs and one OR.
-
-### Q8. Simplify $Y = AB + \overline{A}C + BC$. ⭐
-
-The term BC is **redundant** (the consensus of AB and $\overline{A}C$).
-
-| Step | Expression | Law |
-|---|---|---|
-| 1 | $AB + \overline{A}C + BC$ | Given |
-| 2 | $AB + \overline{A}C + BC(A + \overline{A})$ | Complement, identity ($BC = BC \cdot 1$) |
-| 3 | $AB + \overline{A}C + ABC + \overline{A}BC$ | Distributive |
-| 4 | $AB(1 + C) + \overline{A}C(1 + B)$ | Distributive (regroup) |
-| 5 | $AB + \overline{A}C$ | Null, identity |
-
-$Y = AB + \overline{A}C$.
-
-### Q9. Simplify $Y = ABC + AB\overline{C} + \overline{A}BC$. [2M]
-
-| Step | Expression | Law |
-|---|---|---|
-| 1 | $ABC + AB\overline{C} + \overline{A}BC$ | Given |
-| 2 | $AB(C + \overline{C}) + \overline{A}BC$ | Distributive |
-| 3 | $AB + \overline{A}BC$ | Complement, identity |
-| 4 | $B(A + \overline{A}C)$ | Distributive (take out B) |
-| 5 | $B(A + C)$ | Absorption: $A + \overline{A}C = A + C$ |
-
-$Y = B(A + C) = AB + BC$.
-
-> [!beyond] Beyond the syllabus
-> Algebraic simplification needs practice and some luck in spotting patterns. Engineers use a graphical method called the **Karnaugh map (K-map)**, which finds the simplest form systematically for up to 4–5 variables, and computer algorithms (Quine–McCluskey, Espresso) for larger circuits. You may meet K-maps in later courses.
-
-## Key points
-
-> [!important] Key points
-> - Simplify to reduce gates, delay, power and cost; the truth table stays the same.
-> - Common patterns: $AB + A\overline{B} = A$; $(A + B)(A + \overline{B}) = A$.
-> - Absorption: $A + AB = A$; $A + \overline{A}B = A + B$.
-> - Repeat a term with the idempotent law ($X = X + X$) when it can pair with several others.
-> - Consensus: $AB + \overline{A}C + BC = AB + \overline{A}C$.
-> - Majority: $\overline{A}BC + A\overline{B}C + AB\overline{C} + ABC = AB + BC + AC$.
-> - Name the law at every step; verify with a truth table.
-
-## Common mistakes
-
-> [!warning] Common mistake
-> **Cancelling terms as in ordinary algebra.** You cannot "cancel" A from $A + AB$ to get B. Use absorption: $A + AB = A$.
-
-> [!warning] Common mistake
-> **Dropping a bar.** $\overline{A}B$ and $AB$ are different terms. Copy every bar carefully at each step; most wrong answers come from a lost bar.
-
-> [!warning] Common mistake
-> **Writing steps without law names.** In exams, the law at each step carries marks.
-
-## Sources
-
-- M. Morris Mano, *Digital Logic and Computer Design*, Prentice Hall, Ch. 2, algebraic manipulation (verify).
-- Floyd, *Digital Fundamentals*, Pearson, Ch. 4, simplification using Boolean algebra (verify).
-- University syllabus, Sem 2 Digital Electronics: BSc IT UITII-004 and BSc DS UDSII-005 (same units), Unit 2 (BOS 05/06/2026).
+- Simplify to cut gates, delay and power; the truth table stays the same.
+- Patterns: $AB + A\overline{B} = A$; $(A + B)(A + \overline{B}) = A$; $A + \overline{A}B = A + B$.
+- Repeat a term with the idempotent law when it pairs with several others (majority: $AB + BC + AC$).
+- With bars over sums or products, apply De Morgan to the outer bar first.
+- **Mistake to avoid:** dropping a bar while copying a step. Most wrong answers come from a lost bar.

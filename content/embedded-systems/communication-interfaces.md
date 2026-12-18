@@ -5,143 +5,79 @@ subject: embedded-systems
 unit: 1
 type: theory
 syllabus: [UITIV-005, UDSIV-005]
-status: reviewed
+lectures: 0.5
+status: draft
 sources:
-  - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 2 (verify)"
+  - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 2, onboard and external communication interfaces (verify)"
   - "NXP Semiconductors, UM10204 I2C-bus specification and user manual (verify)"
-  - "Muhammad Ali Mazidi and Janice Mazidi, The 8051 Microcontroller and Embedded Systems, Pearson, Ch. 10 (serial communication) (verify)"
+  - "Muhammad Ali Mazidi and Janice Mazidi, The 8051 Microcontroller and Embedded Systems, Pearson, Ch. 10, serial communication (verify)"
 ---
 
-## Why should you care?
+## Hook
 
-Open a smartwatch and you find a microcontroller, a heart-rate sensor, a motion sensor, a display, a flash memory chip and a Bluetooth radio. They all have to talk to each other, and the watch has to talk to your phone.
-
-If every chip used its own private connection with dozens of wires, the watch would never fit on your wrist. Instead, engineers use a few standard **communication interfaces**: shared "languages" with two to four wires, such as I2C and SPI, inside the device, and Bluetooth or USB to the outside world.
-
-Every sensor or module you buy will say which interface it uses. Choosing and connecting the right one is a daily task in embedded work.
-
-## In one line
-
-Communication interfaces are standard ways for an embedded system to exchange data, either between chips on the same board (onboard: UART, I2C, SPI, 1-Wire, parallel) or with external devices and networks (external: RS-232, RS-485, USB, Bluetooth, Wi-Fi, ZigBee, GSM).
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Onboard and external communication interfaces
-  accDescr: A microcontroller connects to sensors by I2C, to a display and memory by SPI, and to a module by UART on the board. Externally it connects to a PC by USB, to a phone by Bluetooth, and to the internet by Wi-Fi or GSM.
-  MCU[Microcontroller]
-  MCU -- I2C --> S[Sensors, RTC, EEPROM]
-  MCU -- SPI --> D[Display, SD card]
-  MCU -- UART --> G[GPS / GSM module]
-  MCU -. USB .-> PC[PC]
-  MCU -. Bluetooth .-> PH[Phone]
-  MCU -. Wi-Fi / GSM .-> NET[Internet]
-```
-
-## Analogy and real-life example
-
-### Analogy
-
-- **UART** is a phone call between two people who agreed in advance to speak at the same pace.
-- **I2C** is a class register call: one teacher (master) calls a roll number (address), and only that student answers on the shared line.
-- **SPI** is a teacher with a separate intercom line to each student: faster, but more wires.
-- **Bluetooth** and **Wi-Fi** are talking across the room or across the city without any wire.
-
-### Real system: a smartwatch
-
-- **I2C:** heart-rate and motion sensors.
-- **SPI:** the display and flash memory, which need higher speed.
-- **UART:** a debug port used by the maker during testing.
-- **Bluetooth:** syncing steps and notifications with the phone.
-- **USB or pogo pins:** charging and firmware updates.
+Open a smartwatch: a microcontroller, a heart-rate sensor, a motion sensor, a display, a flash chip and a Bluetooth radio, all on a board smaller than a coin. If each chip needed its own bundle of wires, it would never fit on your wrist. So the chips inside talk over **2–4 shared wires** (I2C, SPI), and the watch talks to your phone over **Bluetooth**. Those agreed "languages" are **communication interfaces**: **onboard** ones inside the device, **external** ones to the outside world.
 
 ## Explained
 
-### Q1. What are serial and parallel communication? ⭐
+### Q2. Explain the onboard communication interfaces of an embedded system. ⭐
 
-==**Parallel:** sends several bits at the same time== on several wires (e.g. 8 wires for a byte).
-- ==Fast over short distances==, but needs many pins and wires.
-- Example: an 8051 port driving an LCD with 8 data lines.
+==Onboard communication interfaces connect the chips on the same circuit board (processor, sensors, memory, display) to each other.==
 
-==**Serial:** sends bits one after another== on one (or a few) wires.
-- ==Fewer wires and pins, works over longer distances==, cheaper.
-- Almost all modern interfaces are serial: UART, I2C, SPI, USB.
+- ==**Parallel vs serial:**== parallel sends 8 bits at once on 8 wires (fast, many pins); serial sends one bit after another on 1–2 wires (fewer pins, longer reach).
+- ==**UART:**== 2 lines, TX and RX; asynchronous (no clock wire, both sides agree a baud rate such as 9600); each byte framed by start and stop bits; the 8051 has one (P3.0 RXD, P3.1 TXD).
+- ==**I2C:**== 2 wires, SDA (data) and SCL (clock); each device has an **address**; half duplex, about 100–400 kbit/s; sensors, RTC, EEPROM.
+- ==**SPI:**== 4 wires, MOSI, MISO, SCLK and SS (one select line per device); full duplex and faster (several Mbit/s); SD cards, displays.
+- ==**1-Wire:**== one data line plus ground for slow devices (DS18B20 temperature sensor).
+- ==**Parallel bus:**== 8051 port driving an LCD with 8 data lines.
 
-==Parallel sends many bits at once on many wires; serial sends one bit at a time on few wires.==
+```mermaid
+flowchart LR
+  accTitle: Onboard interfaces in a smartwatch
+  accDescr: The microcontroller talks to the motion sensor and clock chip over I2C with two wires, to the display and flash memory over SPI with four wires, and to the Bluetooth module over UART with two wires.
+  M["Microcontroller"] -- "I2C (SDA, SCL)" --> S["Motion sensor, clock chip"]
+  M -- "SPI (MOSI, MISO, SCLK, SS)" --> D["Display, flash memory"]
+  M -- "UART (TX, RX)" --> B["Bluetooth module"]
+```
 
-### Q2. What are the two groups of interfaces?
+**Everyday example:** in a fitness band, the step-counting motion sensor sits on I2C (only 2 wires), and the screen on SPI (fast enough to redraw it smoothly).
 
-| Group | Purpose | Examples |
-|---|---|---|
-| **Onboard** | ==Chips on the same circuit board talk to each other== | UART, I2C, SPI, 1-Wire, parallel bus |
-| **External** | ==The device talks to other devices, PCs or networks== | RS-232, RS-485, USB, IrDA (infrared), Bluetooth, Wi-Fi, ZigBee, GSM/4G |
+### Q5. Explain the external communication interfaces of an embedded system. ⭐
 
-The same device usually uses both: a smartwatch uses I2C to read its sensors (onboard) and Bluetooth to reach your phone (external).
+==External communication interfaces connect an embedded system to other devices, PCs or networks, by wire or wirelessly.==
 
-### Q3. What is UART? ⭐
+- ==**RS-232:**== old serial standard for PC COM ports, about 15 m; needs a MAX232 level converter.
+- ==**RS-485:**== differential serial, over 1 km and many devices on one pair; industry and energy meters.
+- ==**USB:**== fast, plug-and-play, also supplies power; programming boards, connecting to PCs.
+- ==**Infrared (IrDA) and Bluetooth:**== short range: TV remotes (line of sight), earphones and fitness bands (about 10 m, low power).
+- ==**Wi-Fi and ZigBee:**== Wi-Fi for high speed and internet (smart plugs, CCTV); ZigBee for low-power mesh networks (home and industrial automation).
+- ==**GSM/4G (GPRS):**== cellular, long distance: vehicle trackers, UPI soundboxes.
 
-==**UART** (Universal Asynchronous Receiver Transmitter)== sends serial data using ==two lines: **TX** (transmit) and **RX** (receive)==.
+```mermaid
+flowchart TB
+  accTitle: Groups of external interfaces
+  accDescr: External interfaces divide into wired ones, RS-232, RS-485 and USB, and wireless ones, infrared, Bluetooth, Wi-Fi, ZigBee and GSM.
+  E["External interfaces"] --> W["Wired: RS-232, RS-485, USB"]
+  E --> L["Wireless: IrDA, Bluetooth, Wi-Fi, ZigBee, GSM/4G"]
+```
 
-- ==**Asynchronous:** no shared clock wire==. Both sides agree on the speed (**baud rate**, e.g. 9600 bits per second) in advance.
-- ==Each byte is framed==: a **start bit**, 8 data bits, and a **stop bit**.
-- ==Point-to-point==: connects two devices only.
-- ==The 8051 has one built-in UART== (pins P3.0 RXD and P3.1 TXD). You will use it in practical 11.
-- Examples: microcontroller to PC, GPS module, GSM module, Bluetooth module (HC-05).
+**Everyday example:** a shop's UPI soundbox receives each payment over **4G** and announces it; it is charged and configured over **USB**.
 
-### Q4. What are I2C and SPI? ⭐
+## Quick quiz
 
-| Feature | I2C | SPI |
-|---|---|---|
-| Full name | Inter-Integrated Circuit | Serial Peripheral Interface |
-| Wires | ==2: SDA (data), SCL (clock)== | ==4: MOSI, MISO, SCLK, SS== |
-| Clock | Synchronous (shared clock) | Synchronous |
-| Selecting a device | ==Each device has an **address**== | A separate **SS** (slave select) line per device |
-| Direction | ==Half duplex== | ==Full duplex== |
-| Speed | Slower (typically 100–400 kbit/s) | Faster (several Mbit/s) |
-| Typical use | Sensors, RTC, EEPROM | SD cards, displays, flash memory |
+### Q4. Compare I2C and SPI.
 
-==I2C uses 2 wires and device addresses; SPI uses 4 wires, a select line per device, and is faster.==
+> [!answer]- Answer
+> | Feature | I2C | SPI |
+> |---|---|---|
+> | Wires | 2 (SDA, SCL) | 4 (MOSI, MISO, SCLK, SS) |
+> | Selecting a device | Address | Separate SS line per device |
+> | Direction | Half duplex | Full duplex |
+> | Speed | Slower (100–400 kbit/s) | Faster (several Mbit/s) |
+> | Typical use | Sensors, RTC, EEPROM | SD cards, displays, flash |
 
-==**1-Wire** uses a single data line== (plus ground) for slow devices, such as the DS18B20 temperature sensor.
+## Summary
 
-### Q5. What are the common external interfaces?
-
-**Wired**
-- ==**RS-232:** old serial standard== for PC COM ports; short distance (about 15 m).
-- ==**RS-485:** differential serial for long distances== (over 1 km) and many devices; used in industry and energy meters.
-- ==**USB:** fast, plug-and-play==, also supplies power; used to program boards and connect to PCs.
-
-**Wireless**
-- **Infrared (IrDA):** short range, line of sight; TV remotes.
-- ==**Bluetooth:** about 10 m, low power==; earphones, fitness bands.
-- ==**Wi-Fi:** high speed, internet access==; smart plugs, CCTV.
-- ==**ZigBee:** low power, low data rate==, mesh networks; home and industrial automation.
-- **GSM/4G (GPRS):** cellular, long distance; vehicle trackers, UPI soundboxes.
-
-## Key points
-
-> [!important] Key points
-> - Parallel: many bits at once, many wires, short distance. Serial: one bit at a time, few wires.
-> - Onboard interfaces: UART, I2C, SPI, 1-Wire, parallel bus.
-> - External interfaces: RS-232, RS-485, USB, IrDA, Bluetooth, Wi-Fi, ZigBee, GSM/4G.
-> - UART: TX and RX, asynchronous, agreed baud rate, start and stop bits; 8051 has one (P3.0, P3.1).
-> - I2C: 2 wires (SDA, SCL), synchronous, devices selected by address, half duplex.
-> - SPI: 4 wires (MOSI, MISO, SCLK, SS), synchronous, full duplex, faster than I2C.
-> - RS-485: long distance, many devices, industrial use.
-> - ZigBee: low power mesh; Bluetooth: short range; Wi-Fi: high speed internet.
-
-## Common mistakes
-
-> [!warning] Common mistake
-> **Connecting TX to TX in UART.** The transmitter of one device must go to the receiver of the other: TX → RX and RX → TX, with a common ground.
-
-> [!warning] Common mistake
-> **"Serial is always slower than parallel."** Over long cables, parallel lines interfere with each other and drift out of step. That is why fast modern links (USB, SATA, PCIe) are all serial.
-
-
-## Sources
-
-- Shibu K V, *Introduction to Embedded Systems*, McGraw Hill, Ch. 2, onboard and external communication interfaces (verify).
-- NXP Semiconductors, *UM10204: I2C-bus specification and user manual* (verify).
-- Muhammad Ali Mazidi and Janice Mazidi, *The 8051 Microcontroller and Embedded Systems*, Pearson, Ch. 10 (serial communication) (verify).
+- **Onboard** interfaces join chips on one board: UART, I2C, SPI, 1-Wire, parallel bus. **External** ones reach other devices: RS-232, RS-485, USB, IrDA, Bluetooth, Wi-Fi, ZigBee, GSM.
+- Parallel = many bits at once on many wires; serial = one bit at a time on few wires.
+- UART: TX, RX, no clock, agreed baud rate. I2C: 2 wires, addresses. SPI: 4 wires, select line, faster.
+- **Mistake to avoid:** calling UART synchronous. UART has no clock wire; I2C and SPI do.

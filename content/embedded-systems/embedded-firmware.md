@@ -5,141 +5,68 @@ subject: embedded-systems
 unit: 1
 type: theory
 syllabus: [UITIV-005, UDSIV-005]
-status: reviewed
+lectures: 0.5
+status: draft
 sources:
-  - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 2 and Ch. 9 (verify)"
+  - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 2 and Ch. 9, firmware design approaches and languages (verify)"
   - "Muhammad Ali Mazidi and Janice Mazidi, The 8051 Microcontroller and Embedded Systems, Pearson, Ch. 7 (verify)"
 ---
 
-## Why should you care?
+## Hook
 
-Two washing machines from the same factory have identical motors, sensors and circuit boards. One is sold as a basic model with 6 wash programs; the other as a premium model with 12 programs and a "quick wash". The only difference is the program stored inside the chip.
-
-Companies also fix problems this way. When a car maker finds a fault in how the engine responds, it often does not replace any part; it updates the code in the engine controller.
-
-That code is called **firmware**. Hardware decides what a device **can** do; firmware decides what it **does**. In this course you will write firmware for the 8051.
-
-## In one line
-
-Embedded firmware is the control program stored permanently in an embedded system's non-volatile memory (ROM or flash), written in assembly or Embedded C, that runs from power-on and makes the hardware perform its specific function.
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: From firmware source code to a running device
-  accDescr: Embedded C or assembly source is compiled by a cross compiler into a HEX file, written into flash by a programmer or ISP cable, and then runs in the device from power-on. Updates can be sent later over the air.
-  SRC[Embedded C / assembly] --> CC[Cross compiler] --> HEX[HEX file]
-  HEX --> PRG[Programmer / ISP] --> FL[Flash in device] --> RUN[Runs from power-on]
-  OTA[OTA update] -.-> FL
-```
-
-## Analogy and real-life example
-
-### Analogy
-
-A harmonium is hardware: keys, reeds and bellows. The same harmonium can play a bhajan or a film song; the **music sheet** decides which. Firmware is that music sheet for the hardware. Changing the sheet changes the music without changing the instrument.
-
-### Real system: a TV remote
-
-- **Hardware:** a small microcontroller, a keypad matrix, an infrared LED, a battery.
-- **Firmware (super loop):** sleep to save battery; wake when a key is pressed; find which key; send that key's code by blinking the IR LED; go back to sleep.
-- The same hardware becomes a remote for a different TV brand just by changing the code table in the firmware.
+Two washing machines from the same factory have identical motors, sensors and boards. One is sold as the basic model with 6 wash programs, the other as the premium model with 12 programs and a quick wash. The only difference is the **program stored inside the chip**. That program is **firmware**: hardware decides what a device **can** do; firmware decides what it **does**.
 
 ## Explained
 
-### Q1. What is embedded firmware? ⭐
+### Q1. What is embedded firmware? In which languages is it written? ⭐
 
 ==Firmware is the program stored in an embedded system's non-volatile memory that controls its hardware to perform its specific task.==
 
-- ==**Non-volatile:** it stays in ROM or flash== when power is off, and runs as soon as the device is switched on.
-- It is ==written by the **manufacturer**, not the user==.
-- ==It talks directly to the hardware==: reading port pins, setting timers, driving displays.
-- The name means it sits between hardware (fixed) and software (easily changed): "firm".
+- ==**Non-volatile:**== kept in ROM or flash when power is off; runs as soon as the device is switched on.
+- ==**Written by the manufacturer,**== not the user, for one fixed function.
+- ==**Talks directly to the hardware:**== port pins, timers, displays (no operating system in between on small systems).
+- ==**Assembly language:**== the processor's own mnemonics (MOV, ADD); smallest and fastest code, but hard to write and to move to another chip.
+- ==**Embedded C (most common):**== C plus extensions for registers and pins; faster to write, readable, portable.
+- ==**Mixed:**== C with a few assembly parts where speed matters.
 
-Examples: the program in a TV remote, a microwave oven, a router, a car's engine controller.
-
-### Q2. How is firmware different from application software on a PC? ⭐
-
-| Point | Firmware | PC application software |
-|---|---|---|
-| Stored in | ==ROM or flash, inside the device== | Hard disk or SSD |
-| Installed by | ==Manufacturer== | User |
-| Purpose | ==One fixed function== | Any task the user wants |
-| Hardware access | ==Direct, controls pins and registers== | Through the operating system |
-| Size | ==Small (KB to a few MB)== | Large (MB to GB) |
-| Updates | Rare, by the maker | Frequent, by the user |
-| Ends? | ==Never: runs in an infinite loop== | Closes when the user exits |
-
-### Q3. In which languages is firmware written? ⭐
-
-| Approach | Language | Strength | Weakness |
-|---|---|---|---|
-| Assembly language | Processor's own mnemonics (MOV, ADD, SJMP) | ==Smallest, fastest code; full control== | Hard to write, read and port to another chip |
-| High-level language | **Embedded C** (most common), C++ | ==Faster development, readable, portable== | Slightly larger, slower code |
-| Mixed | C with a few assembly parts | ==Speed where it matters, C elsewhere== | Needs knowledge of both |
-
-==Embedded C is the most widely used firmware language: it is C plus extensions to access the microcontroller's registers and pins.==
-
-### Q4. What are the two ways of designing firmware? ⭐
-
-**1. Super loop (no operating system)**
-- After setting up the hardware, ==the program runs one infinite loop that repeats a list of tasks==.
-- ==Simple, small and predictable==; suits small systems (8051, calculators, toys).
-- Weakness: ==if one task takes long, the others wait==.
-
-**2. Operating system based**
-- ==An **RTOS** or embedded OS== (e.g. FreeRTOS, embedded Linux) schedules several tasks.
-- ==Suits complex systems== that must handle many things on time (phones, routers, cars).
-
-You will study the RTOS approach in Unit 4.
-
-### Q5. What does a super-loop program look like?
-
-```text
-main()
-{
-    configure ports, timers and serial port     // runs once at power-on
-
-    while (1)                                  // super loop: repeats forever
-    {
-        read keypad and sensors                // task 1
-        decide what to do                      // task 2
-        update display and actuators           // task 3
-    }
-}
+```flow
+file-code: Write in Embedded C -> settings: Cross compiler (Keil C51) -> file-output: HEX file -> upload: Programmer writes flash -> play: Runs at power-on
 ```
 
-This is the shape of every 8051 program you wrote in the practicals: set-up code, then `while(1)`. A microcontroller has ==no operating system to return to==, so `main()` never ends.
+**Everyday example:** a TV remote's firmware is a few KB in flash; when you press a key it sends that key's code, and it never needs updating.
 
-### Q6. How does firmware get into the device, and how is it updated?
+### Q4. Explain the two approaches to designing embedded firmware. ⭐
 
-1. ==The programmer writes firmware in Embedded C or assembly== on a PC.
-2. ==A **cross compiler** (e.g. Keil C51) converts it into machine code==, ==producing a **HEX file**==.
-3. ==A **device programmer** or **ISP**== (in-system programming) cable writes the HEX file into the chip's flash.
-4. **Updates:** the same flash can be rewritten later. Modern devices receive updates ==**over the air (OTA)**==, through Wi-Fi or mobile data, like your phone's system update.
+==Embedded firmware is designed either as a super loop (no operating system) or on top of an operating system (RTOS or embedded OS).==
 
-## Key points
+- ==**Super loop:**== after setting up the hardware, `main()` runs one infinite loop that repeats a fixed list of tasks.
+- ==**Super loop strengths:**== simple, small, predictable; suits small systems (8051, calculators, toys).
+- ==**Super loop weakness:**== if one task takes long, all the others wait.
+- ==**OS-based:**== an RTOS (FreeRTOS) or embedded OS (embedded Linux) schedules several tasks by priority.
+- ==**OS-based suits complex systems**== that must do many things on time (phones, routers, cars), at the cost of more memory and complexity.
+- ==**Never ends:**== in both, the firmware runs as long as the device is powered; there is no OS to "return" to on an 8051.
 
-> [!important] Key points
-> - Firmware: program stored in non-volatile memory (ROM/flash) that controls an embedded system's hardware.
-> - Written by the manufacturer; runs from power-on; never ends (infinite loop).
-> - Languages: assembly (fast, small, hard), Embedded C (most common, portable), or mixed.
-> - Design approaches: super loop (no OS, simple systems) and OS based (RTOS, complex systems).
-> - Super loop: initialise once, then repeat tasks forever in `while(1)`.
-> - Flow: source → cross compiler → HEX file → programmer/ISP → flash.
-> - Updates: reprogramming flash, or over-the-air (OTA) updates.
+```mermaid
+flowchart LR
+  accTitle: Super-loop firmware
+  accDescr: At power-on the firmware sets up ports, timers and the serial port once, then repeats forever: read keypad and sensors, decide, update display and actuators.
+  P["Power-on"] --> I["Set up ports, timers, serial (once)"]
+  I --> R["Read keypad, sensors"] --> D["Decide"] --> U["Update display, actuators"] --> R
+```
 
-## Common mistakes
+**Everyday example:** a microwave oven runs a super loop (read keys, count down, run the magnetron); a smartphone runs an OS because calls, music and apps must all run at once.
 
-> [!warning] Common mistake
-> **"Firmware and software are the same."** Firmware is a kind of software, but it is stored permanently in the device, tied to specific hardware and written by the maker. PC software is installed and removed by the user and runs through an operating system.
+## Quick quiz
 
-> [!warning] Common mistake
-> **"Firmware is always written in assembly."** That was true decades ago. Today most firmware is written in Embedded C, with assembly used only for small time-critical parts.
+### Q2. How is firmware different from application software on a PC?
 
+> [!answer]- Answer
+> Firmware is stored in ROM or flash inside the device, installed by the manufacturer, does one fixed job, accesses the hardware directly, is small (KB to a few MB), is rarely updated and never ends (infinite loop). PC application software is stored on a disk, installed by the user, does any task, reaches hardware through the operating system, is large, is updated often and closes when the user exits.
 
-## Sources
+## Summary
 
-- Shibu K V, *Introduction to Embedded Systems*, McGraw Hill, Ch. 2 (embedded firmware) and Ch. 9 (firmware design approaches and languages) (verify).
-- Muhammad Ali Mazidi and Janice Mazidi, *The 8051 Microcontroller and Embedded Systems*, Pearson, Ch. 7 (8051 programming in C) (verify).
+- **Firmware:** the program in non-volatile memory (ROM/flash) that makes the hardware do its one job.
+- Languages: assembly (smallest, fastest), **Embedded C** (most common), or a mix.
+- Design: **super loop** for small systems; **RTOS/OS-based** for complex systems with many timed tasks.
+- Path into the chip: Embedded C → cross compiler → HEX file → programmer → flash.
+- **Mistake to avoid:** thinking `main()` should end. Firmware never ends; it runs in an infinite loop.

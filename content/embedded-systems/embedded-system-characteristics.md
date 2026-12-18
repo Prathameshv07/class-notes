@@ -5,132 +5,75 @@ subject: embedded-systems
 unit: 1
 type: theory
 syllabus: [UITIV-005, UDSIV-005]
-status: reviewed
+lectures: 0.5
+status: draft
 sources:
-  - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 3 (verify)"
+  - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 3, characteristics of an embedded system (verify)"
   - "Frank Vahid and Tony Givargis, Embedded System Design, Wiley India, Ch. 1 (verify)"
 ---
 
-## Why should you care?
+## Hook
 
-The controller on a modern combine harvester works in a field at 45 °C, covered in dust, shaken for hours, with mud splashing on it. A laptop in the same place would fail within a day.
-
-A pacemaker must run for about ten years inside a human body on one small battery, and can never "hang".
-
-A railway level-crossing controller must lower the gate **before** the train arrives, every single time.
-
-None of these is just "a small computer". Each is shaped by a set of **characteristics** that are common to embedded systems and rare in PCs. Knowing them tells you what to check first when you design, choose or test any embedded device.
-
-## In one line
-
-Embedded systems are application- and domain-specific, reactive and real-time, able to work in harsh environments, often distributed, small and light, and designed for low power consumption.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Characteristics of embedded systems
-  accDescr: Six characteristics of embedded systems: application and domain specific, reactive and real-time, operates in harsh environments, distributed, small size and weight, and power concerns.
-  ES[Embedded system characteristics] --> A[Application and domain specific]
-  ES --> B[Reactive and real-time]
-  ES --> C[Harsh environments]
-  ES --> D[Distributed]
-  ES --> E[Small size and weight]
-  ES --> F[Power concerns]
-```
-
-## Analogy and real-life example
-
-### Analogy
-
-Compare a Swiss army knife (PC) with a surgeon's scalpel (embedded system). The scalpel does one job only (application specific), must perform perfectly at the right moment (real-time), works in a demanding setting (harsh environment), is small and light, and needs no extra power. Its limits are exactly what make it good at its job.
-
-### Real system: an ATM
-
-| Characteristic | In an ATM |
-|---|---|
-| Application specific | Only dispenses cash and handles accounts |
-| Reactive, real-time | Responds to card, PIN and keys within seconds |
-| Harsh environment | Runs 24×7, often outdoors, in heat and dust |
-| Distributed | Separate controllers for card reader, cash dispenser, printer, network |
-| Power concern | UPS keeps it running during power cuts |
+A railway level-crossing controller must lower the gate **before** the train arrives, every single time, in rain, dust and 45 °C heat, for years. It does only that one job, it reacts to the train within seconds, it works next to the track, and it talks to signals down the line. Those four facts are already four of the **characteristics** that every embedded system shares and a laptop does not.
 
 ## Explained
 
-### Q1. What are the characteristics of an embedded system?
+### Q1. Explain the characteristics of an embedded system. ⭐
 
-==Characteristics of embedded systems: application and domain specific, reactive and real-time, operates in harsh environments, distributed, small size and weight, and power concerns.==
+==Embedded systems are application and domain specific, reactive and real-time, work in harsh environments, are distributed, small and light, and power-conscious.==
 
-Each is explained below with an example. In exams, write the characteristic, a one-line meaning and one example.
+- ==**Application and domain specific:**== built for one task (a washing-machine controller cannot run an AC) and to the rules of its field (automotive, medical).
+- ==**Reactive and real-time:**== keeps responding to events, within a fixed time limit (ABS brakes).
+- ==**Harsh environments:**== heat, cold, dust, moisture, vibration, electrical noise (engine controller); needs rugged, wide-temperature parts.
+- ==**Distributed:**== many small controllers share a bigger job over a network (a car's engine, brake and airbag units on a CAN bus).
+- ==**Small size and weight:**== must fit or be carried (hearing aid, fitness band); uses microcontrollers with on-chip memory and I/O.
+- ==**Power concerns:**== battery must last; low-power chips and **sleep modes** (a TV remote sleeps until a key is pressed).
 
-### Q2. What does "application and domain specific" mean? ⭐
+```mermaid
+flowchart TB
+  accTitle: Six characteristics of embedded systems
+  accDescr: An embedded system is application and domain specific, reactive and real-time, works in harsh environments, is distributed, is small and light, and has power concerns.
+  E["Embedded system"] --> A["Application and domain specific"]
+  E --> R["Reactive and real-time"]
+  E --> H["Harsh environment"]
+  E --> D["Distributed"]
+  E --> S["Small size and weight"]
+  E --> P["Power concerns"]
+```
 
-- ==**Application specific:** each embedded system is designed for one task== and cannot be used for another. The controller of a washing machine cannot run an air conditioner.
-- ==**Domain specific:** systems are designed with the knowledge of their field==. An automotive controller follows automotive rules for temperature range and safety; a medical device follows medical safety standards.
+**Everyday example:** an ATM shows all six: it only handles cash and accounts, answers each key press within seconds, runs 24×7 in heat and dust, has separate controllers for card reader, cash dispenser and printer, packs each controller onto a small board, and keeps running on a UPS.
 
-This is the most basic difference from a PC, which can be used for anything.
+### Q3. What does "reactive and real-time" mean? Explain with an example. ⭐
 
-### Q3. What does "reactive and real-time" mean? ⭐
+==A reactive system continuously responds to events in its environment; a real-time system must give that response within a fixed time limit.==
 
-- ==**Reactive:** the system continuously responds to events== in its environment, such as a key press, a sensor reading or a message.
-- ==**Real-time:** it must respond **within a fixed time limit**==. A late answer is a wrong answer.
+- ==**Events:**== a key press, a sensor reading, a message, a timer tick.
+- ==**Never idle:**== the system keeps watching its inputs for as long as it is powered.
+- ==**Deadline:**== a correct answer that comes late is a wrong answer.
+- ==**Hard real-time:**== missing a deadline is dangerous (airbag, ABS, pacemaker).
+- ==**Soft real-time:**== missing a deadline only lowers quality (a video call stutters).
+- ==**Designed for it:**== interrupts, timers and an RTOS help meet deadlines.
 
-Example: an ABS (anti-lock braking) controller reads wheel-speed sensors many times a second and must release and re-apply the brakes in milliseconds. If it reacts late, the wheel locks and the car skids.
+```mermaid
+flowchart LR
+  accTitle: ABS as a reactive real-time system
+  accDescr: Wheel-speed sensors report that a wheel is about to lock; the ABS controller decides within milliseconds and releases then re-applies the brake, so the car does not skid.
+  W["Wheel-speed sensor: wheel locking"] --> C["ABS controller decides (milliseconds)"] --> B["Release and re-apply brake"] --> W
+```
 
-### Q4. What do "harsh environments" and "distributed" mean? ⭐
+**Everyday example:** an airbag controller must fire the bag within about 30 milliseconds of a crash; firing it one second late is as bad as not firing at all.
 
-**Operates in harsh environments**
-- ==Must work in heat, cold, dust, moisture, vibration== and electrical noise.
-- Example: an engine controller near a hot engine; a weather station on a mountain.
-- Design response: ==rugged casing, wide temperature-rated parts==, protective coating, careful power supply design.
+## Quick quiz
 
-**Distributed**
-- ==Many small embedded systems work together==, each doing part of a bigger job, connected by a network.
-- Example: a car has dozens of controllers (engine, brakes, airbags, doors) talking over a CAN bus. An ATM has separate controllers for the card reader, cash dispenser and printer.
+### Q4. What do "harsh environments" and "distributed" mean for an embedded system?
 
-### Q5. What do "small size and weight" and "power concerns" mean? ⭐
+> [!answer]- Answer
+> **Harsh environment:** the system must keep working in heat, cold, dust, moisture, vibration and electrical noise, so it uses rugged casings, wide-temperature parts and protective coating (e.g. an engine controller). **Distributed:** many small embedded systems each do part of a bigger job and talk over a network (e.g. a car's engine, brake and airbag controllers on a CAN bus).
 
-**Small size and weight**
-- Many embedded systems ==must fit in a small space or be carried==: phones, fitness bands, hearing aids, drones.
-- Design response: ==microcontrollers with on-chip memory and I/O==, surface-mount parts, fewer chips.
+## Summary
 
-**Power concerns**
-- ==Battery devices must last long==; all devices should waste little heat.
-- Design response: ==low-power microcontrollers, **sleep modes**== (the chip sleeps and wakes only on an event), efficient firmware.
-- Example: a TV remote's chip sleeps until a key is pressed, so two AA cells last a year or more.
-
-==Embedded systems must deliver their function within tight limits of time, power, size and cost.==
-
-### Q6. Show how an ATM reflects the characteristics of an embedded system.
-
-- ==**Application specific:**== it only dispenses cash and handles account services.
-- ==**Reactive and real-time:**== it responds to the card, PIN and keys within seconds.
-- ==**Harsh environment:**== it runs 24×7, often outdoors, in heat and dust.
-- ==**Distributed:**== separate controllers handle the card reader, cash dispenser, printer and network link.
-- ==**Power concerns:**== a UPS keeps it running during power cuts.
-- ==**Small size where possible:**== each controller is a compact board inside the cabinet.
-
-## Key points
-
-> [!important] Key points
-> - Application specific: designed for one task. Domain specific: follows its field's rules (automotive, medical).
-> - Reactive: responds continuously to events. Real-time: responds within a fixed time.
-> - Harsh environments: heat, dust, moisture, vibration, electrical noise.
-> - Distributed: many small controllers work together over a network (e.g. CAN bus in cars).
-> - Small size and weight: portable, compact devices; single-chip microcontrollers.
-> - Power concerns: low-power chips, sleep modes, long battery life.
-> - Overall: tight limits of time, power, size and cost.
-
-## Common mistakes
-
-> [!warning] Common mistake
-> **Listing characteristics without examples.** "Real-time" alone gets few marks. "Real-time: an airbag must inflate within milliseconds of a crash" shows understanding.
-
-> [!warning] Common mistake
-> **Confusing characteristics with quality attributes.** Characteristics describe what embedded systems **are** (reactive, distributed, small). Quality attributes describe how **well** a system does its job (reliability, maintainability). Quality attributes are the next lecture.
-
-
-## Sources
-
-- Shibu K V, *Introduction to Embedded Systems*, McGraw Hill, Ch. 3, characteristics of an embedded system (verify).
-- Frank Vahid and Tony Givargis, *Embedded System Design*, Wiley India, Ch. 1, common characteristics of embedded systems (verify).
+- Six characteristics: **application/domain specific, reactive and real-time, harsh environment, distributed, small size and weight, power concerns.**
+- In the exam, write each one with a one-line meaning and one example.
+- Real-time = response within a deadline; hard (airbag) vs soft (video call).
+- Power is saved with low-power chips and sleep modes.
+- **Mistake to avoid:** "real-time means very fast". It means **on time, every time**; a slow but guaranteed response can still be real-time.

@@ -5,148 +5,74 @@ subject: embedded-systems
 unit: 1
 type: theory
 syllabus: [UITIV-005, UDSIV-005]
-status: reviewed
+lectures: 0.5
+status: draft
 sources:
-  - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 3 (verify)"
+  - "Shibu K V, Introduction to Embedded Systems, McGraw Hill, Ch. 3, quality attributes (verify)"
   - "Raj Kamal, Embedded Systems: Architecture, Programming and Design, Tata McGraw Hill, Ch. 1 (verify)"
 ---
 
-## Why should you care?
+## Hook
 
-Two companies sell UPI soundboxes with the same features at the same price. Six months later, shopkeepers love one brand and avoid the other. Why?
-
-- One announces payments instantly; the other sometimes lags by several seconds.
-- One runs for months without trouble; the other freezes and needs a restart.
-- One gets a remote fix when a bug appears; the other must be sent back to the company.
-
-The features were equal. The **quality attributes** were not. These are the properties that decide whether a working device is also a **good** device, and they are what customers, reviewers and examiners judge.
-
-## In one line
-
-Quality attributes are the non-functional requirements of an embedded system: operational attributes (response, throughput, reliability, maintainability, security, safety) matter while it runs, and non-operational attributes (testability and debuggability, evolvability, portability, time to prototype and market, per-unit and total cost) matter before and after.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Quality attributes of embedded systems
-  accDescr: Quality attributes are split into operational attributes, which are response, throughput, reliability, maintainability, security and safety, and non-operational attributes, which are testability and debuggability, evolvability, portability, time to prototype and market, and per-unit and total cost.
-  Q[Quality attributes] --> O[Operational]
-  Q --> N[Non-operational]
-  O --> O1[Response, Throughput]
-  O --> O2[Reliability, Maintainability]
-  O --> O3[Security, Safety]
-  N --> N1[Testability and debuggability]
-  N --> N2[Evolvability, Portability]
-  N --> N3[Time to prototype and market]
-  N --> N4[Per-unit and total cost]
-```
-
-## Analogy and real-life example
-
-### Analogy
-
-Think of a city bus service. Response is how quickly a bus comes after you reach the stop. Throughput is how many passengers it carries per hour. Reliability is how rarely buses break down; maintainability is how fast a broken bus is back on the road. Safety is that the doors don't open while moving. Two bus services on the same route can have very different quality.
-
-### Real system: a hospital patient monitor
-
-| Attribute | What it means here |
-|---|---|
-| Response | Alarm within a second if heart rate becomes dangerous |
-| Throughput | Several readings per second from each sensor |
-| Reliability | Runs for months without failure |
-| Maintainability | Faulty sensor module swapped in minutes |
-| Security | Patient data encrypted on the hospital network |
-| Safety | Electrically isolated from the patient |
-| Testability | Self-test at every power-on |
+Two UPI soundboxes have the same features and the same price. Six months later shopkeepers love one and avoid the other: one announces every payment instantly and never hangs; the other lags, freezes and must be sent back for a fix. The features were equal; the **quality attributes** were not. They decide whether a working device is also a **good** device.
 
 ## Explained
 
-### Q1. What are quality attributes, and how are they grouped? ⭐
+### Q1. What are quality attributes? Explain operational and non-operational attributes. ⭐
 
-A device's ==**functional requirements** say what it must do== ("announce the payment amount"). Its ==**quality attributes** say how well it must do it== ("within one second, every time, for years").
+==Quality attributes are the non-functional requirements of an embedded system: functional requirements say what it must do, quality attributes say how well it must do it.==
 
-==Quality attributes are grouped into operational (considered while the system is running) and non-operational (considered during design, production and later life).==
+- ==**Operational attributes:**== judged while the system is running.
+- ==**Response and throughput:**== how fast one event is handled (brake controller in milliseconds); how many are handled per unit time (scanner, 50 items a minute).
+- ==**Reliability, maintainability:**== how long it works without failure (MTBF); how quickly it is repaired (MTTR).
+- ==**Security and safety:**== protect data from unauthorised access (confidentiality, integrity, availability); never cause harm even when it fails (lift brakes lock).
+- ==**Non-operational attributes:**== judged during design, production and later life.
+- ==**Testability, evolvability, portability, time to market, cost:**== easy to test and debug; easy to upgrade; easy to move to another chip (C over assembly); quick to build (COTS helps); per-unit and total cost.
 
-| Operational | Non-operational |
-|---|---|
-| Response | Testability and debuggability |
-| Throughput | Evolvability |
-| Reliability | Portability |
-| Maintainability | Time to prototype and market |
-| Security | Per-unit and total cost |
-| Safety | |
+```mermaid
+flowchart TB
+  accTitle: Groups of quality attributes
+  accDescr: Quality attributes divide into operational ones, response, throughput, reliability, maintainability, security and safety, and non-operational ones, testability, evolvability, portability, time to market and cost.
+  Q["Quality attributes"] --> O["Operational: response, throughput, reliability, maintainability, security, safety"]
+  Q --> N["Non-operational: testability, evolvability, portability, time to market, cost"]
+```
 
-### Q2. What are response and throughput? ⭐
+**Everyday example:** a smart electricity meter must read correctly every second (response), run for ten years (reliability), take firmware fixes remotely (maintainability) and hide each home's usage (security).
 
-==**Response:** how quickly the system reacts== to an input or event.
-- Example: a car's brake controller must respond in milliseconds; a weather logger can take a few seconds.
+### Q3. What is reliability? Explain MTBF, MTTR and availability. ⭐
 
-==**Throughput:** how much work the system completes== in a given time.
-- Example: a barcode scanner at a supermarket counter scanning 50 items per minute; a network router forwarding a few million packets per second.
+==Reliability is how long a system works without failure; it is measured by MTBF, and together with MTTR it gives availability.==
 
-Response is about **how fast one event** is handled; throughput is about **how many** are handled per unit time.
-
-### Q3. What is reliability, and how is it measured? ⭐
-
-==**Reliability** is how long the system works without failure==.
-
-- ==**MTBF** (Mean Time Between Failures)==: average working time between two failures. Higher is better.
-- ==**MTTR** (Mean Time To Repair)==: average time to repair and restart after a failure. Lower is better.
-
-$$\text{Availability} = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}} \times 100\%$$
-
-**Worked example:** a traffic-signal controller has MTBF = 2,000 hours and MTTR = 4 hours.
-Availability = 2000 / (2000 + 4) × 100 = 2000 / 2004 × 100 ≈ **99.8%**.
-
-### Q4. What are maintainability, security and safety? ⭐
-
-==**Maintainability:** how easily the system can be kept working==: fixed, serviced or updated. Measured by MTTR. Example: a meter whose firmware can be updated remotely is highly maintainable.
-
-==**Security:** protecting the system and its data from unauthorised access==, using the **CIA** ideas: **confidentiality** (secrets stay secret), **integrity** (data is not altered), **availability** (it works when needed). Example: a card-swipe machine encrypting the card data.
-
-==**Safety:** the system must not cause harm== to people, property or the environment, even when it fails. Example: if a lift controller fails, the brakes must lock, not release.
-
-### Q5. What are the non-operational quality attributes?
-
-- ==**Testability and debuggability:**== how easily the hardware and firmware can be tested and faults found (test points, debug ports, simulators).
-- ==**Evolvability:**== how easily the product can be upgraded with new features or technology.
-- ==**Portability:**== how easily the firmware can move to a different processor or platform. Code in Embedded C is more portable than assembly.
-- ==**Time to prototype and time to market:**== how quickly a working model, and then the product, can be made. Using COTS modules shortens this.
-- ==**Per-unit and total cost:**== the cost of each unit, and the whole cost including design, testing and support.
-
-==MTBF measures reliability, MTTR measures maintainability, and availability is MTBF divided by (MTBF + MTTR).==
-
-### Q6. An embedded system has MTBF = 1,000 h and MTTR = 10 h. Find its availability. ⭐ [2M]
+- ==**MTBF (Mean Time Between Failures):**== average working time between two failures; higher is better.
+- ==**MTTR (Mean Time To Repair):**== average time to repair and restart after a failure; lower is better.
+- ==**MTTR also measures maintainability.**==
+- ==**Availability:**== the share of time the system is working.
+- ==**Raise availability**== by raising MTBF (better parts, watchdog timer) or cutting MTTR (remote updates, plug-in modules).
 
 $$\text{Availability} = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}} \times 100\%$$
 
-- MTBF = 1,000 h (average working time between failures), MTTR = 10 h (average repair time).
-- Availability = 1000 / (1000 + 10) × 100 = 1000 / 1010 × 100 ≈ **99.0%**.
+**Worked example:** a traffic-signal controller has MTBF of 2,000 h and MTTR of 4 h. Availability = 2000 / (2000 + 4) × 100 = 2000 / 2004 × 100 ≈ **99.8%**.
 
-The system is ==available about 99% of the time==.
+```mermaid
+flowchart LR
+  accTitle: Working and repair cycle
+  accDescr: A system works for MTBF hours on average, fails, is repaired in MTTR hours on average, and works again; availability is working time divided by total time.
+  W["Working (MTBF)"] --> F["Failure"] --> R["Repair (MTTR)"] --> W
+```
 
-## Key points
+**Everyday example:** a bank's ATM network quotes about 99% uptime; the bank raises it by sending technicians fast (lower MTTR) and using reliable cash dispensers (higher MTBF).
 
-> [!important] Key points
-> - Quality attributes: non-functional requirements that decide how well a system works.
-> - Operational: response, throughput, reliability, maintainability, security, safety.
-> - Non-operational: testability and debuggability, evolvability, portability, time to prototype and market, per-unit and total cost.
-> - Response: speed of reaction to one event. Throughput: work done per unit time.
-> - MTBF: mean time between failures (reliability). MTTR: mean time to repair (maintainability).
-> - Availability = MTBF / (MTBF + MTTR) × 100%.
-> - Security: confidentiality, integrity, availability. Safety: no harm to people or environment.
+## Quick quiz
 
-## Common mistakes
+### Q6. An embedded system has MTBF of 1,000 h and MTTR of 10 h. Find its availability.
 
-> [!warning] Common mistake
-> **Mixing up response and throughput.** A system can respond quickly to one request yet handle few requests per second, or the reverse. In answers, define both and give a separate example for each.
+> [!answer]- Answer
+> Availability = MTBF / (MTBF + MTTR) × 100 = 1000 / (1000 + 10) × 100 = 1000 / 1010 × 100 ≈ **99.0%**. The system is available about 99% of the time.
 
-> [!warning] Common mistake
-> **Mixing up security and safety.** Security protects the **system** from people (hackers, theft). Safety protects **people** from the system (injury, fire). A pacemaker needs both.
+## Summary
 
-
-## Sources
-
-- Shibu K V, *Introduction to Embedded Systems*, McGraw Hill, Ch. 3, operational and non-operational quality attributes (verify).
-- Raj Kamal, *Embedded Systems: Architecture, Programming and Design*, Tata McGraw Hill, Ch. 1 (verify).
+- Quality attributes = **how well** the system works; functional requirements = **what** it does.
+- **Operational:** response, throughput, reliability, maintainability, security, safety.
+- **Non-operational:** testability, evolvability, portability, time to prototype and market, cost.
+- Availability = MTBF / (MTBF + MTTR) × 100%.
+- **Mistake to avoid:** mixing up MTBF and MTTR. MTBF should be high (reliability); MTTR should be low (maintainability).

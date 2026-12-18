@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Practical 1 topology: three routers in a line with a LAN at each end</title>
+  <desc id="d">R1, R2 and R3 are Cisco 2911 routers in a row. R1 G0/1 (10.1.1.1) connects to R2 G0/1 (10.1.1.2) by a copper cross-over cable on network 10.1.1.0/30. R2 G0/2 (11.2.2.2) connects to R3 G0/2 (11.2.2.1) by a copper cross-over cable on network 11.2.2.0/30. R1 G0/0 (192.168.1.1) connects by straight-through cable to Switch0 G0/1; Switch0 G0/2 connects to PC0 Fa0 (192.168.1.2, gateway 192.168.1.1). R3 G0/0 (192.168.3.1) connects to Switch1 G0/1; Switch1 G0/2 connects to PC1 Fa0 (192.168.3.2, gateway 192.168.3.1). All routers run OSPF area 0.</desc>
+  <defs>
+    <g id="router">
+      <path d="M-34 -8 v18 a34 12 0 0 0 68 0 v-18" fill="#1f6fb2" stroke="#0e3f66" stroke-width="1.5"/>
+      <ellipse cx="0" cy="-8" rx="34" ry="12" fill="#3d8fd1" stroke="#0e3f66" stroke-width="1.5"/>
+      <g stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="#fff">
+        <path d="M-6 -11 L-20 -5 M-20 -5 l5 -1 M-20 -5 l3 3.5"/>
+        <path d="M6 -5 L20 -11 M20 -11 l-5 1 M20 -11 l-3 -3.5"/>
+      </g>
+    </g>
+    <g id="switch">
+      <rect x="-42" y="-16" width="84" height="32" rx="4" fill="#2a9d8f" stroke="#155e56" stroke-width="1.5"/>
+      <g stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none">
+        <path d="M-26 -6 h22 m-5 -4 l5 4 l-5 4"/>
+        <path d="M26 6 h-22 m5 -4 l-5 4 l5 4"/>
+      </g>
+    </g>
+    <g id="pc">
+      <rect x="-26" y="-24" width="52" height="36" rx="3" fill="#e9eef3" stroke="#44515e" stroke-width="2"/>
+      <rect x="-21" y="-19" width="42" height="26" fill="#9cc7ea"/>
+      <path d="M-6 12 h12 l4 8 h-20 z" fill="#44515e"/>
+      <rect x="-22" y="20" width="44" height="4" rx="1" fill="#44515e"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="560" rx="12" fill="#ffffff"/>
+
+  <!-- links: router to router (cross-over, dashed) -->
+  <g stroke="#333" stroke-width="2.5" stroke-dasharray="9 6">
+    <line x1="206" y1="150" x2="414" y2="150"/>
+    <line x1="486" y1="150" x2="694" y2="150"/>
+  </g>
+  <!-- links: straight-through (solid) -->
+  <g stroke="#333" stroke-width="2.5">
+    <line x1="170" y1="164" x2="170" y2="284"/>
+    <line x1="170" y1="316" x2="170" y2="420"/>
+    <line x1="730" y1="164" x2="730" y2="284"/>
+    <line x1="730" y1="316" x2="730" y2="420"/>
+  </g>
+
+  <!-- devices -->
+  <use href="#router" x="170" y="150"/>
+  <use href="#router" x="450" y="150"/>
+  <use href="#router" x="730" y="150"/>
+  <use href="#switch" x="170" y="300"/>
+  <use href="#switch" x="730" y="300"/>
+  <use href="#pc" x="170" y="446"/>
+  <use href="#pc" x="730" y="446"/>
+
+  <!-- port labels -->
+  <g font-size="13" font-weight="600" fill="#b3261e">
+    <text x="212" y="140">G0/1</text>
+    <text x="408" y="140" text-anchor="end">G0/1</text>
+    <text x="492" y="140">G0/2</text>
+    <text x="688" y="140" text-anchor="end">G0/2</text>
+    <text x="178" y="186">G0/0</text>
+    <text x="178" y="278">G0/1</text>
+    <text x="178" y="334">G0/2</text>
+    <text x="178" y="416">Fa0</text>
+    <text x="722" y="186" text-anchor="end">G0/0</text>
+    <text x="722" y="278" text-anchor="end">G0/1</text>
+    <text x="722" y="334" text-anchor="end">G0/2</text>
+    <text x="722" y="416" text-anchor="end">Fa0</text>
+  </g>
+
+  <!-- network labels on links -->
+  <g font-size="13" fill="#555" text-anchor="middle">
+    <text x="310" y="172">10.1.1.0/30</text>
+    <text x="590" y="172">11.2.2.0/30</text>
+    <text x="104" y="234" text-anchor="middle">LAN</text>
+    <text x="104" y="250" text-anchor="middle">192.168.1.0/24</text>
+    <text x="796" y="234" text-anchor="middle">LAN</text>
+    <text x="796" y="250" text-anchor="middle">192.168.3.0/24</text>
+  </g>
+
+  <!-- router name and address boxes -->
+  <g font-size="13" fill="#222">
+    <rect x="95" y="28" width="150" height="70" rx="6" fill="#f3f6f9" stroke="#c5ced6"/>
+    <text x="170" y="48" text-anchor="middle" font-weight="700">R1 · 2911</text>
+    <text x="105" y="68">G0/0 192.168.1.1/24</text>
+    <text x="105" y="87">G0/1 10.1.1.1/30</text>
+
+    <rect x="375" y="28" width="150" height="70" rx="6" fill="#f3f6f9" stroke="#c5ced6"/>
+    <text x="450" y="48" text-anchor="middle" font-weight="700">R2 · 2911</text>
+    <text x="385" y="68">G0/1 10.1.1.2/30</text>
+    <text x="385" y="87">G0/2 11.2.2.2/30</text>
+
+    <rect x="655" y="28" width="150" height="70" rx="6" fill="#f3f6f9" stroke="#c5ced6"/>
+    <text x="730" y="48" text-anchor="middle" font-weight="700">R3 · 2911</text>
+    <text x="665" y="68">G0/2 11.2.2.1/30</text>
+    <text x="665" y="87">G0/0 192.168.3.1/24</text>
+  </g>
+
+  <!-- switch names (outer side) -->
+  <g font-size="13" fill="#222" font-weight="700">
+    <text x="118" y="305" text-anchor="end">Switch0 · 2960</text>
+    <text x="782" y="305">Switch1 · 2960</text>
+  </g>
+
+  <!-- PC labels -->
+  <g font-size="13" fill="#222" text-anchor="middle">
+    <text x="170" y="490" font-weight="700">PC0</text>
+    <text x="170" y="508">192.168.1.2/24</text>
+    <text x="170" y="526">gateway 192.168.1.1</text>
+    <text x="730" y="490" font-weight="700">PC1</text>
+    <text x="730" y="508">192.168.3.2/24</text>
+    <text x="730" y="526">gateway 192.168.3.1</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="13" fill="#222">
+    <rect x="315" y="410" width="270" height="110" rx="6" fill="#f3f6f9" stroke="#c5ced6"/>
+    <line x1="330" y1="436" x2="378" y2="436" stroke="#333" stroke-width="2.5" stroke-dasharray="9 6"/>
+    <text x="388" y="440">Copper Cross-Over</text>
+    <text x="388" y="456" fill="#555" font-size="12">router to router</text>
+    <line x1="330" y1="476" x2="378" y2="476" stroke="#333" stroke-width="2.5"/>
+    <text x="388" y="480">Copper Straight-Through</text>
+    <text x="388" y="496" fill="#555" font-size="12">router–switch, switch–PC</text>
+    <text x="450" y="514" text-anchor="middle" font-weight="700" fill="#1f6fb2">All routers: OSPF area 0</text>
+  </g>
+</svg>

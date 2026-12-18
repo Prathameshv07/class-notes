@@ -14,7 +14,7 @@ sources:
 
 ## Why should you care?
 
-PC-A and PC-C sit on different networks with two routers between them. Out of the box, R1 knows only the networks plugged into it; it has never heard of 192.168.3.0. Without help, PC-A's ping dies at R1.
+PC0 and PC1 sit on different networks with two routers between them. Out of the box, R1 knows only the networks plugged into it; it has never heard of 192.168.3.0. Without help, PC0's ping dies at R1.
 
 You could type every route by hand on every router (static routes), but in a real network with dozens of routers and links that fail, that is slow and error-prone. **OSPF** lets routers discover each other and share what they know automatically, and re-route by themselves when a link goes down.
 

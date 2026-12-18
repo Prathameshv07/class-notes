@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Practical 1 topology: three routers in a line with a LAN at each end</title>
+<desc id="d">PC0 (192.168.1.2) connects by straight-through cable from its Fa0 port to Switch0 G0/2; Switch0 G0/1 connects to R1 G0/0 (192.168.1.1). R1 G0/1 (10.1.1.1) connects by cross-over cable to R2 G0/1 (10.1.1.2), network 10.1.1.0/30. R2 G0/2 (11.2.2.2) connects by cross-over cable to R3 G0/2 (11.2.2.1), network 11.2.2.0/30. R3 G0/0 (192.168.3.1) connects to Switch1 G0/1; Switch1 G0/2 connects to PC1 Fa0 (192.168.3.2). All routers run OSPF area 0 with MD5 key 1 on the router-to-router links.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#fff"/></marker>
+<symbol id="router" viewBox="-40 -26 80 52" overflow="visible">
+ <path d="M-36,-8 v18 a36,12 0 0 0 72,0 v-18" fill="#165a91"/>
+ <ellipse cx="0" cy="-8" rx="36" ry="12" fill="#2b7bc0"/>
+ <g stroke="#fff" stroke-width="2.2" marker-end="url(#ah)">
+  <line x1="-22" y1="-8" x2="-8" y2="-8"/><line x1="22" y1="-8" x2="8" y2="-8"/>
+  <line x1="-4" y1="-13" x2="-14" y2="-17"/><line x1="4" y1="-3" x2="14" y2="1"/>
+ </g></symbol>
+<symbol id="switch" viewBox="-45 -20 90 40" overflow="visible">
+ <path d="M-40,-6 l10,-10 h70 l-10,10 z" fill="#2b7bc0"/>
+ <rect x="-40" y="-6" width="70" height="22" fill="#165a91"/>
+ <path d="M30,-6 l10,-10 v22 l-10,10 z" fill="#0f4470"/>
+ <g stroke="#fff" stroke-width="2" marker-end="url(#ah)">
+  <line x1="-26" y1="0" x2="-6" y2="0"/><line x1="16" y1="10" x2="-4" y2="10"/>
+ </g></symbol>
+<symbol id="pc" viewBox="-30 -30 60 60" overflow="visible">
+ <rect x="-26" y="-26" width="52" height="36" rx="3" fill="#3c4650"/>
+ <rect x="-21" y="-21" width="42" height="26" fill="#9fd0f5"/>
+ <rect x="-5" y="10" width="10" height="8" fill="#3c4650"/>
+ <rect x="-18" y="18" width="36" height="5" rx="2" fill="#3c4650"/>
+</symbol></defs>
+<rect width="960" height="580" rx="14" fill="#ffffff" stroke="#c9d1d9"/>
+<line x1="240" y1="150" x2="440" y2="150" stroke="#d1242f" stroke-width="3" stroke-dasharray="10 6"/>
+<rect x="246" y="124" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="267.0" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/1</text>
+<rect x="392" y="124" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="413.0" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/1</text>
+<text x="340.0" y="176" text-anchor="middle" font-size="14" font-weight="bold" fill="#d1242f" >10.1.1.0/30</text>
+<text x="340.0" y="194" text-anchor="middle" font-size="12" font-weight="normal" fill="#d1242f" font-style="italic">Copper Cross-Over</text>
+<line x1="520" y1="150" x2="720" y2="150" stroke="#d1242f" stroke-width="3" stroke-dasharray="10 6"/>
+<rect x="526" y="124" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="547.0" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/2</text>
+<rect x="672" y="124" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="693.0" y="138" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/2</text>
+<text x="620.0" y="176" text-anchor="middle" font-size="14" font-weight="bold" fill="#d1242f" >11.2.2.0/30</text>
+<text x="620.0" y="194" text-anchor="middle" font-size="12" font-weight="normal" fill="#d1242f" font-style="italic">Copper Cross-Over</text>
+<line x1="200" y1="172" x2="200" y2="302" stroke="#1f2328" stroke-width="3"/>
+<line x1="200" y1="342" x2="200" y2="420" stroke="#1f2328" stroke-width="3"/>
+<rect x="208" y="184" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="229.0" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/0</text>
+<rect x="208" y="280" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="229.0" y="294" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/1</text>
+<rect x="208" y="354" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="229.0" y="368" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/2</text>
+<rect x="208" y="400" width="34" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="225.0" y="414" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >Fa0</text>
+<text x="188" y="239.0" text-anchor="end" font-size="12" font-weight="normal" fill="#1f2328" font-style="italic">Straight-Through</text>
+<text x="188" y="389.0" text-anchor="end" font-size="12" font-weight="normal" fill="#1f2328" font-style="italic">Straight-Through</text>
+<line x1="760" y1="172" x2="760" y2="302" stroke="#1f2328" stroke-width="3"/>
+<line x1="760" y1="342" x2="760" y2="420" stroke="#1f2328" stroke-width="3"/>
+<rect x="710" y="184" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="731.0" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/0</text>
+<rect x="710" y="280" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="731.0" y="294" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/1</text>
+<rect x="710" y="354" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="731.0" y="368" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/2</text>
+<rect x="718" y="400" width="34" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="735.0" y="414" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >Fa0</text>
+<text x="772" y="239.0" text-anchor="start" font-size="12" font-weight="normal" fill="#1f2328" font-style="italic">Straight-Through</text>
+<text x="772" y="389.0" text-anchor="start" font-size="12" font-weight="normal" fill="#1f2328" font-style="italic">Straight-Through</text>
+<use href="#router" x="160" y="124" width="80" height="52"/>
+<use href="#router" x="440" y="124" width="80" height="52"/>
+<use href="#router" x="720" y="124" width="80" height="52"/>
+<use href="#switch" x="155" y="300" width="90" height="40"/>
+<use href="#pc" x="170" y="420" width="60" height="60"/>
+<use href="#switch" x="715" y="300" width="90" height="40"/>
+<use href="#pc" x="730" y="420" width="60" height="60"/>
+<text x="200" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2328" >R1 · 2911</text>
+<text x="200" y="116" text-anchor="middle" font-size="12" font-weight="normal" fill="#57606a" >(Router0, left)</text>
+<text x="480" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2328" >R2 · 2911</text>
+<text x="480" y="116" text-anchor="middle" font-size="12" font-weight="normal" fill="#57606a" >(Router1, middle)</text>
+<text x="760" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2328" >R3 · 2911</text>
+<text x="760" y="116" text-anchor="middle" font-size="12" font-weight="normal" fill="#57606a" >(Router2, right)</text>
+<text x="480" y="48" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f2328" >G0/1: 10.1.1.2 /30</text>
+<text x="480" y="66" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f2328" >G0/2: 11.2.2.2 /30</text>
+<text x="152" y="146" text-anchor="end" font-size="13" font-weight="normal" fill="#1f2328" >G0/0: 192.168.1.1 /24</text>
+<text x="152" y="164" text-anchor="end" font-size="13" font-weight="normal" fill="#1f2328" >G0/1: 10.1.1.1 /30</text>
+<text x="808" y="146" text-anchor="start" font-size="13" font-weight="normal" fill="#1f2328" >G0/0: 192.168.3.1 /24</text>
+<text x="808" y="164" text-anchor="start" font-size="13" font-weight="normal" fill="#1f2328" >G0/2: 11.2.2.1 /30</text>
+<text x="144" y="318" text-anchor="end" font-size="15" font-weight="bold" fill="#1f2328" >Switch0 · 2960</text>
+<text x="144" y="336" text-anchor="end" font-size="13" font-weight="normal" fill="#1a7f37" >LAN 192.168.1.0/24</text>
+<text x="816" y="318" text-anchor="start" font-size="15" font-weight="bold" fill="#1f2328" >Switch1 · 2960</text>
+<text x="816" y="336" text-anchor="start" font-size="13" font-weight="normal" fill="#1a7f37" >LAN 192.168.3.0/24</text>
+<text x="200" y="494" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2328" >PC0</text>
+<text x="200" y="512" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f2328" >IP 192.168.1.2 /24</text>
+<text x="200" y="530" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f2328" >Gateway 192.168.1.1</text>
+<text x="760" y="494" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2328" >PC1</text>
+<text x="760" y="512" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f2328" >IP 192.168.3.2 /24</text>
+<text x="760" y="530" text-anchor="middle" font-size="13" font-weight="normal" fill="#1f2328" >Gateway 192.168.3.1</text>
+<rect x="340" y="400" width="280" height="140" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="354" y="424" text-anchor="start" font-size="14" font-weight="bold" fill="#1f2328" >Key</text>
+<line x1="354" y1="444" x2="400" y2="444" stroke="#d1242f" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="410" y="449" text-anchor="start" font-size="12" font-weight="normal" fill="#1f2328" >Copper Cross-Over (router–router)</text>
+<line x1="354" y1="468" x2="400" y2="468" stroke="#1f2328" stroke-width="3"/>
+<text x="410" y="473" text-anchor="start" font-size="12" font-weight="normal" fill="#1f2328" >Copper Straight-Through</text>
+<rect x="354" y="483" width="42" height="19" rx="4" fill="#fff4d6" stroke="#d4a72c"/>
+<text x="375.0" y="497" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a4e00" >G0/1</text>
+<text x="410" y="497" text-anchor="start" font-size="12" font-weight="normal" fill="#1f2328" >Port used at that end</text>
+<text x="354" y="524" text-anchor="start" font-size="12" font-weight="bold" fill="#1f2328" >OSPF area 0 · MD5 key 1 on the red links</text>
+</svg>

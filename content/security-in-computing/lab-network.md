@@ -13,7 +13,7 @@ sources:
 
 ## Why should you care?
 
-Every practical in this subject uses the **same imaginary organisation**: a college with a head office and a branch, connected through an internet provider. The names (R1, R2, R3, PC-A, PC-C) and the addresses (192.168.1.0, 10.1.1.0 …) never change from one practical to the next.
+Every practical in this subject uses the **same imaginary organisation**: a college with a head office and a branch, connected through an internet provider. The names (R1, R2, R3, PC0, PC1) and the addresses (192.168.1.0, 10.1.1.0 …) never change from one practical to the next.
 
 That means you learn the network once. After Practical 1 you already know where every device is and what every address means, so each new practical is only about its new security feature, not a new map.
 
@@ -28,17 +28,17 @@ All 14 practicals use one network design and one address plan, saved as three re
 ```mermaid
 flowchart LR
   accTitle: The lab network used by all practicals
-  accDescr: Head office router R1 serves LAN 192.168.1.0/24 through switches S1 and S2, with PC-A, PC-B and the NTP and syslog server. R1 links to the ISP router R2 over 10.1.1.0/30. R2 links to the branch over 10.2.2.0/30, where router R3 serves branch LAN 192.168.3.0/24 with PC-C. In Base C the branch router R3 is replaced by an ASA firewall with a DMZ 192.168.2.0/24 and a public link 209.165.200.224/29.
+  accDescr: Head office router R1 serves LAN 192.168.1.0/24 through switches S1 and S2, with PC0, PC-B and the NTP and syslog server. R1 links to the ISP router R2 over 10.1.1.0/30. R2 links to the branch over 11.2.2.0/30, where router R3 serves branch LAN 192.168.3.0/24 with PC1. In Base C the branch router R3 is replaced by an ASA firewall with a DMZ 192.168.2.0/24 and a public link 209.165.200.224/29.
   subgraph HQ[Head office]
-    PCA[PC-A .3] --- S1[S1]
+    PCA[PC0 .2] --- S1[S1]
     SRV[Server .5] --- S1
     S1 ---|Base B| S2[S2] --- PCB[PC-B .4]
     S1 --- R1[R1]
   end
   R1 ---|10.1.1.0/30| R2[R2 ISP]
-  R2 ---|10.2.2.0/30, or 209.165.200.224/29 in Base C| B[R3, or ASA in Base C]
+  R2 ---|11.2.2.0/30, or 209.165.200.224/29 in Base C| B[R3, or ASA in Base C]
   subgraph BR[Branch]
-    B --- S3[S3] --- PCC[PC-C .3]
+    B --- S3[S3] --- PCC[PC1 .2]
     B -.->|Base C| DMZ[DMZ server 192.168.2.3]
   end
 ```
@@ -55,11 +55,11 @@ flowchart LR
 
 | Part | Devices | Network |
 |---|---|---|
-| ==Head office LAN== | R1 (G0/0), switch S1, PC-A, NTP/syslog server | 192.168.1.0/24 |
+| ==Head office LAN== | R1 (G0/0), switch S1, PC0, NTP/syslog server | 192.168.1.0/24 |
 | ==HQ–ISP link== | R1 G0/1 ↔ R2 G0/1 | 10.1.1.0/30 |
 | ==ISP== | R2 (plays the internet provider) | — |
-| ==ISP–branch link== | R2 G0/2 ↔ R3 G0/1 | 10.2.2.0/30 |
-| ==Branch LAN== | R3 (G0/0), switch S3, PC-C | 192.168.3.0/24 |
+| ==ISP–branch link== | R2 G0/2 ↔ R3 G0/2 | 11.2.2.0/30 |
+| ==Branch LAN== | R3 (G0/0), switch S3, PC1 | 192.168.3.0/24 |
 
 All three routers run OSPF in area 0 ([[ospf-basics]]).
 
@@ -68,10 +68,10 @@ All three routers run OSPF in area 0 ([[ospf-basics]]).
 | Device | Interface | Address | Gateway | Used from |
 |---|---|---|---|---|
 | R1 | G0/0 · G0/1 | 192.168.1.1/24 · 10.1.1.1/30 | — | P1 |
-| R2 | G0/1 · G0/2 | 10.1.1.2/30 · 10.2.2.2/30 | — | P1 |
-| R3 | G0/1 · G0/0 | 10.2.2.1/30 · 192.168.3.1/24 | — | P1 |
-| PC-A | NIC | 192.168.1.3/24 | 192.168.1.1 | P1 |
-| PC-C | NIC | 192.168.3.3/24 | 192.168.3.1 | P1 |
+| R2 | G0/1 · G0/2 | 10.1.1.2/30 · 11.2.2.2/30 | — | P1 |
+| R3 | G0/2 · G0/0 | 11.2.2.1/30 · 192.168.3.1/24 | — | P1 |
+| PC0 | NIC | 192.168.1.2/24 | 192.168.1.1 | P1 |
+| PC1 | NIC | 192.168.3.2/24 | 192.168.3.1 | P1 |
 | NTP/syslog server | NIC | 192.168.1.5/24 | 192.168.1.1 | P2 |
 | PC-B | NIC (on S2) | 192.168.1.4/24 | 192.168.1.1 | P9 |
 | VLAN 10 STAFF · VLAN 20 STUDENTS | PCs on S1/S2 | 192.168.10.0/24 · 192.168.20.0/24 | none (no routing) | P10 |
@@ -121,7 +121,7 @@ These are **lab passwords** chosen to be easy to type. Real networks use long, u
 ## Key points
 
 > [!important] Key points
-> - One organisation for all practicals: head office (R1, 192.168.1.0/24) – ISP (R2) – branch (R3, 192.168.3.0/24); links 10.1.1.0/30 and 10.2.2.0/30.
+> - One organisation for all practicals: head office (R1, 192.168.1.0/24) – ISP (R2) – branch (R3, 192.168.3.0/24); links 10.1.1.0/30 and 11.2.2.0/30 (11.2.2.0 is a public range, harmless in an offline lab).
 > - Additions: server 192.168.1.5 (P2), S2 + PC-B 192.168.1.4 (P9), VLANs 192.168.10/20.0 (P10), IPv6 2001:db8:… (P6), ASA with DMZ 192.168.2.0/24 and public 209.165.200.224/29 (P12–14).
 > - Base A = end of P4 (for P5–8, P11); Base B = Base A + S2/PC-B (for P9–10); Base C = end of P12 (for P13–14).
 > - Start every practical from its base file with File → Save As; never overwrite a base file.

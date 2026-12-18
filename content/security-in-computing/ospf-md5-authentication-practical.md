@@ -36,15 +36,7 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
     - **Network Devices → Routers** → drag a **2911** three times (left, middle, right). **Switches** → a **2960** twice, below the left and right routers. **End Devices** → a **PC** below each switch.
     - Click **Connections** (lightning bolt). For each row below, pick the cable, click the first device and its port, then the second device and its port.
 
-    ```mermaid
-    flowchart LR
-      accTitle: OSPF MD5 authentication topology
-      accDescr: PC0 (192.168.1.2) connects through Switch0 to R1. R1 connects to middle router R2 over 10.1.1.0/30. R2 connects to R3 over 11.2.2.0/30. R3 connects through Switch1 to PC1 (192.168.3.2). All routers use OSPF area 0.
-      PC0[PC0<br/>192.168.1.2] --- SW0[Switch0] --- R1[R1]
-      R1 ---|10.1.1.0/30| R2[R2]
-      R2 ---|11.2.2.0/30| R3[R3]
-      R3 --- SW1[Switch1] --- PC1[PC1<br/>192.168.3.2]
-    ```
+    ![Topology: routers R1, R2 and R3 in a row; R1 G0/1 to R2 G0/1 on 10.1.1.0/30 and R2 G0/2 to R3 G0/2 on 11.2.2.0/30 by cross-over cables; R1 G0/0 and R3 G0/0 each go by straight-through cable to a switch's G0/1, and the switch's G0/2 to PC0 (192.168.1.2) or PC1 (192.168.3.2). All routers run OSPF area 0.](../assets/img/security-in-computing/ospf-md5-topology.svg)
 
     | # | From (device · port) | To (device · port) | Cable |
     |---|---|---|---|
@@ -52,7 +44,7 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
     | 2 | R2 · G0/2 | R3 · G0/2 | Copper Cross-Over (dashed) |
     | 3 | R1 · G0/0 | Switch0 · Gig0/1 | Copper Straight-Through |
     | 4 | Switch0 · Gig0/2 | PC0 · Fa0 | Copper Straight-Through |
-    | 5 | R3 · G0/0 | Switch1 · Fa0/1 | Copper Straight-Through |
+    | 5 | R3 · G0/0 | Switch1 · Gig0/1 | Copper Straight-Through |
     | 6 | Switch1 · Gig0/2 | PC1 · Fa0 | Copper Straight-Through |
 
     | Device | Interface | IP address / mask | Default gateway |

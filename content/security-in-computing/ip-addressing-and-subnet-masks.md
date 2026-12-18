@@ -70,7 +70,7 @@ flowchart LR
 |---|---|---|---|---|
 | /24 | 255.255.255.0 | 8 | 2^8 − 2 = **254** | LANs (192.168.1.0, 192.168.3.0) |
 | /29 | 255.255.255.248 | 3 | 2^3 − 2 = **6** | ASA outside link (Practicals 12–14) |
-| /30 | 255.255.255.252 | 2 | 2^2 − 2 = **2** | Router-to-router links (10.1.1.0, 10.2.2.0) |
+| /30 | 255.255.255.252 | 2 | 2^2 − 2 = **2** | Router-to-router links (10.1.1.0, 11.2.2.0) |
 
 ==A /30 is used between two routers because it gives exactly two usable addresses, one for each end.==
 
@@ -83,7 +83,7 @@ flowchart LR
 | 10.1.1.2 | R2's G0/1 |
 | 10.1.1.3 | Broadcast address (cannot be used) |
 
-The next /30 starts at 10.1.1.4. In our lab, the R2–R3 link uses a different network, 10.2.2.0 /30, to keep the numbers easy to read.
+The next /30 starts at 10.1.1.4. In our lab, the R2–R3 link uses a different network, 11.2.2.0 /30, to keep the numbers easy to read.
 
 ### Q5. What are private addresses?
 
@@ -91,7 +91,7 @@ The next /30 starts at 10.1.1.4. In our lab, the R2–R3 link uses a different n
 
 | Range | Example in our lab |
 |---|---|
-| 10.0.0.0 – 10.255.255.255 | Router links 10.1.1.0, 10.2.2.0 |
+| 10.0.0.0 – 10.255.255.255 | Router link 10.1.1.0 (11.2.2.0 is public, used only because the lab is offline) |
 | 172.16.0.0 – 172.31.255.255 | Not used in our lab |
 | 192.168.0.0 – 192.168.255.255 | LANs 192.168.1.0, 192.168.3.0, DMZ 192.168.2.0 |
 
@@ -101,7 +101,7 @@ To reach the internet, private addresses are translated to a public one by **NAT
 
 ==The default gateway is the router address a device sends packets to when the destination is not on its own network.==
 
-- PC-A (192.168.1.3) wants PC-C (192.168.3.3): different network, so it sends the packet to its gateway, **192.168.1.1** (R1).
+- PC0 (192.168.1.2) wants PC1 (192.168.3.2): different network, so it sends the packet to its gateway, **192.168.1.1** (R1).
 - ==**The gateway must be on the PC's own network**==; a wrong gateway is the most common reason a PC can ping its own LAN but nothing else.
 
 ### Q7. What is a wildcard mask?
@@ -133,7 +133,7 @@ To reach the internet, private addresses are translated to a public one by **NAT
 > Typing a subnet mask where a wildcard is needed: `network 10.1.1.0 255.255.255.252 area 0`. Routers accept some of these but match the wrong addresses. OSPF and ACLs need the wildcard, `0.0.0.3`.
 
 > [!warning] Common mistake
-> Giving a PC a gateway on another network (for example 10.1.1.1 for PC-A). The gateway must be the router's address on the PC's own LAN, 192.168.1.1.
+> Giving a PC a gateway on another network (for example 10.1.1.1 for PC0). The gateway must be the router's address on the PC's own LAN, 192.168.1.1.
 
 ## Sources
 

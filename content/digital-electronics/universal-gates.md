@@ -5,161 +5,198 @@ subject: digital-electronics
 unit: 2
 type: theory
 syllabus: [UITII-004, UDSII-005]
+lectures: 1
 status: draft
 sources:
-  - "M. Morris Mano, Digital Logic and Computer Design, Ch. 2 and 3 (verify)"
-  - "Floyd, Digital Fundamentals, Ch. 3 and 5 (verify)"
+  - "M. Morris Mano, Digital Logic and Computer Design, Ch. 2 and 3, NAND and NOR implementation (verify)"
+  - "Floyd, Digital Fundamentals, Ch. 3 and 5, universal property of NAND and NOR (verify)"
   - "Texas Instruments, SN74LS00 and SN74LS02 datasheets"
 ---
 
-## Why should you care?
+## Hook
 
-Imagine a factory that makes only **one kind of brick**, yet builders can make every house, school and bridge from it. Chip factories work like this.
+A child with a big box of **only one kind of LEGO brick**, the plain 2×4, can still build a house, a car and a bridge: it just takes more bricks and a plan. Chip designers have such a brick too. With enough **NAND** gates (or enough **NOR** gates) you can build NOT, AND, OR and, from them, every digital circuit, even a whole processor. That is why NAND and NOR are called **universal gates**, and why the exam asks you to "build X using only NAND gates".
 
-The **NAND** gate is that brick. Using only NAND gates you can build NOT, AND, OR, adders, memory, an entire processor. Flash memory in your phone and pen drive is called **NAND flash** because its memory cells are wired in a NAND-like way.
+## Explained
 
-Using one type of gate everywhere makes chips cheaper to design and manufacture. That is why NAND and NOR are called **universal gates**, and why the exam loves asking you to "implement X using only NAND gates".
+### Q3. What is a universal gate? Why are NAND and NOR called universal gates? ⭐
 
-## In one line
+==A universal gate is a gate from which every Boolean function, and so every other gate, can be built using only that one gate type.==
 
-NAND (NOT-AND) and NOR (NOT-OR) are called universal gates because any Boolean function, and therefore every other gate, can be built using only NAND gates or only NOR gates.
+| A | B | NAND $\overline{AB}$ | NOR $\overline{A+B}$ |
+|---|---|---|---|
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 |
 
-## Diagram
+- ==**NAND = AND + NOT:**== output 0 only when all inputs are 1 (IC 7400).
+- ==**NOR = OR + NOT:**== output 1 only when all inputs are 0 (IC 7402).
+- ==**AND, OR and NOT can build any function,**== so a gate that can make all three is enough.
+- ==**NAND alone makes NOT, AND and OR**== (Q4), and so does NOR alone (Q5).
+- ==**Benefit:**== one IC type to stock, simpler chip design, lower cost.
 
 ```mermaid
 flowchart LR
-  accTitle: OR gate built from three NAND gates
-  accDescr: Input A goes into NAND 1 with both inputs tied, giving A bar. Input B goes into NAND 2 the same way, giving B bar. NAND 3 combines A bar and B bar, giving A plus B.
-  A[A] --> N1["NAND 1 (inputs tied) = A bar"]
-  B[B] --> N2["NAND 2 (inputs tied) = B bar"]
+  accTitle: Why NAND is universal
+  accDescr: NAND gates alone can build NOT, AND and OR. NOT, AND and OR together can build any Boolean function, so NAND alone can build any function.
+  N["NAND only"] --> X["NOT"]
+  N --> Y["AND"]
+  N --> Z["OR"]
+  X & Y & Z --> F["Any Boolean function"]
+```
+
+**Everyday example:** the storage in your phone and pen drive is **NAND flash**: billions of cells wired in the NAND pattern, because one repeated structure packs tightly and is cheap to make.
+
+### Q4. Construct NOT, AND and OR gates using only NAND gates. Prove each with a truth table. ⭐
+
+==Any gate can be made from NAND gates alone: NOT needs 1, AND needs 2 and OR needs 3.==
+
+- ==**NOT, 1 NAND:**== tie both inputs together: $\overline{A \cdot A} = \overline{A}$.
+- ==**AND, 2 NANDs:**== a NAND followed by a NAND used as NOT: $\overline{\overline{AB}} = AB$.
+- ==**OR, 3 NANDs:**== invert A and B with two NANDs, then NAND them: $\overline{\overline{A}\cdot\overline{B}} = A + B$ (De Morgan).
+
+**NOT from NAND**
+
+```mermaid
+flowchart LR
+  accTitle: NOT gate from one NAND gate
+  accDescr: Input A is connected to both inputs of a single NAND gate, whose output is A bar.
+  A["A"] -->|input 1| N1["NAND"]
+  A -->|input 2| N1
+  N1 --> Y["Y = A̅"]
+```
+
+| A | Y = NAND(A, A) |
+|---|---|
+| 0 | 1 |
+| 1 | 0 |
+
+**AND from NAND**
+
+```mermaid
+flowchart LR
+  accTitle: AND gate from two NAND gates
+  accDescr: A and B go into NAND 1, giving the complement of A B. That output goes to both inputs of NAND 2, which inverts it to give A B.
+  A["A"] --> N1["NAND 1"]
+  B["B"] --> N1
+  N1 -->|"X = NOT(AB), to both inputs"| N2["NAND 2 as NOT"]
+  N2 --> Y["Y = AB"]
+```
+
+| A | B | X = NAND(A, B) | Y = NAND(X, X) | A·B |
+|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 0 |
+| 1 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 1 | 1 |
+
+**OR from NAND**
+
+```mermaid
+flowchart LR
+  accTitle: OR gate from three NAND gates
+  accDescr: A goes to both inputs of NAND 1, giving A bar. B goes to both inputs of NAND 2, giving B bar. NAND 3 combines A bar and B bar, giving A plus B.
+  A["A"] -->|both inputs| N1["NAND 1 = A̅"]
+  B["B"] -->|both inputs| N2["NAND 2 = B̅"]
   N1 --> N3["NAND 3"]
   N2 --> N3
   N3 --> Y["Y = A + B"]
 ```
 
-## Analogy and real-life example
+| A | B | A̅ | B̅ | Y = NAND(A̅, B̅) | A + B |
+|---|---|---|---|---|---|
+| 0 | 0 | 1 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 1 | 1 |
 
-### Analogy: LEGO with one brick
+In every table the last two columns match, which proves each circuit.
 
-With enough identical LEGO bricks you can build almost any shape. You do not need special pieces; you only need more bricks and a plan. NAND is the one brick of digital design: more gates, but only one kind.
+**Everyday example:** a lab kit has only 7400 (NAND) chips, but a shop alarm must ring if **door OR window** is open. Three NAND gates from one 7400 make that OR gate, with one gate to spare.
 
-### Real system: NAND flash in your phone
+### Q5. Construct NOT, OR and AND gates using only NOR gates. Prove each with a truth table. ⭐
 
-The storage in phones, SSDs and pen drives is **NAND flash**. Its memory cells are connected in series strings, like the transistors inside a NAND gate, which packs them tightly and makes storage cheap. Inside processors, standard-cell libraries also rely heavily on NAND and NOR, because in CMOS technology they are smaller and faster than AND and OR (an AND gate is really a NAND plus an inverter).
+==Any gate can be made from NOR gates alone: NOT needs 1, OR needs 2 and AND needs 3.==
 
-## Explained
+- ==**NOT, 1 NOR:**== tie both inputs together: $\overline{A + A} = \overline{A}$.
+- ==**OR, 2 NORs:**== a NOR followed by a NOR used as NOT: $\overline{\overline{A+B}} = A + B$.
+- ==**AND, 3 NORs:**== invert A and B with two NORs, then NOR them: $\overline{\overline{A}+\overline{B}} = AB$ (De Morgan).
+- ==**Dual of the NAND case:**== AND and OR swap roles.
 
-### Q1. Explain the NAND gate with its expression and truth table. ⭐
+**NOT from NOR**
 
-==The NAND gate is an AND gate followed by a NOT; its output is 0 only when all inputs are 1.==
+```mermaid
+flowchart LR
+  accTitle: NOT gate from one NOR gate
+  accDescr: Input A is connected to both inputs of a single NOR gate, whose output is A bar.
+  A["A"] -->|input 1| N1["NOR"]
+  A -->|input 2| N1
+  N1 --> Y["Y = A̅"]
+```
 
-- ==**Expression:**== $Y = \overline{A \cdot B}$.
-- ==**Symbol:**== the AND shape with a bubble at the output.
-- ==**Rule:**== any 0 input gives output 1.
-- ==**IC:**== 7400 (four 2-input NAND gates).
+| A | Y = NOR(A, A) |
+|---|---|
+| 0 | 1 |
+| 1 | 0 |
 
-| A | B | A·B | Y = $\overline{AB}$ |
-|---|---|---|---|
-| 0 | 0 | 0 | 1 |
-| 0 | 1 | 0 | 1 |
-| 1 | 0 | 0 | 1 |
-| 1 | 1 | 1 | 0 |
+**OR from NOR**
 
-### Q2. Explain the NOR gate with its expression and truth table. ⭐
+```mermaid
+flowchart LR
+  accTitle: OR gate from two NOR gates
+  accDescr: A and B go into NOR 1, giving the complement of A plus B. That output goes to both inputs of NOR 2, which inverts it to give A plus B.
+  A["A"] --> N1["NOR 1"]
+  B["B"] --> N1
+  N1 -->|"X = NOT(A+B), to both inputs"| N2["NOR 2 as NOT"]
+  N2 --> Y["Y = A + B"]
+```
 
-==The NOR gate is an OR gate followed by a NOT; its output is 1 only when all inputs are 0.==
+| A | B | X = NOR(A, B) | Y = NOR(X, X) | A + B |
+|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 | 1 |
 
-- ==**Expression:**== $Y = \overline{A + B}$.
-- ==**Symbol:**== the OR shape with a bubble at the output.
-- ==**Rule:**== any 1 input gives output 0.
-- ==**IC:**== 7402 (four 2-input NOR gates).
+**AND from NOR**
 
-| A | B | A + B | Y = $\overline{A+B}$ |
-|---|---|---|---|
-| 0 | 0 | 0 | 1 |
-| 0 | 1 | 1 | 0 |
-| 1 | 0 | 1 | 0 |
-| 1 | 1 | 1 | 0 |
+```mermaid
+flowchart LR
+  accTitle: AND gate from three NOR gates
+  accDescr: A goes to both inputs of NOR 1, giving A bar. B goes to both inputs of NOR 2, giving B bar. NOR 3 combines A bar and B bar, giving A B.
+  A["A"] -->|both inputs| N1["NOR 1 = A̅"]
+  B["B"] -->|both inputs| N2["NOR 2 = B̅"]
+  N1 --> N3["NOR 3"]
+  N2 --> N3
+  N3 --> Y["Y = AB"]
+```
 
-### Q3. Why are NAND and NOR called universal gates? [2M]
+| A | B | A̅ | B̅ | Y = NOR(A̅, B̅) | A·B |
+|---|---|---|---|---|---|
+| 0 | 0 | 1 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 1 | 1 |
 
-==A gate is universal if every Boolean function can be built using only that gate.==
+**Everyday example:** the Apollo Guidance Computer that helped land astronauts on the Moon was built almost entirely from one chip type, a NOR gate, because using one well-tested part made it more reliable.
 
-- ==**AND, OR and NOT together can build any function.**==
-- ==**NAND alone can make NOT, AND and OR,**== so NAND alone can build any function. The same is true for NOR.
-- ==**Practical benefit:**== one gate type means one IC type in stock, simpler chip design and lower cost.
+## Quick quiz
 
-### Q4. How do you build NOT, AND and OR using only NAND gates? ⭐
+### Q6. How many NAND gates are needed to build a NOR gate? How?
 
-| Gate | NAND-only circuit | Why it works | NANDs |
-|---|---|---|---|
-| ==**NOT**== | ==Tie both inputs together:== $\overline{A \cdot A}$ | $A \cdot A = A$, so output is $\overline{A}$ | 1 |
-| ==**AND**== | ==NAND, then a NAND used as NOT== | $\overline{\overline{AB}} = AB$ | 2 |
-| ==**OR**== | ==Invert A and B with two NANDs, then NAND them== | $\overline{\overline{A} \cdot \overline{B}} = A + B$ (De Morgan) | 3 |
+> [!answer]- Answer
+> **4 NAND gates:** build OR from 3 NANDs (Q4), then add one NAND as NOT, giving $\overline{A+B}$. In the same way a NAND gate needs 4 NOR gates.
 
-**Check OR for A = 0, B = 1:** $\overline{A} = 1$, $\overline{B} = 0$, NAND(1, 0) = 1 = A + B. Correct.
+### Q7. How many NAND gates and how many NOR gates does an AND gate need, and an OR gate?
 
-### Q5. How do you build NOT, OR and AND using only NOR gates? ⭐
+> [!answer]- Answer
+> AND: **2 NANDs** or **3 NORs**. OR: **3 NANDs** or **2 NORs**. A gate built from its own family (AND from NAND, OR from NOR) needs only 2.
 
-| Gate | NOR-only circuit | Why it works | NORs |
-|---|---|---|---|
-| ==**NOT**== | ==Tie both inputs together:== $\overline{A + A}$ | $A + A = A$, so output is $\overline{A}$ | 1 |
-| ==**OR**== | ==NOR, then a NOR used as NOT== | $\overline{\overline{A+B}} = A + B$ | 2 |
-| ==**AND**== | ==Invert A and B with two NORs, then NOR them== | $\overline{\overline{A} + \overline{B}} = AB$ (De Morgan) | 3 |
+## Summary
 
-Notice the pattern is the **dual** of the NAND case: AND and OR swap roles.
-
-### Q6. How do you build a NOR gate using only NAND gates? [2M]
-
-==NOR = OR followed by NOT.==
-
-1. ==Build OR from 3 NANDs== (Q4): gives $A + B$.
-2. ==Add one NAND as NOT:== gives $\overline{A + B}$.
-
-Total: **4 NAND gates**. In the same way, a NAND gate needs **4 NOR gates** (AND from 3 NORs, then a NOR as NOT).
-
-### Q7. How many NAND or NOR gates does each gate need? [2M]
-
-| Gate to build | Using NAND only | Using NOR only |
-|---|---|---|
-| NOT | 1 | 1 |
-| AND | 2 | 3 |
-| OR | 3 | 2 |
-| NAND | 1 | 4 |
-| NOR | 4 | 1 |
-| XOR | 4 | 5 |
-| XNOR | 5 | 4 |
-
-The XOR and XNOR circuits come in the next lecture.
-
-> [!tip] Try it in a simulator
-> 1. In **CircuitVerse** (circuitverse.org → Launch Simulator), place two **Input** blocks, three **NAND** gates (from **Gates**) and one **Output**.
-> 2. Wire A to both inputs of NAND 1, and B to both inputs of NAND 2. These two act as NOT gates.
-> 3. Wire the outputs of NAND 1 and NAND 2 into NAND 3, and NAND 3 to the output.
-> 4. Click the inputs through 00, 01, 10, 11. The output follows the OR truth table: you have built OR from NANDs.
-
-## Key points
-
-> [!important] Key points
-> - NAND: $Y = \overline{AB}$; output 0 only when all inputs are 1. IC 7400.
-> - NOR: $Y = \overline{A + B}$; output 1 only when all inputs are 0. IC 7402.
-> - Universal gate: any Boolean function can be built using only that gate.
-> - NAND only: NOT = 1, AND = 2, OR = 3, NOR = 4, XOR = 4 gates.
-> - NOR only: NOT = 1, OR = 2, AND = 3, NAND = 4, XNOR = 4 gates.
-> - NOT from NAND or NOR: tie both inputs together.
-> - Universal gates mean one IC type, simpler design, lower cost.
-
-## Common mistakes
-
-> [!warning] Common mistake
-> **Thinking NAND output is "AND then 1".** NAND is the complete opposite of AND in every row: where AND is 1, NAND is 0, and vice versa.
-
-> [!warning] Common mistake
-> **Mixing up the gate counts.** OR needs 3 NANDs but only 2 NORs; AND needs 2 NANDs but 3 NORs. Remember: the gate built from its own "family" (AND from NAND, OR from NOR) needs just 2.
-
-## Sources
-
-- M. Morris Mano, *Digital Logic and Computer Design*, Prentice Hall, Ch. 2–3, NAND and NOR implementation (verify).
-- Floyd, *Digital Fundamentals*, Pearson, Ch. 3 and 5, universal property of NAND and NOR (verify).
-- Texas Instruments, *SN74LS00* and *SN74LS02* datasheets.
-- University syllabus, Sem 2 Digital Electronics: BSc IT UITII-004 and BSc DS UDSII-005 (same units), Unit 2 (BOS 05/06/2026).
+- Universal gate: every Boolean function can be built from that one gate type; NAND and NOR are universal.
+- NAND $= \overline{AB}$ (0 only when all inputs are 1, IC 7400); NOR $= \overline{A+B}$ (1 only when all inputs are 0, IC 7402).
+- NOT from either gate: tie both inputs together.
+- NAND only: NOT 1, AND 2, OR 3. NOR only: NOT 1, OR 2, AND 3.
+- **Mistake to avoid:** swapping the counts. OR needs 3 NANDs but only 2 NORs; AND needs 2 NANDs but 3 NORs.

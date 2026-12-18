@@ -19,7 +19,7 @@ Open a smartwatch: a microcontroller, a heart-rate sensor, a motion sensor, a di
 
 ## Explained
 
-### Q2. Explain the onboard communication interfaces of an embedded system. ⭐
+### Q1. Explain the onboard communication interfaces of an embedded system. ⭐
 
 ==Onboard communication interfaces connect the chips on the same circuit board (processor, sensors, memory, display) to each other.==
 
@@ -41,7 +41,7 @@ flowchart LR
 
 **Everyday example:** in a fitness band, the step-counting motion sensor sits on I2C (only 2 wires), and the screen on SPI (fast enough to redraw it smoothly).
 
-### Q5. Explain the external communication interfaces of an embedded system. ⭐
+### Q2. Explain the external communication interfaces of an embedded system. ⭐
 
 ==External communication interfaces connect an embedded system to other devices, PCs or networks, by wire or wirelessly.==
 
@@ -64,7 +64,7 @@ flowchart TB
 
 ## Quick quiz
 
-### Q4. Compare I2C and SPI.
+### Q3. Compare I2C and SPI.
 
 > [!answer]- Answer
 > | Feature | I2C | SPI |

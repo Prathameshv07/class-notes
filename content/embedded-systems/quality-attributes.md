@@ -39,7 +39,7 @@ flowchart TB
 
 **Everyday example:** a smart electricity meter must read correctly every second (response), run for ten years (reliability), take firmware fixes remotely (maintainability) and hide each home's usage (security).
 
-### Q3. What is reliability? Explain MTBF, MTTR and availability. ⭐
+### Q2. What is reliability? Explain MTBF, MTTR and availability. ⭐
 
 ==Reliability is how long a system works without failure; it is measured by MTBF, and together with MTTR it gives availability.==
 
@@ -64,7 +64,7 @@ flowchart LR
 
 ## Quick quiz
 
-### Q6. An embedded system has MTBF of 1,000 h and MTTR of 10 h. Find its availability.
+### Q3. An embedded system has MTBF of 1,000 h and MTTR of 10 h. Find its availability.
 
 > [!answer]- Answer
 > Availability = MTBF / (MTBF + MTTR) × 100 = 1000 / (1000 + 10) × 100 = 1000 / 1010 × 100 ≈ **99.0%**. The system is available about 99% of the time.

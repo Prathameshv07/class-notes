@@ -42,7 +42,7 @@ flowchart LR
 
 **Everyday example:** the chip in a quartz wall clock or a fitness band is an ASIC: crores of identical units, each costing only a few rupees.
 
-### Q3. What is a programmable logic device (PLD)? Explain its types. ⭐
+### Q2. What is a programmable logic device (PLD)? Explain its types. ⭐
 
 ==A PLD is a chip whose internal logic circuits are configured by the user after manufacture to form custom hardware.==
 
@@ -66,7 +66,7 @@ flowchart TB
 
 ## Quick quiz
 
-### Q5. What are COTS components? Give two examples and one advantage and one disadvantage.
+### Q3. What are COTS components? Give two examples and one advantage and one disadvantage.
 
 > [!answer]- Answer
 > **COTS (Commercial Off-The-Shelf)** components are ready-made hardware or software parts bought and used directly in a product. Examples: a GSM/4G module, an ESP8266 Wi-Fi module, a GPS module, an RTOS. Advantage: fast, low-cost, already-tested development. Disadvantage: dependence on the vendor; the part may be discontinued.

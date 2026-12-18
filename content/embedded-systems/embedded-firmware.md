@@ -35,7 +35,7 @@ file-code: Write in Embedded C -> settings: Cross compiler (Keil C51) -> file-ou
 
 **Everyday example:** a TV remote's firmware is a few KB in flash; when you press a key it sends that key's code, and it never needs updating.
 
-### Q4. Explain the two approaches to designing embedded firmware. ⭐
+### Q2. Explain the two approaches to designing embedded firmware. ⭐
 
 ==Embedded firmware is designed either as a super loop (no operating system) or on top of an operating system (RTOS or embedded OS).==
 
@@ -58,7 +58,7 @@ flowchart LR
 
 ## Quick quiz
 
-### Q2. How is firmware different from application software on a PC?
+### Q3. How is firmware different from application software on a PC?
 
 > [!answer]- Answer
 > Firmware is stored in ROM or flash inside the device, installed by the manufacturer, does one fixed job, accesses the hardware directly, is small (KB to a few MB), is rarely updated and never ends (infinite loop). PC application software is stored on a disk, installed by the user, does any task, reaches hardware through the operating system, is large, is updated often and closes when the user exits.

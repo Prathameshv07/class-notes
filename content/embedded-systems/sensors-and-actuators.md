@@ -39,7 +39,7 @@ flowchart LR
 
 **Everyday example:** a mobile phone has many sensors: a light sensor dims the screen in the dark, an accelerometer rotates the screen when you turn the phone.
 
-### Q4. What is an actuator? Why is a driver needed between the 8051 and an actuator? ⭐
+### Q2. What is an actuator? Why is a driver needed between the 8051 and an actuator? ⭐
 
 ==An actuator converts an electrical signal from the controller into a physical action such as motion, light or sound.==
 
@@ -61,7 +61,7 @@ flowchart LR
 
 ## Quick quiz
 
-### Q6. Differentiate between analog and digital sensors with one example each.
+### Q3. Differentiate between analog and digital sensors with one example each.
 
 > [!answer]- Answer
 > An **analog** sensor gives a continuous voltage or current and needs an ADC before the microcontroller (LM35, LDR). A **digital** sensor gives 0/1 or a digital number and connects directly to a port pin or serial bus (PIR module, push button, DHT11).

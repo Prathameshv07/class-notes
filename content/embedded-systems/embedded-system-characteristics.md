@@ -43,7 +43,7 @@ flowchart TB
 
 **Everyday example:** an ATM shows all six: it only handles cash and accounts, answers each key press within seconds, runs 24×7 in heat and dust, has separate controllers for card reader, cash dispenser and printer, packs each controller onto a small board, and keeps running on a UPS.
 
-### Q3. What does "reactive and real-time" mean? Explain with an example. ⭐
+### Q2. What does "reactive and real-time" mean? Explain with an example. ⭐
 
 ==A reactive system continuously responds to events in its environment; a real-time system must give that response within a fixed time limit.==
 
@@ -65,7 +65,7 @@ flowchart LR
 
 ## Quick quiz
 
-### Q4. What do "harsh environments" and "distributed" mean for an embedded system?
+### Q3. What do "harsh environments" and "distributed" mean for an embedded system?
 
 > [!answer]- Answer
 > **Harsh environment:** the system must keep working in heat, cold, dust, moisture, vibration and electrical noise, so it uses rugged casings, wide-temperature parts and protective coating (e.g. an engine controller). **Distributed:** many small embedded systems each do part of a bigger job and talk over a network (e.g. a car's engine, brake and airbag controllers on a CAN bus).

@@ -144,7 +144,7 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
     > [!explain]
     > - `11.2.2.0/30` is **not** a private range (it belongs to the public Internet). It is harmless here because the lab never connects to the Internet; a real network would use a private range such as `10.2.2.0/30`.
 
-6. ==**Start OSPF on all three routers.**== ⭐ On each router: `configure terminal`, then its block, then `end`.
+6. ==**Start OSPF on all three routers.**== On each router: `configure terminal`, then its block, then `end`. ⭐
     ```text
     ! R1
     router ospf 1
@@ -239,7 +239,7 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
 11. ==**Test end-to-end.**== On PC0: `ping 192.168.3.2` and `tracert 192.168.3.2`; on PC1: `ping 192.168.1.2`.
     → **You should see:** replies both ways and the same four hops as in Step 7. Traffic flows, and OSPF now works only between routers that hold the key.
 
-12. ==**Verify it worked, then save.**== ⭐ Run on the router shown:
+12. ==**Verify it worked, then save.**== Run on the router shown: ⭐
 
     | Router | Commands | Must show |
     |---|---|---|

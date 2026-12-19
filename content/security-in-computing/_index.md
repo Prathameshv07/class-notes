@@ -99,3 +99,9 @@ Tool: Cisco Packet Tracer (GNS3 also works). Course code UITVI-002.
 12. [[asa-basic-settings-practical]]: security levels, routing, NAT, inspection
 13. [[asa-dhcp-aaa-ssh-practical]]
 14. [[asa-dmz-static-nat-acl-practical]]
+
+## Viva
+
+One viva note per unit of practicals: 8–10 understanding questions, answers collapsed.
+
+- Unit 1: [[security-in-computing-unit-1-viva]]

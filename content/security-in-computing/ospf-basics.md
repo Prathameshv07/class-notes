@@ -5,6 +5,7 @@ subject: security-in-computing
 unit: 0
 type: theory
 syllabus: [UITVI-002]
+lectures: 0.5
 status: draft
 sources:
   - "RFC 2328, OSPF Version 2"
@@ -12,117 +13,63 @@ sources:
   - "Cisco Networking Academy, CCNA: Enterprise Networking, Security, and Automation, single-area OSPFv2 modules (verify)"
 ---
 
-## Why should you care?
+## Hook
 
-PC0 and PC1 sit on different networks with two routers between them. Out of the box, R1 knows only the networks plugged into it; it has never heard of 192.168.3.0. Without help, PC0's ping dies at R1.
-
-You could type every route by hand on every router (static routes), but in a real network with dozens of routers and links that fail, that is slow and error-prone. **OSPF** lets routers discover each other and share what they know automatically, and re-route by themselves when a link goes down.
-
-Practicals 1–8 and 11 all run on top of OSPF. Practical 1 then secures it. You need to know what OSPF is doing before you can see why it needs protecting.
-
-## In one line
-
-OSPF (Open Shortest Path First) is a routing protocol in which neighbouring routers exchange information about their links, so that every router builds the same map of the network and calculates the shortest path to every destination.
-
-## Diagram
-
-```flow
-radio: Hello to neighbours -> handshake: Neighbours agree -> refresh-cw: Exchange link maps -> map: Same map on every router -> route: Shortest paths calculated
-```
-
-## Analogy and real-life example
-
-**Analogy: friends sharing directions.** You know the roads around your house; your friend knows the roads around hers. You meet, compare notes, and both now know both areas. If a road closes, whoever notices tells the others. OSPF routers do this constantly, so all of them carry the same "road map".
-
-**Real example: ISP and campus networks.** Large college campuses and internet providers run OSPF (or similar protocols) so that if a fibre between two buildings is cut, traffic shifts to another path within seconds, without anyone typing a command.
+You know the roads around your house; your friend knows the roads around hers. You meet, compare notes, and now both of you know both areas. If a road closes, whoever notices tells the others. OSPF routers do exactly this, all the time. In Practical 1, R1 has never heard of PC1's network until OSPF lets the three routers share what they know.
 
 ## Explained
 
-### Q1. What is routing, and why is a routing protocol needed?
+### Q1. What is routing? Explain how OSPF works. ⭐
 
-==Routing is choosing the path a packet takes from one network to another; a routing protocol lets routers learn those paths automatically.==
+==Routing is choosing the path a packet takes between networks; OSPF is a link-state routing protocol in which neighbouring routers share their links until every router has the same map and calculates the shortest path to every network.==
 
-- ==**Connected routes:**== networks plugged directly into the router; known without any configuration.
-- ==**Static routes:**== typed by hand; simple but do not adapt when links fail.
-- ==**Dynamic routes:**== learned from other routers through a routing protocol such as OSPF; adapt automatically.
+- ==**Connected vs static vs dynamic:**== connected routes are known automatically; static routes are typed by hand; dynamic routes are learned through a protocol like OSPF and adapt when links fail.
+- ==**Hello:**== a small "I'm here" message every **10 seconds**.
+- ==**Dead interval:**== no hello for **40 seconds** → the neighbour is declared down.
+- ==**FULL:**== the two routers' maps match (`from LOADING to FULL, Loading Done`).
+- ==**Shortest path:**== each router runs Dijkstra's algorithm using **cost** (based on link speed).
+- ==**Learned routes**== appear as `O` in the routing table.
 
-### Q2. How does OSPF work?
+```mermaid
+flowchart LR
+  accTitle: How OSPF builds routes
+  accDescr: Routers send hellos to find neighbours, agree and reach the FULL state, exchange their link maps until every router has the same map, then calculate the shortest paths and install them as routes.
+  H["Hello to neighbours"] --> A["Neighbours agree: FULL"] --> E["Exchange link maps"] --> M["Same map on every router"] --> S["Shortest paths → O routes"]
+```
 
-==OSPF is a link-state protocol: each router describes its own links to its neighbours, every router collects these descriptions into one map, and each runs the shortest-path (Dijkstra) algorithm on that map.==
+**Everyday example:** when a fibre between two campus buildings is cut, OSPF moves traffic to another path within seconds, without anyone typing a command.
 
-1. ==**Find neighbours**== with hello messages.
-2. ==**Exchange link information**== until both maps match.
-3. ==**Calculate shortest paths**== using **cost** (based on link speed).
-4. ==**Install the best routes**== in the routing table.
-5. ==**Watch for changes**== and recalculate when a link goes up or down.
+### Q2. Explain the OSPF configuration values: process ID, router ID, network, area and passive interface. ⭐
 
-### Q3. What are hellos, the dead timer and neighbour states?
+==An OSPF configuration names the process and the router, selects the interfaces that run OSPF, places them in an area and silences the LAN side.==
 
-- ==**Hello:**== a small "I'm here" message sent every **10 seconds** on Ethernet.
-- ==**Dead interval:**== if no hello arrives for **40 seconds** (four hellos), the neighbour is declared down.
-- ==**Neighbour states:**== Down → Init → 2-Way → ExStart → Exchange → **Loading** → **Full**.
+```text
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.1.0 0.0.0.255 area 0
+ network 10.1.1.0 0.0.0.3 area 0
+ passive-interface g0/0
+```
 
-==**FULL** means the two routers' maps are identical.== That is the `from LOADING to FULL, Loading Done` message in Practical 1.
+- ==**Process ID**== (`router ospf 1`): local to this router; it need **not** match other routers.
+- ==**Router ID**== (`1.1.1.1`): the router's unique name inside OSPF, written like an address.
+- ==**`network` selects interfaces**== whose address falls in the range (written with a **wildcard**); it is not an "add a route" command.
+- ==**Area 0:**== the backbone; a small network uses only area 0, and neighbours must agree on it.
+- ==**Passive interface:**== advertise the LAN but send no hellos to the PCs, so no device on the LAN can join OSPF.
+- **DR/BDR:** on Ethernet one router is the Designated Router, one the Backup (`FULL/DR`, `FULL/BDR`); what matters is `FULL`.
 
-### Q4. What are the process ID and router ID?
+**Everyday example:** the process ID is like the room number of a meeting in **your** office; the other office can use a different room number, but both must attend the same meeting (area 0).
 
-- ==**Process ID**== (`router ospf 1`): a number that identifies the OSPF process **on this router only**. It does not need to match between routers.
-- ==**Router ID**== (`router-id 1.1.1.1`): the router's name inside OSPF, written like an IPv4 address. It must be **unique**; neighbours list each other by it.
-- If you do not set a router ID, the router picks its highest interface address, which can change. Setting it makes output easy to read.
+## Quick quiz
 
-### Q5. What does the `network` command do?
+### Q3. Which commands check OSPF, and what does each show?
 
-`network 192.168.1.0 0.0.0.255 area 0`
+`show ip ospf neighbor` shows neighbours and their state (FULL); `show ip route ospf` shows routes learned through OSPF (marked `O`); `show ip ospf interface g0/1` shows OSPF settings on one interface, including authentication; `show ip protocols` shows the router ID and the networks OSPF runs on.
 
-==The `network` command turns OSPF on for every interface whose address falls in the given range, and advertises those networks to neighbours.==
+## Summary
 
-- ==**The range is written with a wildcard mask**== ([[ip-addressing-and-subnet-masks]] Q7): `0.0.0.255` covers a /24, `0.0.0.3` a /30.
-- ==**It is not an "add a route" command**==; it selects interfaces.
-
-### Q6. What are OSPF areas, and why area 0?
-
-==An area is a group of routers that share the same detailed map; large networks are split into areas to keep maps small.==
-
-- ==**Area 0 is the backbone:**== all other areas must connect to it.
-- ==**A small network uses just area 0**==; all our practicals are single-area.
-- Neighbours must agree on the area number, or they will not become neighbours.
-
-### Q7. What are passive interfaces and DR/BDR?
-
-- ==**Passive interface:**== OSPF still advertises the interface's network, but sends no hellos on it. Used on LAN ports facing PCs, so no device on the LAN can join OSPF.
-- ==**DR and BDR:**== on Ethernet links, one router becomes the **Designated Router** and one the **Backup**, to reduce the number of exchanges. You see these as `FULL/DR` and `FULL/BDR` in `show ip ospf neighbor`. On a two-router link they do not matter much; what matters is `FULL`.
-
-### Q8. Which commands check OSPF?
-
-| Command | Shows |
-|---|---|
-| `show ip ospf neighbor` | Neighbours, their state (FULL), dead-time countdown |
-| `show ip route ospf` | Routes learned through OSPF (marked `O`) |
-| `show ip ospf interface g0/1` | OSPF settings on one interface (area, timers, authentication) |
-| `show ip protocols` | Which networks OSPF is running on, router ID |
-
-## Key points
-
-> [!important] Key points
-> - Routes are connected, static (by hand) or dynamic (learned by a protocol).
-> - OSPF is link-state: neighbours exchange link information, all routers hold the same map, each runs Dijkstra's shortest path.
-> - Hello every 10 s; dead interval 40 s; state FULL = maps synchronised.
-> - Process ID (`router ospf 1`) is local; router ID must be unique.
-> - `network <address> <wildcard> area <n>` enables OSPF on matching interfaces.
-> - Area 0 is the backbone; single-area networks use area 0.
-> - Passive interface: advertise the LAN without sending hellos to PCs. DR/BDR appear on Ethernet links.
-> - Check with `show ip ospf neighbor`, `show ip route ospf`, `show ip ospf interface`, `show ip protocols`.
-
-## Common mistakes
-
-> [!warning] Common mistake
-> Thinking the process ID must match on both routers. It is local; only the area number (and authentication settings) must match.
-
-> [!warning] Common mistake
-> Using a subnet mask in the `network` command. OSPF expects a wildcard mask: `0.0.0.255`, not `255.255.255.0`.
-
-## Sources
-
-- RFC 2328, *OSPF Version 2*.
-- Behrouz A. Forouzan, *Data Communications and Networking*, McGraw-Hill, chapter on unicast routing protocols (verify).
-- Cisco Networking Academy, *CCNA: Enterprise Networking, Security, and Automation*, single-area OSPFv2 modules (verify).
+- **OSPF:** link-state protocol; same map on every router, shortest path by cost.
+- **Hello** every 10 s, **dead** after 40 s; **FULL** = maps match.
+- **Process ID** is local; **router ID** must be unique; **area 0** must match.
+- `network` + wildcard selects interfaces; `passive-interface` silences the LAN side.
+- **Mistake to avoid:** thinking the process ID must match on every router; only the area (and, later, the key) must match.

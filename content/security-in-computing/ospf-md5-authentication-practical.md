@@ -184,14 +184,18 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
     | R2 | `1.1.1.1`, `3.3.3.3` | `192.168.1.0/24` [110/2] via `10.1.1.1`; `192.168.3.0/24` [110/2] via `11.2.2.1` |
     | R3 | `2.2.2.2` | `10.1.1.0/30` [110/2], `192.168.1.0/24` [110/3] via `11.2.2.2` |
 
-    The ping replies (the first may time out) and `tracert` lists four hops: `192.168.1.1`, `10.1.1.2`, `11.2.2.1`, `192.168.3.2`. On R1, `show ip ospf interface g0/1` has **no** authentication line yet. **File → Save As** `practical1_before_md5.pkt`. **If the ping fails, stop:** never add security to a network that does not work.
+    The ping replies (the first may time out) and `tracert` lists four hops: `192.168.1.1`, `10.1.1.2`, `11.2.2.1`, `192.168.3.2`. On R1, `show ip ospf interface g0/1` has **no** authentication line yet.
+
+    **Look inside a hello packet:** click **Simulation** (bottom right) → **Edit Filters** → tick only **OSPF** → **Play** until an OSPF envelope appears in the Event List → click it → **OSI Model** / **Inbound PDU Details** → find the OSPF header. → **You should see:** authentication type **0** (no authentication). Click **Realtime** to return.
+
+    **File → Save As** `practical1_before_md5.pkt`. **If the ping fails, stop:** never add security to a network that does not work.
 
     > [!explain]
     > - `O` = learned by OSPF. `[110/2]`: 110 is OSPF's trust value (administrative distance); 2 is the cost, each Gigabit hop adds 1.
     > - `FULL/DR`, `FULL/BDR`: on Ethernet one router is the Designated Router and one the Backup; the roles can differ in your run.
     > - `Pri 1`: default priority. `Dead Time 00:00:33`: seconds left before the neighbour is declared down; it resets with each hello (sent every 10 s, dead after 40 s).
 
-**You do (the actual practical, Steps 8–12): make the routers prove who they are.** The key goes on **every interface that has an OSPF neighbour** (R1 G0/1; R2 G0/1 and G0/2; R3 G0/2). The LAN interfaces are passive and have no neighbours, so they need no key.
+**You do (the actual practical, Steps 8–13): make the routers prove who they are.** The key goes on **every interface that has an OSPF neighbour** (R1 G0/1; R2 G0/1 and G0/2; R3 G0/2). The LAN interfaces are passive and have no neighbours, so they need no key.
 
 8. ==**Enable MD5 authentication on R1.**== ⭐
     ```text
@@ -240,7 +244,16 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
 11. ==**Test end-to-end.**== On PC0: `ping 192.168.3.2` and `tracert 192.168.3.2`; on PC1: `ping 192.168.1.2`.
     → **You should see:** replies both ways and the same four hops as in Step 7. Traffic flows, and OSPF now works only between routers that hold the key.
 
-12. ==**Verify it worked, then save.**== Run on the router shown: ⭐
+12. ==**See MD5 inside a hello packet.**== Repeat the Simulation-mode check from Step 7 (filter **OSPF**, open an OSPF packet, find the OSPF header), then return to **Realtime**. ⭐
+    → **You should see:** authentication type **2** (cryptographic, MD5) and key ID **1**, where Step 7 showed type **0**. The routes inside the packet are still readable.
+
+    > [!explain]
+    > - **Type 0** = no authentication; **type 1** = plain-text password (readable by anyone capturing packets); **type 2** = cryptographic (MD5).
+    > - With type 2 the router adds a **fingerprint** (message digest) made from the packet **plus** the secret key. The receiver makes the same fingerprint with its own key and compares. A match proves the packet came from a router that knows the key (**authentication**) and was not changed on the way (**integrity**).
+    > - **Not encryption:** the routing information still travels as plain text; MD5 proves it is genuine, it does not hide it.
+    > - A **sequence number** in each packet stops an attacker from replaying an old packet.
+
+13. ==**Verify it worked, then save.**== Run on the router shown: ⭐
 
     | Router | Commands | Must show |
     |---|---|---|
@@ -286,4 +299,5 @@ Example only: DR/BDR roles and dead-time values can differ in your run.
 | No neighbour in Step 6 | Wrong `network` line or wildcard | Compare `show ip protocols` with Step 6 |
 | Neighbour on the R2–R3 link does not form | Wrong address or interface | R2 G0/2 must be `11.2.2.2/30` and R3 G0/2 `11.2.2.1/30` |
 | Neighbour never returns after Steps 9–10 | Key or key ID differs (case-sensitive), key missing on one router-to-router interface, or `area 0` line missing on one router | Check R1 G0/1, R2 G0/1 and G0/2, R3 G0/2; re-enter `MD5pa55` exactly; check `area 0 authentication message-digest` on all three |
+| No OSPF packet appears in Simulation mode | Hellos come only every 10 seconds, or the filter hides OSPF | Keep pressing **Capture/Forward** (or Play) for a while; check **Edit Filters** has OSPF ticked |
 | PC ping fails but OSPF is `FULL` | Wrong PC address or gateway | `ipconfig` on the PC; the gateway must be the router's LAN address |

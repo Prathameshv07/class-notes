@@ -67,8 +67,7 @@ flowchart LR
 
 ### Q3. What do "harsh environments" and "distributed" mean for an embedded system?
 
-> [!answer]- Answer
-> **Harsh environment:** the system must keep working in heat, cold, dust, moisture, vibration and electrical noise, so it uses rugged casings, wide-temperature parts and protective coating (e.g. an engine controller). **Distributed:** many small embedded systems each do part of a bigger job and talk over a network (e.g. a car's engine, brake and airbag controllers on a CAN bus).
+**Harsh environment:** the system must keep working in heat, cold, dust, moisture, vibration and electrical noise, so it uses rugged casings, wide-temperature parts and protective coating (e.g. an engine controller). **Distributed:** many small embedded systems each do part of a bigger job and talk over a network (e.g. a car's engine, brake and airbag controllers on a CAN bus).
 
 ## Summary
 

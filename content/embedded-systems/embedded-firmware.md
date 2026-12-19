@@ -60,8 +60,7 @@ flowchart LR
 
 ### Q3. How is firmware different from application software on a PC?
 
-> [!answer]- Answer
-> Firmware is stored in ROM or flash inside the device, installed by the manufacturer, does one fixed job, accesses the hardware directly, is small (KB to a few MB), is rarely updated and never ends (infinite loop). PC application software is stored on a disk, installed by the user, does any task, reaches hardware through the operating system, is large, is updated often and closes when the user exits.
+Firmware is stored in ROM or flash inside the device, installed by the manufacturer, does one fixed job, accesses the hardware directly, is small (KB to a few MB), is rarely updated and never ends (infinite loop). PC application software is stored on a disk, installed by the user, does any task, reaches hardware through the operating system, is large, is updated often and closes when the user exits.
 
 ## Summary
 

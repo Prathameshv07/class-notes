@@ -66,8 +66,7 @@ flowchart LR
 
 ### Q3. An embedded system has MTBF of 1,000 h and MTTR of 10 h. Find its availability.
 
-> [!answer]- Answer
-> Availability = MTBF / (MTBF + MTTR) × 100 = 1000 / (1000 + 10) × 100 = 1000 / 1010 × 100 ≈ **99.0%**. The system is available about 99% of the time.
+Availability = MTBF / (MTBF + MTTR) × 100 = 1000 / (1000 + 10) × 100 = 1000 / 1010 × 100 ≈ **99.0%**. The system is available about 99% of the time.
 
 ## Summary
 

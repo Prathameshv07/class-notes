@@ -68,8 +68,7 @@ flowchart TB
 
 ### Q3. What are COTS components? Give two examples and one advantage and one disadvantage.
 
-> [!answer]- Answer
-> **COTS (Commercial Off-The-Shelf)** components are ready-made hardware or software parts bought and used directly in a product. Examples: a GSM/4G module, an ESP8266 Wi-Fi module, a GPS module, an RTOS. Advantage: fast, low-cost, already-tested development. Disadvantage: dependence on the vendor; the part may be discontinued.
+**COTS (Commercial Off-The-Shelf)** components are ready-made hardware or software parts bought and used directly in a product. Examples: a GSM/4G module, an ESP8266 Wi-Fi module, a GPS module, an RTOS. Advantage: fast, low-cost, already-tested development. Disadvantage: dependence on the vendor; the part may be discontinued.
 
 ## Summary
 

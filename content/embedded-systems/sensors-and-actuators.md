@@ -63,8 +63,7 @@ flowchart LR
 
 ### Q3. Differentiate between analog and digital sensors with one example each.
 
-> [!answer]- Answer
-> An **analog** sensor gives a continuous voltage or current and needs an ADC before the microcontroller (LM35, LDR). A **digital** sensor gives 0/1 or a digital number and connects directly to a port pin or serial bus (PIR module, push button, DHT11).
+An **analog** sensor gives a continuous voltage or current and needs an ADC before the microcontroller (LM35, LDR). A **digital** sensor gives 0/1 or a digital number and connects directly to a port pin or serial bus (PIR module, push button, DHT11).
 
 ## Summary
 

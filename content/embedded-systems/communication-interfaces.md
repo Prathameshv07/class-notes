@@ -66,14 +66,13 @@ flowchart TB
 
 ### Q3. Compare I2C and SPI.
 
-> [!answer]- Answer
-> | Feature | I2C | SPI |
-> |---|---|---|
-> | Wires | 2 (SDA, SCL) | 4 (MOSI, MISO, SCLK, SS) |
-> | Selecting a device | Address | Separate SS line per device |
-> | Direction | Half duplex | Full duplex |
-> | Speed | Slower (100–400 kbit/s) | Faster (several Mbit/s) |
-> | Typical use | Sensors, RTC, EEPROM | SD cards, displays, flash |
+| Feature | I2C | SPI |
+|---|---|---|
+| Wires | 2 (SDA, SCL) | 4 (MOSI, MISO, SCLK, SS) |
+| Selecting a device | Address | Separate SS line per device |
+| Direction | Half duplex | Full duplex |
+| Speed | Slower (100–400 kbit/s) | Faster (several Mbit/s) |
+| Typical use | Sensors, RTC, EEPROM | SD cards, displays, flash |
 
 ## Summary
 

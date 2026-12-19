@@ -27,8 +27,8 @@ An automatic street light switches itself on at dusk and off at dawn, and nobody
 - ==**Input transducer:**== a transducer converts energy from one form to another; a sensor is the input kind.
 - ==**Analog sensor:**== continuous voltage output, needs an ADC (LM35: 10 mV per °C; LDR).
 - ==**Digital sensor:**== output 0/1 or a digital number, connects straight to a port pin (PIR, push button, DHT11).
-- ==**Active sensor:**== needs external power (LM35, ultrasonic); ==**passive sensor:**== makes its own signal (thermocouple, piezo).
-- ==**Contact or non-contact:**== thermometer probe or IR thermometer.
+- ==**Active sensor:**== needs external power (LM35, ultrasonic); **passive sensor:** makes its own signal (thermocouple, piezo).
+- **Contact or non-contact:** thermometer probe or IR thermometer.
 
 ```mermaid
 flowchart LR

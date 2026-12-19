@@ -5,6 +5,7 @@ subject: security-in-computing
 unit: 2
 type: theory
 syllabus: [UITVI-001]
+lectures: 0.5
 status: draft
 sources:
   - "William Stallings, Cryptography and Network Security, chapters on classical encryption, block ciphers, DES and AES (verify)"
@@ -12,135 +13,66 @@ sources:
   - "NIST FIPS 197, Advanced Encryption Standard (AES)"
 ---
 
-## Why should you care?
+## Hook
 
-Your phone sends your WhatsApp messages, bank passwords and UPI PIN across networks you do not control: college Wi-Fi, mobile towers, internet exchanges. Anyone on the path could copy the data.
+Your WhatsApp messages and UPI PIN cross college Wi-Fi, mobile towers and internet exchanges that you do not control. Anyone on the path could copy them. The only protection on someone else's network is to scramble the data so only the receiver can unscramble it. The fastest way to do that uses **one shared key**, like a locker that you and a friend open with copies of the same key.
 
-The only way to keep it secret on someone else's network is to scramble it so that only the intended receiver can unscramble it. That is encryption.
+## Explained
 
-The fastest and most widely used kind is **symmetric encryption**. It protects your phone's storage, your Wi-Fi, every HTTPS page after the first handshake, and the backups of your bank. This lecture explains how it works and its one big problem.
+### Q1. What is symmetric encryption? Explain with an example and name common algorithms. ⭐
 
-## In one line
+==Symmetric (secret-key) encryption uses the same shared key to encrypt and decrypt data.==
 
-Symmetric encryption uses the same secret key to encrypt and decrypt data; it is fast, but the sender and receiver must share the key securely in advance.
-
-## Diagram
+- ==**Plaintext → ciphertext:**== the readable message is turned into unreadable data with key $K$: $C = E_K(P)$, and back with the same key: $P = D_K(C)$.
+- ==**Algorithm public, key secret:**== security depends only on keeping the key secret (Kerckhoffs's principle).
+- **Example (Caesar cipher, key 3):** shift each letter 3 places: `HELLO` → `KHOOR`; the receiver shifts back 3.
+- ==**DES:**== 56-bit key; broken by brute force, not used now.
+- ==**AES:**== 128, 192 or 256-bit keys; today's standard (NIST, 2001).
+- ==**Fast:**== used for Wi-Fi (WPA2/WPA3), disk encryption, VPNs and HTTPS data.
 
 ```mermaid
 flowchart LR
   accTitle: Symmetric encryption
-  accDescr: The sender encrypts plaintext with a shared secret key to produce ciphertext, which crosses the network. The receiver decrypts it with the same key to get the plaintext back. The key must be shared in advance over a secure channel.
-  P1[Plaintext] --> E[Encrypt with key K]
-  E --> C[Ciphertext over network]
-  C --> D[Decrypt with same key K]
-  D --> P2[Plaintext]
-  K[(Shared secret key K)] -.-> E
-  K -.-> D
+  accDescr: The sender encrypts plaintext with shared key K to get ciphertext, which crosses the network. The receiver decrypts it with the same key K to get the plaintext back.
+  P1["Plaintext"] --> E["Encrypt with key K"] --> C["Ciphertext over network"] --> D["Decrypt with same key K"] --> P2["Plaintext"]
 ```
 
-## Analogy and real-life example
+**Everyday example:** your phone encrypts all its storage with AES; the key is unlocked by your PIN or fingerprint, so a thief reading the chip sees only ciphertext.
 
-**Analogy: a locker with one key and its duplicate.** You and your friend each hold a copy of the same key to a shared locker. Either of you can put things in and take them out. It works well, but first you had to hand over the duplicate key in person. If you posted it, the postman could have made his own copy.
-
-**Real example: your phone's storage.** Modern Android and iPhone devices encrypt all data with AES. The key is locked inside the phone's security chip and unlocked by your PIN or fingerprint. If the phone is stolen and the chip is read directly, the attacker sees only ciphertext.
-
-## Explained
-
-### Q1. What are the basic terms of cryptography?
-
-| Term | Meaning |
-|---|---|
-| Plaintext | The original readable message |
-| Ciphertext | The scrambled, unreadable output |
-| Encryption | Converting plaintext to ciphertext |
-| Decryption | Converting ciphertext back to plaintext |
-| Algorithm (cipher) | The mathematical method used |
-| Key | The secret value that controls the algorithm |
-
-==The algorithm can be public; the security depends only on keeping the key secret.== This is known as **Kerckhoffs's principle**.
-
-### Q2. What is symmetric encryption? ⭐
-
-==Symmetric (secret-key) encryption uses one shared key for both encryption and decryption.==
-
-$$C = E_K(P) \qquad P = D_K(C)$$
-
-- $P$ = plaintext, $C$ = ciphertext, $K$ = the shared key, $E$ = encrypt, $D$ = decrypt.
-
-**Simple example (Caesar cipher, key = 3):** shift each letter 3 places.
-`HELLO` → `KHOOR`. The receiver shifts back 3 to read it.
-
-Real ciphers are far stronger, but the idea is the same: one key, used on both sides.
-
-### Q3. What are block and stream ciphers?
-
-- ==**Block cipher:** encrypts fixed-size blocks== of data (for example 128 bits at a time). Examples: DES, 3DES, AES.
-- ==**Stream cipher:** encrypts one bit or byte at a time==, mixing the data with a key stream. Example: ChaCha20 (used in mobile HTTPS).
-- Block ciphers use a **mode of operation** to handle long messages:
-  - ==**ECB:** each block encrypted separately==; equal blocks give equal ciphertext, so patterns leak. Avoid.
-  - ==**CBC, GCM:** each block depends on the previous one== or on a counter; patterns are hidden. GCM also checks integrity.
-
-### Q4. What are the common symmetric algorithms? ⭐
-
-| Algorithm | Key size | Block size | Status |
-|---|---|---|---|
-| ==DES== | 56 bits | 64 bits | Broken by brute force (1990s); do not use |
-| ==3DES== | 112 or 168 bits | 64 bits | Slow; retired by NIST |
-| ==AES== | 128, 192 or 256 bits | 128 bits | Current standard; used everywhere |
-
-==AES (Advanced Encryption Standard), standardised by NIST in 2001, is today's standard symmetric cipher.== AES-128 is already far beyond brute-force reach; AES-256 is used for extra safety.
-
-### Q5. What are the advantages of symmetric encryption?
-
-- ==**Fast:**== much faster than public-key encryption; modern CPUs have built-in AES instructions.
-- ==**Efficient for large data:**== disks, databases, video, backups.
-- ==**Short keys give strong security:**== a 128-bit key is enough.
-- ==**Simple to implement**== in hardware such as Wi-Fi chips and smart cards.
-
-Where it is used: Wi-Fi (WPA2/WPA3), full-disk encryption (BitLocker, phone storage), VPN tunnels, HTTPS data after the handshake, encrypted database columns.
-
-### Q6. What is the key distribution problem? ⭐
+### Q2. What is the key distribution problem in symmetric encryption? ⭐
 
 ==The key distribution problem is that both parties must share the same secret key safely before they can communicate securely.==
 
-- If you send the key over the same network, an attacker can copy it.
-- ==**Number of keys grows fast:**== $n$ users need $\frac{n(n-1)}{2}$ keys for every pair to talk privately. For 100 users that is 4,950 keys.
-- ==**No non-repudiation:**== both sides hold the same key, so either could have created a message.
+- ==**Sending the key over the network is unsafe:**== an attacker who copies it can read everything.
+- ==**Keys grow fast:**== every pair needs its own key, so $n$ users need $\frac{n(n-1)}{2}$ keys.
+- **Worked numerical:** 50 users need $50 \times 49 / 2 =$ **1,225 keys**; 100 users need 4,950.
+- ==**No non-repudiation:**== both sides hold the same key, so either could have written a message.
+- ==**Solution:**== use public-key cryptography to exchange the key, then symmetric encryption for the data ([[public-key-encryption]]).
 
-==The solution in practice is public-key cryptography to exchange the symmetric key, then symmetric encryption for the data== ([[public-key-encryption]]).
+```mermaid
+flowchart LR
+  accTitle: Keys needed by four users
+  accDescr: Four users A, B, C and D each need a separate shared key with every other user, which makes six keys in total, using the formula n times n minus one over two.
+  A((A)) --- B((B))
+  A --- C((C))
+  A --- D((D))
+  B --- C
+  B --- D
+  C --- D
+```
 
-### Q7. Numerical: how many keys do 50 users need for symmetric encryption? [2M]
+**Everyday example:** you and a friend each hold a copy of one locker key; it works, but you had to hand over the copy in person. Posting it would let the postman make his own copy.
 
-==With symmetric encryption, every pair of users needs its own shared key: n(n−1)/2 keys for n users.==
+## Quick quiz
 
-For n = 50: 50 × 49 / 2 = **1,225 keys**.
+### Q3. What is the difference between a block cipher and a stream cipher?
 
-With public-key encryption, the same 50 users need only 50 key pairs.
+A **block cipher** encrypts fixed-size blocks of data, for example 128 bits at a time (DES, AES). A **stream cipher** encrypts one bit or byte at a time by mixing the data with a key stream (ChaCha20, used in mobile HTTPS).
 
-> [!beyond] Beyond the syllabus
-> Large quantum computers would weaken symmetric ciphers only moderately (roughly halving effective key length), which is one reason AES-256 is recommended for long-term secrets. Public-key algorithms are far more affected.
+## Summary
 
-## Key points
-
-> [!important] Key points
-> - Plaintext → (encrypt with key) → ciphertext → (decrypt with key) → plaintext.
-> - Kerckhoffs's principle: the algorithm may be public; only the key must be secret.
-> - Symmetric encryption: one shared key for both encryption and decryption.
-> - Block ciphers (DES, 3DES, AES) vs stream ciphers (ChaCha20). Avoid ECB mode.
-> - DES: 56-bit key, broken. 3DES: retired. AES: 128/192/256-bit keys, 128-bit block, current standard.
-> - Advantages: fast, efficient for bulk data, short keys.
-> - Key distribution problem: key must be shared securely; n users need n(n−1)/2 keys; no non-repudiation.
-
-## Common mistakes
-
-> [!warning] Common mistake
-> Thinking a secret algorithm makes encryption stronger. Secret, home-made ciphers are usually weak; trusted ciphers like AES are public and have been tested by experts for years.
-
-> [!warning] Common mistake
-> Writing the key count as $n^2$. Each pair needs one key, so it is $n(n-1)/2$.
-
-## Sources
-
-- William Stallings, *Cryptography and Network Security*, Pearson, chapters on classical encryption techniques, block ciphers and DES, and AES (verify).
-- Mark Rhodes-Ousley, *Information Security: The Complete Reference*, 2nd ed., McGraw-Hill, chapter on encryption (verify).
-- NIST FIPS 197, *Advanced Encryption Standard (AES)*.
+- **Symmetric encryption:** one shared key encrypts and decrypts.
+- The algorithm can be public; only the **key** must stay secret.
+- **AES** is the current standard; **DES** (56-bit) is broken.
+- **Key distribution problem:** the key must be shared safely; $n$ users need $n(n-1)/2$ keys.
+- **Mistake to avoid:** thinking the algorithm must be secret; strong ciphers are public, the key is the secret.

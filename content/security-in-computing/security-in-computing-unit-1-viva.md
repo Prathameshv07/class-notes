@@ -13,7 +13,7 @@ sources:
 
 ## Viva questions
 
-Covers Practical 1 so far; questions from Practicals 2–4 are added as each is converted.
+Covers Practicals 1–2 so far; questions from Practicals 3–4 are added as each is converted.
 
 ### Q1. Why does a routing protocol like OSPF need authentication?
 
@@ -50,3 +50,7 @@ If the ping fails after adding security, you cannot tell whether the fault is ca
 ### Q9. Is MD5 still a strong choice today?
 
 No. MD5 has known weaknesses, so newer routers prefer HMAC-SHA authentication where supported. MD5 is still far better than no authentication or plain text, and it is what the syllabus and Packet Tracer use.
+
+### Q10. Why should every router use the same authenticated time and send its logs to a syslog server?
+
+Logs are evidence; correct, shared time (NTP, UDP 123) lets events from different routers be put in order, and NTP authentication stops an attacker from shifting the clocks to spoil that evidence. Sending logs to a syslog server (UDP 514) keeps a copy off the router, whose own log is small, lost on restart and could be erased by an intruder.

@@ -30,13 +30,14 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
 
 ## Steps
 
+![Topology: routers R1, R2 and R3 in a row; R1 G0/1 to R2 G0/1 on 10.1.1.0/30 and R2 G0/2 to R3 G0/2 on 11.2.2.0/30 by cross-over cables; R1 G0/0 and R3 G0/0 each go by straight-through cable to a switch's G0/1, and the switch's G0/2 to PC0 (192.168.1.2) or PC1 (192.168.3.2). All routers run OSPF area 0.](../assets/img/security-in-computing/ospf-md5-authentication-practical.svg)
+
 **Given (setup, Steps 1–7): build a working OSPF network.** This is groundwork; the security part starts at Step 8.
 
 1. ==**Place and cable the devices.**==
     - **Network Devices → Routers** → drag a **2911** three times (left, middle, right). **Switches** → a **2960** twice, below the left and right routers. **End Devices** → a **PC** below each switch.
     - Click **Connections** (lightning bolt). For each row below, pick the cable, click the first device and its port, then the second device and its port.
 
-    ![Topology: routers R1, R2 and R3 in a row; R1 G0/1 to R2 G0/1 on 10.1.1.0/30 and R2 G0/2 to R3 G0/2 on 11.2.2.0/30 by cross-over cables; R1 G0/0 and R3 G0/0 each go by straight-through cable to a switch's G0/1, and the switch's G0/2 to PC0 (192.168.1.2) or PC1 (192.168.3.2). All routers run OSPF area 0.](../assets/img/security-in-computing/ospf-md5-topology.svg)
 
     | # | From (device · port) | To (device · port) | Cable |
     |---|---|---|---|

@@ -207,7 +207,7 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
      area 0 authentication message-digest
     end
     ```
-    → **You should see** (within 40 seconds): `%OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/1 from FULL to DOWN, Neighbor Down: Dead timer expired`. **Expected:** R2 has no key yet, so R1 now ignores R2. `show ip ospf neighbor` on R1 is empty.
+    → **You should see** (within 40 seconds): `%OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/1 from FULL to DOWN, Neighbor Down: Dead timer expired`. **Expected:** R2 has no key yet, so R1 now ignores R2. After that message, `show ip ospf neighbor` on R1 is empty (straight after the command it may still say `FULL`).
 
     > [!explain]
     > - `ip ospf message-digest-key 1 md5 MD5pa55`: on this interface, key ID **1**, algorithm **MD5**, secret **MD5pa55**. Key ID and secret must match on both ends (the secret is case-sensitive).
@@ -274,16 +274,47 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
 
 ## Output
 
-> [!warning] Replace with your own output
-> Paste your real output, or a screenshot with alt text in `content/assets/img/security-in-computing/`.
+Real output from a lab run. Dead times and DR/BDR roles differ from run to run.
+
+**Before MD5 (Step 7):** R1 has learned both remote networks through OSPF.
 
 ```output
-R2# show ip ospf neighbor
-Neighbor ID     Pri   State           Dead Time   Address         Interface
-1.1.1.1           1   FULL/BDR        00:00:33    10.1.1.1        GigabitEthernet0/1
-3.3.3.3           1   FULL/DR         00:00:37    11.2.2.1        GigabitEthernet0/2
+R1#show ip route ospf
+     11.0.0.0/30 is subnetted, 1 subnets
+O       11.2.2.0 [110/2] via 10.1.1.2, 00:01:31, GigabitEthernet0/1
+O    192.168.3.0 [110/3] via 10.1.1.2, 00:01:21, GigabitEthernet0/1
+```
 
-Example only: DR/BDR roles and dead-time values can differ in your run.
+**After MD5 (Step 13):** both of R2's neighbours are back, and R1 reports MD5 on its link.
+
+```output
+R2#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           1   FULL/DR         00:00:30    10.1.1.1        GigabitEthernet0/1
+3.3.3.3           1   FULL/BDR        00:00:33    11.2.2.1        GigabitEthernet0/2
+
+R1#show ip ospf interface g0/1
+GigabitEthernet0/1 is up, line protocol is up
+  Internet address is 10.1.1.1/30, Area 0
+  ...
+  Message digest authentication enabled
+    Youngest key id is 1
+```
+
+**End to end (Step 11):** PC0 still reaches PC1 by the same four hops.
+
+```output
+C:\>tracert 192.168.3.2
+
+Tracing route to 192.168.3.2 over a maximum of 30 hops:
+
+  1   0 ms      0 ms      0 ms      192.168.1.1
+  2   0 ms      0 ms      5 ms      10.1.1.2
+  3   0 ms      0 ms      0 ms      11.2.2.1
+  4   0 ms      0 ms      0 ms      192.168.3.2
+
+Trace complete.
 ```
 
 ## Common errors and fixes
@@ -300,4 +331,7 @@ Example only: DR/BDR roles and dead-time values can differ in your run.
 | Neighbour on the R2–R3 link does not form | Wrong address or interface | R2 G0/2 must be `11.2.2.2/30` and R3 G0/2 `11.2.2.1/30` |
 | Neighbour never returns after Steps 9–10 | Key or key ID differs (case-sensitive), key missing on one router-to-router interface, or `area 0` line missing on one router | Check R1 G0/1, R2 G0/1 and G0/2, R3 G0/2; re-enter `MD5pa55` exactly; check `area 0 authentication message-digest` on all three |
 | No OSPF packet appears in Simulation mode | Hellos come only every 10 seconds, or the filter hides OSPF | Keep pressing **Capture/Forward** (or Play) for a while; check **Edit Filters** has OSPF ticked |
+| `OSPF: Key 1 already exists` | The key command was typed twice on the same interface | Harmless; the key is already set. To change it, enter `no ip ospf message-digest-key 1` first |
+| `R1 con0 is now available` / `Press RETURN to get started.` | The console logged you out after about 10 minutes idle | Press Enter, then `enable` again; nothing is lost |
+| Neighbour still `FULL` straight after Step 8 | The dead timer has not run out yet | Wait up to 40 seconds (or Fast Forward Time), then check again |
 | PC ping fails but OSPF is `FULL` | Wrong PC address or gateway | `ipconfig` on the PC; the gateway must be the router's LAN address |

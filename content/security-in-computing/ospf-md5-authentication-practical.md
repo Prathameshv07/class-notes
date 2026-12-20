@@ -21,6 +21,8 @@ To configure OSPF between three routers and secure it with MD5 authentication, s
 
 - **Software:** Cisco Packet Tracer 8.x or later (free from Cisco Networking Academy).
 - **File:** none; you build the network from blank. Practicals 2–4 grow this file, so save it carefully.
+- **Missed the setup?** [Download the checkpoint](../assets/start/security-in-computing/practical1_before_md5.pkt) (`practical1_before_md5.pkt`: the network at the end of Step 7, OSPF working, no MD5 yet), then start at Step 8. You must still build it yourself from blank before the practical exam.
+- **Roll number:** Add your roll number to every hostname (hostname R1-<roll>), e.g. `hostname R1-23`, so it appears in every prompt and output in your journal.
 - **Revise first (10 minutes at the start of the lab):**
     - **Addresses and masks:** a PC talks directly only to its own network; `/24` (`255.255.255.0`) is a LAN, `/30` (`255.255.255.252`) is a link with room for exactly two routers. See [[ip-addressing-and-subnet-masks]].
     - **Gateway:** anything for another network goes to the PC's router (its gateway). See [[ip-addressing-and-subnet-masks]] Q6.

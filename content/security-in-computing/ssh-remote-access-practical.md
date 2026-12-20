@@ -21,6 +21,7 @@ To configure SSH version 2 on a Cisco router for encrypted remote management, an
 
 - **Software:** Cisco Packet Tracer 8.x or later.
 - **File:** your saved **practical2.pkt**. SSH is configured on **R3**.
+- **Roll number:** Add your roll number to every hostname (hostname R1-<roll>), e.g. `hostname R1-23`, so it appears in every prompt and output in your journal. (Already done if you did it in Practical 1.)
 - **Logins used:** user **SSHadmin** / **ciscosshpa55**; enable secret **ciscoenpa55**; old Telnet password **ciscovtypa55** (Steps 2–3 only).
 - **Revise first (5 minutes):**
     - **Remote management:** admins configure routers over the network, through the router's 5 virtual lines (VTY 0–4), instead of a console cable.

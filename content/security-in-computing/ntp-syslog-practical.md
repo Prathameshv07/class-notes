@@ -21,6 +21,7 @@ To synchronise router clocks with an authenticated NTP server and send router lo
 
 - **Software:** Cisco Packet Tracer 8.x or later.
 - **File:** your saved **practical1.pkt** (OSPF with MD5 working). You add one server to the left LAN.
+- **Roll number:** Add your roll number to every hostname (hostname R1-<roll>), e.g. `hostname R1-23`, so it appears in every prompt and output in your journal. (Already done if you did it in Practical 1.)
 - **Revise first (5 minutes):**
     - **Why logs matter:** logs answer "what happened, where?"; they are the evidence after an attack ([[security-methodology]], detective controls).
     - **Why time matters:** without the same correct time on every device, events from different routers cannot be put in order.

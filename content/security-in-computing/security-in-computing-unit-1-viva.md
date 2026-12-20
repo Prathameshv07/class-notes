@@ -13,7 +13,7 @@ sources:
 
 ## Viva questions
 
-Covers Practicals 1–2 so far; questions from Practicals 3–4 are added as each is converted.
+Covers Practicals 1–3 so far; Practical 4 questions are added when it is converted.
 
 ### Q1. Why does a routing protocol like OSPF need authentication?
 
@@ -39,18 +39,18 @@ The LAN interfaces are passive: OSPF advertises the LAN but sends no hellos ther
 
 The area number, the key ID and the secret (case-sensitive) must match, or the routers never become neighbours. The OSPF process number (`router ospf 1`) and the router ID are local and may differ.
 
-### Q7. Why do the router-to-router links use a /30 mask?
-
-A /30 (`255.255.255.252`) leaves exactly two usable addresses, one for each router on the link. It wastes no addresses, unlike a /24 which has 254.
-
-### Q8. Why must you test the network before adding authentication?
+### Q7. Why must you test the network before adding authentication?
 
 If the ping fails after adding security, you cannot tell whether the fault is cabling, addressing, OSPF or the key. Proving the network works first means any later failure must come from the authentication step.
 
-### Q9. Is MD5 still a strong choice today?
+### Q8. Is MD5 still a strong choice today?
 
 No. MD5 has known weaknesses, so newer routers prefer HMAC-SHA authentication where supported. MD5 is still far better than no authentication or plain text, and it is what the syllabus and Packet Tracer use.
 
-### Q10. Why should every router use the same authenticated time and send its logs to a syslog server?
+### Q9. Why should every router use the same authenticated time and send its logs to a syslog server?
 
 Logs are evidence; correct, shared time (NTP, UDP 123) lets events from different routers be put in order, and NTP authentication stops an attacker from shifting the clocks to spoil that evidence. Sending logs to a syslog server (UDP 514) keeps a copy off the router, whose own log is small, lost on restart and could be erased by an intruder.
+
+### Q10. Why is SSH used instead of Telnet, and what does a router need before SSH works?
+
+Telnet (TCP 23) sends everything, including passwords, as plain text; SSH (TCP 22) encrypts the whole session. Before SSH works the router needs a hostname and a domain name (to name the key pair), an RSA key pair of at least 768 bits (1024 in our lab), a local user with `login local`, and `transport input ssh` on the VTY lines so Telnet is refused.

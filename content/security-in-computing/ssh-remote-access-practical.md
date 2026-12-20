@@ -20,77 +20,114 @@ To configure SSH version 2 on a Cisco router for encrypted remote management, an
 ## Before the lab
 
 - **Software:** Cisco Packet Tracer 8.x or later.
-- **File:** your saved **practical2.pkt**. SSH is configured on **R3**, the branch router of the [[lab-network]].
-- **Logins used:** user **SSHadmin** / **ciscosshpa55**; enable secret **ciscoenpa55**; old Telnet password **ciscovtypa55** (Step 2 only).
-- **Revise:** [[public-key-encryption]] in outline (SSH uses a key pair); [[cisco-cli-basics]] (line configuration mode).
-
-## Diagram
-
-```mermaid
-flowchart LR
-  accTitle: Topology for SSH remote access
-  accDescr: PC-C connects through switch S3 to router R3. R2 is connected to R3. Both PC-C and R2 open SSH sessions to R3; Telnet to R3 is blocked.
-  PCC[PC-C 192.168.3.3] -->|SSH| R3[R3: SSH server]
-  R2[R2] -->|SSH| R3
-  PCC -.->|Telnet blocked| R3
-```
+- **File:** your saved **practical2.pkt**. SSH is configured on **R3**.
+- **Logins used:** user **SSHadmin** / **ciscosshpa55**; enable secret **ciscoenpa55**; old Telnet password **ciscovtypa55** (Steps 2–3 only).
+- **Revise first (5 minutes):**
+    - **Remote management:** admins configure routers over the network, through the router's 5 virtual lines (VTY 0–4), instead of a console cable.
+    - **Telnet vs SSH:** Telnet (TCP 23) sends everything, including passwords, as plain text; SSH (TCP 22) encrypts the whole session.
+    - **Key pair:** SSH uses a public/private key pair to set up the encryption. See [[public-key-encryption]] Q1.
+    - **Line configuration mode:** `R3(config-line)#`. See [[cisco-cli-basics]].
 
 ## Steps
 
-1. ==**Open Practical 2 and save a copy**== as `practical3.pkt`.
-   → **You should see:** the topology with the NTP/syslog server.
-2. ==**Set an enable secret and a Telnet password on R3**== (to see the problem first).
-   ```text
-   configure terminal
-   enable secret ciscoenpa55
-   line vty 0 4
-    password ciscovtypa55
-    login
-   end
-   ```
-   → **You should see:** `R3#`, no error.
-3. ==**Telnet in from PC-C.**== Command Prompt: `telnet 192.168.3.1`, password `ciscovtypa55`.
-   → **You should see:** `R3>`. It works, but the password crossed the network as plain text. Type `exit`.
+![Topology: the Practical 2 network (R1, R2, R3 in a row; Server0 and PC0 on Switch0 under R1; PC1 192.168.3.2 on Switch1 under R3). R3 is the SSH server: PC1 connects to it at 192.168.3.1 and R2 at 11.2.2.1 using SSH version 2 as user SSHadmin; Telnet to R3 is refused.](../assets/img/security-in-computing/ssh-remote-access-practical.svg)
+
+**Given (setup, Step 1): start from Practical 2.**
+
+1. ==**Open Practical 2 and save a copy.**== Open `practical2.pkt`, then **File → Save As** `practical3.pkt`.
+    → **You should see:** the Practical 2 topology with the server, all links green.
+
+**You do (the actual practical, Steps 2–11): see the problem with Telnet, then replace it with SSH.**
+
+2. ==**Set an enable secret and a Telnet password on R3.**== This is the old, insecure way, so you see the problem first.
+    ```text
+    configure terminal
+    enable secret ciscoenpa55
+    line vty 0 4
+     password ciscovtypa55
+     login
+    end
+    ```
+    → **You should see:** `R3#`, no error.
+
+    > [!explain]
+    > - `enable secret ciscoenpa55`: password for privileged mode (`#`), stored as a hash.
+    > - `line vty 0 4`: the **5** virtual lines (0 to 4) used for remote logins, so up to 5 admins at once.
+    > - `password` + `login`: one shared password for anyone connecting; nobody can tell the admins apart.
+
+3. ==**Telnet in from PC1.**== PC1 → **Desktop → Command Prompt**: `telnet 192.168.3.1`, password `ciscovtypa55`.
+    → **You should see:** `Trying 192.168.3.1 ...Open`, then `R3>`. It works, but the password crossed the network as **plain text**. Type `exit`.
+
+    > [!explain]
+    > - `192.168.3.1`: R3's G0/0, the router interface nearest to PC1.
+
 4. ==**Set a domain name and create a local user on R3.**== ⭐
-   ```text
-   configure terminal
-   ip domain-name ccnasecurity.com
-   username SSHadmin secret ciscosshpa55
-   ```
-   → **You should see:** no message.
-5. ==**Generate the RSA key pair.**== ⭐ Answer `1024` at `How many bits in the modulus [512]:`.
-   ```text
-   crypto key generate rsa
-   ```
-   → **You should see:** `% Generating 1024 bit RSA keys, keys will be non-exportable...[OK]` and `%SSH-5-ENABLED: SSH 1.99 has been enabled`.
+    ```text
+    configure terminal
+    ip domain-name ccnasecurity.com
+    username SSHadmin secret ciscosshpa55
+    ```
+    → **You should see:** no message.
+
+    > [!explain]
+    > - `ip domain-name ccnasecurity.com`: needed because the key pair is named *hostname.domain* (`R3.ccnasecurity.com`). Without it, Step 5 fails.
+    > - `username SSHadmin secret ciscosshpa55`: a personal account; `secret` stores the password as a hash.
+
+5. ==**Generate the RSA key pair.**== Type the command, then answer `1024` at `How many bits in the modulus [512]:`. ⭐
+    ```text
+    crypto key generate rsa
+    ```
+    → **You should see:** `% Generating 1024 bit RSA keys, keys will be non-exportable...[OK]` and `%SSH-5-ENABLED: SSH 1.99 has been enabled`.
+
+    > [!explain]
+    > - **RSA key pair:** the public key goes to whoever connects; the private key stays on R3. They set up the encrypted session.
+    > - **Modulus `[512]` → `1024`:** key length in bits. 512 is the default but too short; SSH version 2 needs at least 768.
+    > - `SSH 1.99`: versions 1 **and** 2 both allowed, until Step 6.
+
 6. ==**Set SSH version 2, a timeout and a retry limit.**==
-   ```text
-   ip ssh version 2
-   ip ssh time-out 90
-   ip ssh authentication-retries 2
-   ```
-   → **You should see:** no error.
-7. ==**Allow only SSH with local users on the VTY lines.**== ⭐
-   ```text
-   line vty 0 4
-    login local
-    transport input ssh
-   end
-   ```
-   → **You should see:** `R3#`.
-8. ==**Try Telnet again from PC-C.**== `telnet 192.168.3.1`
-   → **You should see:** `% Connection refused by remote host`.
-9. ==**Connect with SSH from PC-C.**== `ssh -l SSHadmin 192.168.3.1` (lowercase L), password `ciscosshpa55`.
-   → **You should see:** `Password:`, then `R3>`. Type `exit`.
-10. ==**Connect with SSH from R2.**== `ssh -v 2 -l SSHadmin 10.2.2.1`
+    ```text
+    ip ssh version 2
+    ip ssh time-out 90
+    ip ssh authentication-retries 2
+    ```
+    → **You should see:** no error.
+
+    > [!explain]
+    > - `ip ssh version 2`: allow only version 2 (version 1 has known weaknesses).
+    > - `time-out 90`: 90 seconds to finish logging in.
+    > - `authentication-retries 2`: disconnect after 2 wrong passwords, which slows password guessing.
+
+7. ==**Allow only SSH, with local users, on the VTY lines.**== ⭐
+    ```text
+    line vty 0 4
+     login local
+     transport input ssh
+    end
+    ```
+    → **You should see:** `R3#`.
+
+    > [!explain]
+    > - `login local`: ask for a username and password from R3's own user list (Step 4), not the shared line password.
+    > - `transport input ssh`: accept only SSH on these lines; Telnet is refused.
+
+8. ==**Try Telnet again from PC1.**== `telnet 192.168.3.1`
+    → **You should see:** `% Connection refused by remote host`. Telnet is now blocked.
+
+9. ==**Connect with SSH from PC1.**== `ssh -l SSHadmin 192.168.3.1` (lowercase L), password `ciscosshpa55`.
     → **You should see:** `Password:`, then `R3>`. Type `exit`.
-11. ==**Save.**== `copy running-config startup-config` on R3; File → Save.
-    → **You should see:** `Building configuration... [OK]`.
 
-## Verify it worked
+    > [!explain]
+    > - `-l SSHadmin`: `-l` = login (user) name.
 
-- `show ip ssh` on R3 shows `SSH Enabled - version 2.0`.
-- Telnet to R3 is refused; SSH as SSHadmin works from PC-C and R2.
+10. ==**Connect with SSH from R2.**== On R2: `ssh -v 2 -l SSHadmin 11.2.2.1`, password `ciscosshpa55`.
+    → **You should see:** `Password:`, then `R3>`. Type `exit`.
+
+    > [!explain]
+    > - `-v 2`: use SSH version 2.
+    > - `11.2.2.1`: R3's G0/2, its address on the R2–R3 link; R2 reaches R3 directly over that link.
+
+11. ==**Verify, then save.**== On R3: `show ip ssh`. Then `copy running-config startup-config` on R3, and **File → Save**. ⭐
+    → **You should see:** `SSH Enabled - version 2.0` and `Authentication timeout: 90 secs; Authentication retries: 2`, then `Building configuration... [OK]`.
 
 ## Output
 
@@ -118,71 +155,5 @@ Trying 192.168.3.1 ...
 | `Password required, but none set` in Step 3 | `login` set without a `password` | Add `password ciscovtypa55` under `line vty 0 4` |
 | `% Connection refused by remote host` when using **SSH** | No keys, or `transport input ssh` missing | `show ip ssh` must say `SSH Enabled`; check Step 7 |
 | `% Login invalid` | Wrong username or password | Both are case-sensitive |
-| `Invalid Command.` on the PC | SSH typed wrongly | `ssh -l SSHadmin 192.168.3.1` |
-
-## Journal
-
-- **Aim:** as above.
-- **Requirements:** Cisco Packet Tracer; Practical 2 topology.
-- **Diagram:** SSH from PC-C and R2 to R3 (above).
-- **Main steps:** test Telnet; set `ip domain-name` and `username SSHadmin secret …`; `crypto key generate rsa` (1024); `ip ssh version 2`; on the VTY lines `login local` and `transport input ssh`; verify Telnet refused and SSH working.
-- **Output:** `show ip ssh`, the refused Telnet and a successful SSH login.
-- **Conclusion:** SSH v2 was configured for encrypted remote management and Telnet was disabled.
-
-> [!example]- Full configuration (reference)
-> ```text
-> ! R3
-> enable secret ciscoenpa55
-> ip domain-name ccnasecurity.com
-> username SSHadmin secret ciscosshpa55
-> crypto key generate rsa
-> ! (1024 at the modulus prompt)
-> ip ssh version 2
-> ip ssh time-out 90
-> ip ssh authentication-retries 2
-> line vty 0 4
->  login local
->  transport input ssh
-> ```
-
-## Why it works
-
-Telnet sends everything, including passwords, as plain text; anyone capturing traffic can read them.
-
-- ==SSH encrypts the whole session using keys created by `crypto key generate rsa`.==
-- ==`transport input ssh` refuses Telnet; `login local` checks individual usernames== instead of one shared line password.
-
-| What you see or type | Meaning |
-|---|---|
-| `enable secret ciscoenpa55` | Password for privileged mode, stored as a hash |
-| `line vty 0 4` | The 5 virtual lines (0 to 4) used for remote logins: up to 5 sessions at once |
-| `password …` + `login` | One shared line password (the weak method SSH replaces) |
-| `Trying 192.168.3.1 ...Open` | Telnet reached R3's LAN address, its nearest interface to PC-C |
-| `ip domain-name ccnasecurity.com` | Needed because keys are named hostname.domain (R3.ccnasecurity.com) |
-| `username SSHadmin secret …` | A personal account, password stored as a hash |
-| Modulus `[512]` → `1024` | Key length in bits; 512 is the default but too short for SSH v2 (minimum 768) |
-| `SSH 1.99 has been enabled` | "1.99" means versions 1 and 2 both allowed, until `ip ssh version 2` |
-| `ip ssh time-out 90` | Seconds allowed to finish logging in |
-| `ip ssh authentication-retries 2` | Disconnect after 2 wrong passwords |
-| `% Connection refused by remote host` | R3 rejected Telnet because the lines accept only SSH |
-| `ssh -l SSHadmin 192.168.3.1` | `-l` = login (user) name |
-| `ssh -v 2 -l SSHadmin 10.2.2.1` | `-v 2` = use SSH version 2; 10.2.2.1 is R3's address on the R2–R3 link |
-
-## Try it
-
-From PC-C, enter a wrong password twice. What happens after the second failure, and which command controls it?
-
-## Viva questions
-
-1. Why is Telnet insecure? *It sends everything, including passwords, in plain text.*
-2. SSH port? *TCP 22 (Telnet uses TCP 23).*
-3. Why set a domain name before generating keys? *The key pair is named from hostname and domain.*
-4. Minimum RSA key size for SSHv2? *768 bits; 1024 or more in practice.*
-5. What does `transport input ssh` do? *Allows only SSH on the VTY lines.*
-6. `login` versus `login local`? *Line password versus usernames from the local database.*
-
-## Sources
-
-- Cisco, *Secure Shell Configuration Guide* for IOS (verify exact title for your IOS version).
-- Cisco Networking Academy, CCNA Security Packet Tracer activity on syslog, NTP and SSH (verify).
-- RFC 4251, *The Secure Shell (SSH) Protocol Architecture*.
+| `Invalid Command.` on the PC | SSH typed wrongly | `ssh -l SSHadmin 192.168.3.1` (lowercase L) |
+| R2 cannot reach `11.2.2.1` | Wrong address on R3 G0/2 | `show ip interface brief` on R3; G0/2 must be 11.2.2.1/30 |

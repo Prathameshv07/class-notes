@@ -37,20 +37,9 @@ A staircase light has two switches, one at the bottom and one at the top. Flip *
 - ==**XNOR symbol:**== the XOR shape with a bubble at the output.
 - ==**XNOR is the equality gate:**== it is the complement of XOR in every row.
 
-```mermaid
-flowchart LR
-  accTitle: XOR built from basic gates
-  accDescr: A and B are each inverted. One AND gate combines A bar with B, another combines A with B bar. An OR gate combines the two AND outputs, giving A XOR B.
-  A["A"] --> NA["NOT: A̅"]
-  B["B"] --> NB["NOT: B̅"]
-  NA --> AND1["AND: A̅B"]
-  B --> AND1
-  A --> AND2["AND: AB̅"]
-  NB --> AND2
-  AND1 --> OR["OR"]
-  AND2 --> OR
-  OR --> Y["Y = A ⊕ B"]
-```
+![XOR gate: OR shape with an extra curved line at the inputs, Y = A XOR B, 1 when inputs differ, IC 7486. XNOR gate: the XOR shape with an output bubble, 1 when inputs are the same.](../assets/img/digital-electronics/xor-xnor-symbols.svg)
+
+![XOR from basic gates: NOT gates give NOT A and NOT B; one AND gate makes NOT A·B, the other A·NOT B; an OR gate combines them into A XOR B.](../assets/img/digital-electronics/xor-from-basic-gates.svg)
 
 **Everyday example:** the staircase light is XOR (on when the switches differ). An OTP check is XNOR on each bit: it passes only when every typed bit **equals** the expected bit.
 
@@ -72,9 +61,7 @@ flowchart LR
 - ==**Parity generators and checkers:**== detect a single flipped bit in data.
 - ==**Comparators:**== XNOR gives 1 when two bits are equal.
 
-```flow
-send: Sender XORs 8 data bits = parity bit -> wifi: Byte and parity travel on the wire -> cpu: Receiver XORs the 8 bits again -> shield-check: Match = OK, mismatch = error
-```
+![Three-input XOR: A and B feed the first XOR gate; its output and C feed a second XOR gate, giving Y = A XOR B XOR C, which is 1 when an odd number of inputs are 1.](../assets/img/digital-electronics/xor-three-input-parity.svg)
 
 **Everyday example:** when a microcontroller sends a byte to a PC over a serial cable, it can add a **parity bit**, the XOR of all 8 data bits. If electrical noise flips one bit, the receiver's XOR no longer matches, and the error is caught.
 

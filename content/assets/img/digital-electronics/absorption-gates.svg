@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" width="820" height="230" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Absorption law A + AB = A as gates</title>
+<desc id="d">Left: A and B go into an AND gate giving A B; A and A B go into an OR gate. Right: the whole circuit equals a plain wire from A, because whenever A B is 1, A is already 1.</desc>
+<rect x="1" y="1" width="818" height="228" rx="14" fill="#ffffff" stroke="#c9d1d9"/>
+<text x="42.1" y="92.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="42.1" y="152.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<polyline points="55.0,85.0 95.0,85.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="95.0" cy="85.0" r="4.2" fill="#1f2937"/>
+<path d="M170,100.0 h37.5 a30.0,30.0 0 0 1 0,60 h-37.5 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="95.0,85.0 95.0,115.0 170.0,115.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="55.0,145.0 170.0,145.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="248.5" y="120.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">A</text>
+<text x="258.4" y="120.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">B</text>
+<path d="M340,70.0 Q382.0,70.0 415.0,100 Q382.0,130.0 340,130.0 Q358.0,100 340,70.0 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="95.0,85.0 346.8,85.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="237.5,130.0 305.0,130.0 305.0,115.0 346.8,115.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="415.0,100.0 440.0,100.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="452.3" y="107.0" font-size="17" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="462.8" y="107.0" font-size="17" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">+</text>
+<text x="473.4" y="107.0" font-size="17" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="483.9" y="107.0" font-size="17" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<text x="590.0" y="108.0" font-size="40" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">=</text>
+<text x="634.1" y="107.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<polyline points="650.0,100.0 760.0,100.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="773.9" y="107.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="410.0" y="205.0" font-size="15" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">A + AB = A : the AND gate adds nothing (absorption)</text>
+</svg>

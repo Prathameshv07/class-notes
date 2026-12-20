@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Decimal 395 shown on three seven-segment digits from 8421 BCD</title>
+<desc id="d">Three seven-segment displays show 3, 9 and 5. Each display is fed by its own 4-bit BCD group: 0011 for 3, 1001 for 9 and 0101 for 5. Together the BCD number is 0011 1001 0101, 12 bits, while plain binary 395 is 1 1000 1011, 9 bits.</desc>
+<rect x="1" y="1" width="818" height="328" rx="14" fill="#ffffff" stroke="#c9d1d9"/>
+<rect x="108" y="24" width="124" height="182" rx="10" fill="#111827"/>
+<rect x="142.0" y="40.0" width="56.0" height="12.0" rx="4" fill="#f97316"/>
+<rect x="142.0" y="109.0" width="56.0" height="12.0" rx="4" fill="#f97316"/>
+<rect x="142.0" y="178.0" width="56.0" height="12.0" rx="4" fill="#f97316"/>
+<rect x="130.0" y="52.0" width="12.0" height="57.0" rx="4" fill="#374151"/>
+<rect x="198.0" y="52.0" width="12.0" height="57.0" rx="4" fill="#f97316"/>
+<rect x="130.0" y="121.0" width="12.0" height="57.0" rx="4" fill="#374151"/>
+<rect x="198.0" y="121.0" width="12.0" height="57.0" rx="4" fill="#f97316"/>
+<rect x="116" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="132.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">0</text>
+<polyline points="132.0,222.0 132.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="152" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="168.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">0</text>
+<polyline points="168.0,222.0 168.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="188" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="204.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">1</text>
+<polyline points="204.0,222.0 204.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="224" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="240.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">1</text>
+<polyline points="240.0,222.0 240.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="170.0" y="276.0" font-size="15" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">3 → 0011</text>
+<rect x="348" y="24" width="124" height="182" rx="10" fill="#111827"/>
+<rect x="382.0" y="40.0" width="56.0" height="12.0" rx="4" fill="#f97316"/>
+<rect x="382.0" y="109.0" width="56.0" height="12.0" rx="4" fill="#f97316"/>
+<rect x="382.0" y="178.0" width="56.0" height="12.0" rx="4" fill="#f97316"/>
+<rect x="370.0" y="52.0" width="12.0" height="57.0" rx="4" fill="#f97316"/>
+<rect x="438.0" y="52.0" width="12.0" height="57.0" rx="4" fill="#f97316"/>
+<rect x="370.0" y="121.0" width="12.0" height="57.0" rx="4" fill="#374151"/>
+<rect x="438.0" y="121.0" width="12.0" height="57.0" rx="4" fill="#f97316"/>
+<rect x="356" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="372.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">1</text>
+<polyline points="372.0,222.0 372.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="392" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="408.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">0</text>
+<polyline points="408.0,222.0 408.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="428" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="444.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">0</text>
+<polyline points="444.0,222.0 444.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="464" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="480.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">1</text>
+<polyline points="480.0,222.0 480.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="410.0" y="276.0" font-size="15" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">9 → 1001</text>
+<rect x="588" y="24" width="124" height="182" rx="10" fill="#111827"/>
+<rect x="622.0" y="40.0" width="56.0" height="12.0" rx="4" fill="#f97316"/>
+<rect x="622.0" y="109.0" width="56.0" height="12.0" rx="4" fill="#f97316"/>
+<rect x="622.0" y="178.0" width="56.0" height="12.0" rx="4" fill="#f97316"/>
+<rect x="610.0" y="52.0" width="12.0" height="57.0" rx="4" fill="#f97316"/>
+<rect x="678.0" y="52.0" width="12.0" height="57.0" rx="4" fill="#374151"/>
+<rect x="610.0" y="121.0" width="12.0" height="57.0" rx="4" fill="#374151"/>
+<rect x="678.0" y="121.0" width="12.0" height="57.0" rx="4" fill="#f97316"/>
+<rect x="596" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="612.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">0</text>
+<polyline points="612.0,222.0 612.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="632" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="648.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">1</text>
+<polyline points="648.0,222.0 648.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="668" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="684.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">0</text>
+<polyline points="684.0,222.0 684.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="704" y="222" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#1f2937" stroke-width="2"/>
+<text x="720.0" y="246.0" font-size="20" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">1</text>
+<polyline points="720.0,222.0 720.0,206.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="650.0" y="276.0" font-size="15" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">5 → 0101</text>
+<text x="135.7" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">B</text>
+<text x="144.9" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">C</text>
+<text x="154.2" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">D</text>
+<text x="163.6" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">:</text>
+<text x="182.2" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">0</text>
+<text x="191.4" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">0</text>
+<text x="200.8" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="210.1" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="228.7" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="237.9" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">0</text>
+<text x="247.2" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">0</text>
+<text x="256.6" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="275.1" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">0</text>
+<text x="284.5" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="293.8" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">0</text>
+<text x="303.1" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="321.6" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">(</text>
+<text x="331.0" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="340.2" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">2</text>
+<text x="358.9" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">b</text>
+<text x="368.1" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">i</text>
+<text x="377.5" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">t</text>
+<text x="386.8" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">s</text>
+<text x="396.1" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">)</text>
+<text x="433.2" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">B</text>
+<text x="442.6" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">i</text>
+<text x="451.9" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">n</text>
+<text x="461.2" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">a</text>
+<text x="470.5" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">r</text>
+<text x="479.8" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">y</text>
+<text x="489.1" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">:</text>
+<text x="507.7" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="526.2" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="535.5" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">0</text>
+<text x="544.9" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">0</text>
+<text x="554.2" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">0</text>
+<text x="572.8" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="582.0" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">0</text>
+<text x="591.4" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="600.7" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">1</text>
+<text x="619.2" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">(</text>
+<text x="628.5" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">9</text>
+<text x="647.2" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">b</text>
+<text x="656.5" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">i</text>
+<text x="665.8" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">t</text>
+<text x="675.1" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">s</text>
+<text x="684.4" y="312.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="normal" text-anchor="middle">)</text>
+</svg>

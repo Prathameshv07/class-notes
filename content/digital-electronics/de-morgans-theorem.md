@@ -38,13 +38,7 @@ $$\overline{A \cdot B} = \overline{A} + \overline{B} \qquad\qquad \overline{A + 
 - ==**NAND = bubbled OR:**== a NAND gate equals an OR gate with inverted inputs.
 - ==**NOR = bubbled AND:**== a NOR gate equals an AND gate with inverted inputs.
 
-```mermaid
-flowchart LR
-  accTitle: De Morgan's two theorems as gate equivalences
-  accDescr: A NAND gate is equivalent to an OR gate with both inputs inverted. A NOR gate is equivalent to an AND gate with both inputs inverted.
-  N1["NAND: (A·B) bar"] <-->|"equals"| E1["Bubbled OR: A̅ + B̅"]
-  N2["NOR: (A+B) bar"] <-->|"equals"| E2["Bubbled AND: A̅ · B̅"]
-```
+![A NAND gate equals an OR gate with bubbles on both inputs (NOT(A·B) = NOT A + NOT B). A NOR gate equals an AND gate with bubbles on both inputs (NOT(A+B) = NOT A · NOT B).](../assets/img/digital-electronics/de-morgan-bubbled-gates.svg)
 
 **Everyday example:** "the gate stays shut if NOT (card valid AND face matched)" is the same as "shut if card NOT valid OR face NOT matched": the first theorem.
 

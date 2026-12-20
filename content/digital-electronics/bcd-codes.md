@@ -37,15 +37,7 @@ Look at a petrol pump while it fills your bike: **₹ 395** shows in three separ
 
 **Worked:** 3 → 0011, 9 → 1001, 5 → 0101, so $(395)_{10} = (0011\;1001\;0101)_{BCD}$.
 
-```mermaid
-flowchart LR
-  accTitle: Decimal 395 converted to 8421 BCD
-  accDescr: Each digit of 395 is coded separately: 3 becomes 0011, 9 becomes 1001 and 5 becomes 0101; together they give the 12-bit BCD number 0011 1001 0101.
-  D["395"] --> A["3 → 0011"]
-  D --> B["9 → 1001"]
-  D --> C["5 → 0101"]
-  A & B & C --> R["0011 1001 0101 (BCD)"]
-```
+![Three seven-segment displays show 3, 9 and 5, each fed by its own 4-bit BCD group: 0011, 1001 and 0101. BCD 0011 1001 0101 is 12 bits; binary 395 is 1 1000 1011, 9 bits.](../assets/img/digital-electronics/bcd-395-seven-segment.svg)
 
 **Everyday example:** the petrol pump's three windows each receive one 4-bit group: 0011 lights "3", 1001 lights "9", 0101 lights "5".
 

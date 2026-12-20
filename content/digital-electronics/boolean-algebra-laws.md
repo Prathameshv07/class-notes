@@ -40,13 +40,7 @@ On a shopping app you set two filters: "phones under ₹15,000" AND "phones unde
 - ==**Special distributive law:**== $A + BC = (A + B)(A + C)$ has no match in ordinary algebra.
 - ==**Duality:**== swap + with · and 0 with 1, and every law stays true; that is why each law has two forms.
 
-```mermaid
-flowchart LR
-  accTitle: Duality pairs the two forms of each law
-  accDescr: Swapping OR with AND and 0 with 1 turns each law into its partner, for example A plus 0 equals A becomes A times 1 equals A.
-  O["OR form: A + 0 = A"] -->|"swap + ↔ · and 0 ↔ 1"| D["AND form: A · 1 = A"]
-  O2["A + BC = (A + B)(A + C)"] -->|"dual"| D2["A(B + C) = AB + AC"]
-```
+![Six gates showing laws: A OR 0 = A and A AND 1 = A (identity); A OR 1 = 1 and A AND 0 = 0 (null); A OR NOT A = 1 and A AND NOT A = 0 (complement).](../assets/img/digital-electronics/boolean-laws-as-gates.svg)
 
 **Everyday example:** a hostel gate rule "students may leave if they have a pass, OR have a pass" is just "have a pass" (idempotent: $A + A = A$).
 
@@ -68,13 +62,7 @@ flowchart LR
 4. ==**Null ($1 + \ldots = 1$):**== $A \cdot 1 + BC$
 5. ==**Identity:**== $A + BC$. Proved.
 
-```mermaid
-flowchart LR
-  accTitle: Absorption removes a covered term
-  accDescr: In A plus A B, every case where A B is 1 already has A equal to 1, so the A B term adds nothing and the expression is just A.
-  E["A + AB"] -->|"AB is 1 only when A is 1"| R["A"]
-  E2["A(A + B)"] -->|"dual"| R
-```
+![Absorption: A and B feed an AND gate giving AB; A and AB feed an OR gate. The whole circuit equals a plain wire from A, so A + AB = A.](../assets/img/digital-electronics/absorption-gates.svg)
 
 **Everyday example:** "phones under ₹15,000" (A) AND "under ₹15,000 OR 5G" (A + B) gives just A: absorption 2, $A(A + B) = A$.
 

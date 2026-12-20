@@ -29,15 +29,7 @@ Your lab kit has a box full of **7400 chips (NAND gates) and nothing else**, but
 - ==**NAND alone makes NOT, AND and OR**== (Q2), and so does NOR alone (Q3).
 - ==**Benefit:**== one IC type to stock, simpler chip design, lower cost.
 
-```mermaid
-flowchart LR
-  accTitle: Why NAND is universal
-  accDescr: NAND gates alone can build NOT, AND and OR. NOT, AND and OR together can build any Boolean function, so NAND alone can build any function.
-  N["NAND only"] --> X["NOT"]
-  N --> Y["AND"]
-  N --> Z["OR"]
-  X & Y & Z --> F["Any Boolean function"]
-```
+![NAND gate: AND shape with an output bubble, Y = NOT(A·B), IC 7400. NOR gate: OR shape with an output bubble, Y = NOT(A+B), IC 7402.](../assets/img/digital-electronics/nand-nor-symbols.svg)
 
 **Everyday example:** the storage in your phone and pen drive is **NAND flash**: billions of cells repeated in one NAND-like pattern, because one repeated structure packs tightly and is cheap to make.
 
@@ -51,14 +43,7 @@ flowchart LR
 
 **NOT from NAND**
 
-```mermaid
-flowchart LR
-  accTitle: NOT gate from one NAND gate
-  accDescr: Input A is connected to both inputs of a single NAND gate, whose output is A bar.
-  A["A"] -->|input 1| N1["NAND"]
-  A -->|input 2| N1
-  N1 --> Y["Y = A̅"]
-```
+![NOT from one NAND gate: input A goes to both inputs of the NAND gate, so the output is NOT A.](../assets/img/digital-electronics/nand-not.svg)
 
 | A | Y = NAND(A, A) |
 |---|---|
@@ -67,15 +52,7 @@ flowchart LR
 
 **AND from NAND**
 
-```mermaid
-flowchart LR
-  accTitle: AND gate from two NAND gates
-  accDescr: A and B go into NAND 1, giving the complement of A B. That output goes to both inputs of NAND 2, which inverts it to give A B.
-  A["A"] --> N1["NAND 1"]
-  B["B"] --> N1
-  N1 -->|"X = NOT(AB), to both inputs"| N2["NAND 2 as NOT"]
-  N2 --> Y["Y = AB"]
-```
+![AND from two NAND gates: NAND 1 gives X = NOT(A·B); X feeds both inputs of NAND 2, which inverts it to give A·B.](../assets/img/digital-electronics/nand-and.svg)
 
 | A | B | X = NAND(A, B) | Y = NAND(X, X) | A·B |
 |---|---|---|---|---|
@@ -86,16 +63,7 @@ flowchart LR
 
 **OR from NAND**
 
-```mermaid
-flowchart LR
-  accTitle: OR gate from three NAND gates
-  accDescr: A goes to both inputs of NAND 1, giving A bar. B goes to both inputs of NAND 2, giving B bar. NAND 3 combines A bar and B bar, giving A plus B.
-  A["A"] -->|both inputs| N1["NAND 1 = A̅"]
-  B["B"] -->|both inputs| N2["NAND 2 = B̅"]
-  N1 --> N3["NAND 3"]
-  N2 --> N3
-  N3 --> Y["Y = A + B"]
-```
+![OR from three NAND gates: NAND 1 and NAND 2, each with its inputs tied, give NOT A and NOT B; NAND 3 combines them to give A+B.](../assets/img/digital-electronics/nand-or.svg)
 
 | A | B | A̅ | B̅ | Y = NAND(A̅, B̅) | A + B |
 |---|---|---|---|---|---|
@@ -119,14 +87,7 @@ In every table the last two columns match, which proves each circuit.
 
 **NOT from NOR**
 
-```mermaid
-flowchart LR
-  accTitle: NOT gate from one NOR gate
-  accDescr: Input A is connected to both inputs of a single NOR gate, whose output is A bar.
-  A["A"] -->|input 1| N1["NOR"]
-  A -->|input 2| N1
-  N1 --> Y["Y = A̅"]
-```
+![NOT from one NOR gate: input A goes to both inputs of the NOR gate, so the output is NOT A.](../assets/img/digital-electronics/nor-not.svg)
 
 | A | Y = NOR(A, A) |
 |---|---|
@@ -135,15 +96,7 @@ flowchart LR
 
 **OR from NOR**
 
-```mermaid
-flowchart LR
-  accTitle: OR gate from two NOR gates
-  accDescr: A and B go into NOR 1, giving the complement of A plus B. That output goes to both inputs of NOR 2, which inverts it to give A plus B.
-  A["A"] --> N1["NOR 1"]
-  B["B"] --> N1
-  N1 -->|"X = NOT(A+B), to both inputs"| N2["NOR 2 as NOT"]
-  N2 --> Y["Y = A + B"]
-```
+![OR from two NOR gates: NOR 1 gives X = NOT(A+B); X feeds both inputs of NOR 2, which inverts it to give A+B.](../assets/img/digital-electronics/nor-or.svg)
 
 | A | B | X = NOR(A, B) | Y = NOR(X, X) | A + B |
 |---|---|---|---|---|
@@ -154,16 +107,7 @@ flowchart LR
 
 **AND from NOR**
 
-```mermaid
-flowchart LR
-  accTitle: AND gate from three NOR gates
-  accDescr: A goes to both inputs of NOR 1, giving A bar. B goes to both inputs of NOR 2, giving B bar. NOR 3 combines A bar and B bar, giving A B.
-  A["A"] -->|both inputs| N1["NOR 1 = A̅"]
-  B["B"] -->|both inputs| N2["NOR 2 = B̅"]
-  N1 --> N3["NOR 3"]
-  N2 --> N3
-  N3 --> Y["Y = AB"]
-```
+![AND from three NOR gates: NOR 1 and NOR 2, each with its inputs tied, give NOT A and NOT B; NOR 3 combines them to give A·B.](../assets/img/digital-electronics/nor-and.svg)
 
 | A | B | A̅ | B̅ | Y = NOR(A̅, B̅) | A·B |
 |---|---|---|---|---|---|

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" height="250" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">XOR and XNOR gate symbols</title>
+<desc id="d">Left: the XOR gate, an OR shape with an extra curved line at the inputs; output Y equals A XOR B, 1 when the inputs differ; IC 7486. Right: the XNOR gate, the XOR shape with a bubble at the output; output Y equals NOT of A XOR B, 1 when the inputs are the same.</desc>
+<rect x="1" y="1" width="798" height="248" rx="14" fill="#ffffff" stroke="#c9d1d9"/>
+<path d="M125,85.0 Q143.0,115 125,145.0" fill="none" stroke="#1f2937" stroke-width="2.6"/>
+<path d="M135,85.0 Q177.0,85.0 210.0,115 Q177.0,145.0 135,145.0 Q153.0,115 135,85.0 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="75.0,100.0 131.8,100.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="75.0,130.0 131.8,130.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="59.1" y="106.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="59.1" y="136.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<polyline points="210.0,115.0 245.0,115.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="258.9" y="122.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">Y</text>
+<text x="282.4" y="122.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">=</text>
+<text x="306.0" y="122.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="317.8" y="122.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">⊕</text>
+<text x="329.6" y="122.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<text x="195.0" y="205.0" font-size="16" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">XOR: 1 when inputs differ</text>
+<text x="195.0" y="228.0" font-size="14" text-anchor="middle" fill="#374151" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">IC 7486</text>
+<path d="M515,85.0 Q533.0,115 515,145.0" fill="none" stroke="#1f2937" stroke-width="2.6"/>
+<path d="M525,85.0 Q567.0,85.0 600.0,115 Q567.0,145.0 525,145.0 Q543.0,115 525,85.0 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="605.5" cy="115.0" r="5.5" fill="#ffffff" stroke="#1f2937" stroke-width="2.4"/>
+<polyline points="465.0,100.0 521.8,100.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="465.0,130.0 521.8,130.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="449.1" y="106.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="449.1" y="136.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<polyline points="611.0,115.0 646.0,115.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="659.9" y="122.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">Y</text>
+<text x="683.5" y="122.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">=</text>
+<text x="707.0" y="122.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="718.8" y="122.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">⊕</text>
+<text x="730.6" y="122.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<line x1="702.6" y1="106.4" x2="735.0" y2="106.4" stroke="#1f2937" stroke-width="2"/>
+<text x="585.0" y="205.0" font-size="16" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">XNOR: 1 when inputs are same</text>
+<text x="585.0" y="228.0" font-size="14" text-anchor="middle" fill="#374151" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">equality gate</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 210" width="820" height="210" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">OR gate built from two NOR gates</title>
+<desc id="d">A and B go into NOR 1, whose output X is the complement of A plus B. X splits at a junction dot to both inputs of NOR 2, which acts as a NOT gate and gives Y = A+B.</desc>
+<rect x="1" y="1" width="818" height="208" rx="14" fill="#ffffff" stroke="#c9d1d9"/>
+<path d="M150,65.0 Q192.0,65.0 225.0,95 Q192.0,125.0 150,125.0 Q168.0,95 150,65.0 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="230.5" cy="95.0" r="5.5" fill="#ffffff" stroke="#1f2937" stroke-width="2.4"/>
+<path d="M470,65.0 Q512.0,65.0 545.0,95 Q512.0,125.0 470,125.0 Q488.0,95 470,65.0 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="550.5" cy="95.0" r="5.5" fill="#ffffff" stroke="#1f2937" stroke-width="2.4"/>
+<text x="56.1" y="86.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="56.1" y="116.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<polyline points="70.0,80.0 156.8,80.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70.0,110.0 156.8,110.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="236.0,95.0 306.0,95.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="306.0" cy="95.0" r="4.2" fill="#1f2937"/>
+<polyline points="306.0,95.0 306.0,80.0 476.8,80.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="306.0,95.0 306.0,110.0 476.8,110.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="249.2" y="69.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">X</text>
+<text x="269.1" y="69.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">=</text>
+<text x="288.9" y="69.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">A</text>
+<text x="298.8" y="69.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">+</text>
+<text x="308.8" y="69.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">B</text>
+<line x1="285.5" y1="55.9" x2="312.2" y2="55.9" stroke="#1d4ed8" stroke-width="2"/>
+<polyline points="556.0,95.0 601.0,95.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="614.9" y="102.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">Y</text>
+<text x="638.5" y="102.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">=</text>
+<text x="662.0" y="102.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="673.8" y="102.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">+</text>
+<text x="685.6" y="102.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<text x="195.0" y="170.0" font-size="15" text-anchor="middle" fill="#374151" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">NOR 1</text>
+<text x="515.0" y="170.0" font-size="15" text-anchor="middle" fill="#374151" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">NOR 2 (as NOT)</text>
+</svg>

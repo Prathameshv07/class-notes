@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">XOR built from basic gates</title>
+<desc id="d">A and B each feed a NOT gate. The upper AND gate takes NOT A and B; the lower AND gate takes A and NOT B. An OR gate combines the two AND outputs, giving Y equals NOT A B plus A NOT B, which is A XOR B.</desc>
+<rect x="1" y="1" width="858" height="298" rx="14" fill="#ffffff" stroke="#c9d1d9"/>
+<text x="42.1" y="77.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="42.1" y="237.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<polyline points="55.0,70.0 95.0,70.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="95.0" cy="70.0" r="4.2" fill="#1f2937"/>
+<polyline points="55.0,230.0 125.0,230.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="125.0" cy="230.0" r="4.2" fill="#1f2937"/>
+<path d="M185,50.0 L227.0,70 L185,90.0 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="232.5" cy="70.0" r="5.5" fill="#ffffff" stroke="#1f2937" stroke-width="2.4"/>
+<path d="M185,210.0 L227.0,230 L185,250.0 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="232.5" cy="230.0" r="5.5" fill="#ffffff" stroke="#1f2937" stroke-width="2.4"/>
+<polyline points="95.0,70.0 185.0,70.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,230.0 185.0,230.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="249.0" y="60.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">A</text>
+<line x1="245.5" y1="46.9" x2="252.4" y2="46.9" stroke="#1d4ed8" stroke-width="2"/>
+<text x="249.0" y="220.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">B</text>
+<line x1="245.5" y1="206.9" x2="252.4" y2="206.9" stroke="#1d4ed8" stroke-width="2"/>
+<path d="M380,65.0 h37.5 a30.0,30.0 0 0 1 0,60 h-37.5 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M380,175.0 h37.5 a30.0,30.0 0 0 1 0,60 h-37.5 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="238.0,70.0 330.0,70.0 330.0,80.0 380.0,80.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="125.0,230.0 125.0,110.0 380.0,110.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="95.0,70.0 95.0,190.0 380.0,190.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="238.0,230.0 330.0,230.0 330.0,220.0 380.0,220.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="456.5" y="83.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">A</text>
+<text x="466.4" y="83.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">B</text>
+<line x1="453.0" y1="69.9" x2="459.9" y2="69.9" stroke="#1d4ed8" stroke-width="2"/>
+<text x="456.5" y="231.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">A</text>
+<text x="466.4" y="231.0" font-size="16" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">B</text>
+<line x1="462.9" y1="217.9" x2="469.8" y2="217.9" stroke="#1d4ed8" stroke-width="2"/>
+<path d="M600,120.0 Q642.0,120.0 675.0,150 Q642.0,180.0 600,180.0 Q618.0,150 600,120.0 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="447.5,95.0 560.0,95.0 560.0,135.0 606.8,135.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="447.5,205.0 560.0,205.0 560.0,165.0 606.8,165.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="675.0,150.0 705.0,150.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="716.6" y="157.0" font-size="18" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">Y</text>
+<text x="738.9" y="157.0" font-size="18" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">=</text>
+<text x="761.2" y="157.0" font-size="18" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="772.4" y="157.0" font-size="18" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">⊕</text>
+<text x="783.5" y="157.0" font-size="18" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<text x="430.0" y="285.0" font-size="14" text-anchor="middle" fill="#374151" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Y = A̅B + AB̅ : one AND term for each row where Y = 1</text>
+</svg>

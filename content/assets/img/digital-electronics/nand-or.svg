@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">OR gate built from three NAND gates</title>
+<desc id="d">A goes to both inputs of NAND 1, giving NOT A. B goes to both inputs of NAND 2, giving NOT B. NAND 3 combines NOT A and NOT B and gives Y = A+B, by De Morgan&#x27;s theorem.</desc>
+<rect x="1" y="1" width="818" height="298" rx="14" fill="#ffffff" stroke="#c9d1d9"/>
+<path d="M210,50.0 h37.5 a30.0,30.0 0 0 1 0,60 h-37.5 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="283.0" cy="80.0" r="5.5" fill="#ffffff" stroke="#1f2937" stroke-width="2.4"/>
+<text x="71.1" y="87.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<polyline points="85.0,80.0 140.0,80.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="140.0" cy="80.0" r="4.2" fill="#1f2937"/>
+<polyline points="140.0,80.0 140.0,65.0 210.0,65.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140.0,80.0 140.0,95.0 210.0,95.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M210,180.0 h37.5 a30.0,30.0 0 0 1 0,60 h-37.5 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="283.0" cy="210.0" r="5.5" fill="#ffffff" stroke="#1f2937" stroke-width="2.4"/>
+<text x="71.1" y="217.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<polyline points="85.0,210.0 140.0,210.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="140.0" cy="210.0" r="4.2" fill="#1f2937"/>
+<polyline points="140.0,210.0 140.0,195.0 210.0,195.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140.0,210.0 140.0,225.0 210.0,225.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M520,115.0 h37.5 a30.0,30.0 0 0 1 0,60 h-37.5 Z" fill="#eaf2fb" stroke="#1f2937" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="593.0" cy="145.0" r="5.5" fill="#ffffff" stroke="#1f2937" stroke-width="2.4"/>
+<polyline points="288.5,80.0 430.0,80.0 430.0,130.0 520.0,130.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="288.5,210.0 430.0,210.0 430.0,160.0 520.0,160.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="307.8" y="70.0" font-size="17" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">A</text>
+<line x1="304.0" y1="56.1" x2="311.5" y2="56.1" stroke="#1d4ed8" stroke-width="2"/>
+<text x="307.8" y="200.0" font-size="17" font-family="Consolas, 'Courier New', monospace" fill="#1d4ed8" font-weight="bold" text-anchor="middle">B</text>
+<line x1="304.0" y1="186.1" x2="311.5" y2="186.1" stroke="#1d4ed8" stroke-width="2"/>
+<polyline points="598.5,145.0 643.5,145.0" fill="none" stroke="#1f2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="657.4" y="152.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">Y</text>
+<text x="681.0" y="152.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">=</text>
+<text x="704.5" y="152.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">A</text>
+<text x="716.3" y="152.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">+</text>
+<text x="728.1" y="152.0" font-size="19" font-family="Consolas, 'Courier New', monospace" fill="#1f2937" font-weight="bold" text-anchor="middle">B</text>
+<text x="255.0" y="30.0" font-size="14" text-anchor="middle" fill="#374151" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">NAND 1 (as NOT)</text>
+<text x="255.0" y="268.0" font-size="14" text-anchor="middle" fill="#374151" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">NAND 2 (as NOT)</text>
+<text x="565.0" y="203.0" font-size="14" text-anchor="middle" fill="#374151" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">NAND 3</text>
+</svg>

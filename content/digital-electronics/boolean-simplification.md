@@ -30,19 +30,7 @@ This is the **majority function** (1 when at least two inputs are 1). The trick 
 4. ==**Complement and identity:**== $Y = AB + BC + AC$
 5. ==**Gate saving:**== from 3 NOT, 4 three-input AND and 1 four-input OR to 3 two-input AND and 1 OR.
 
-```mermaid
-flowchart LR
-  accTitle: Majority circuit after simplification
-  accDescr: Inputs A, B and C feed three AND gates producing AB, BC and AC. The three outputs feed one OR gate, giving Y equals AB plus BC plus AC.
-  A["A"] --> G1["AND: AB"]
-  B["B"] --> G1
-  B --> G2["AND: BC"]
-  C["C"] --> G2
-  A --> G3["AND: AC"]
-  C --> G3
-  G1 & G2 & G3 --> OR["OR"]
-  OR --> Y["Y = AB + BC + AC"]
-```
+![Majority circuit: three AND gates make AB, BC and AC from inputs A, B and C; a three-input OR gate combines them into Y = AB + BC + AC.](../assets/img/digital-electronics/majority-circuit.svg)
 
 **Everyday example:** in a talent show with three judges, a contestant goes through when at least two press "yes". The voting box is exactly $AB + BC + AC$.
 

@@ -5,6 +5,7 @@ subject: security-in-computing
 unit: 2
 type: theory
 syllabus: [UITVI-001]
+lectures: 0.5
 status: draft
 sources:
   - "Mark Rhodes-Ousley, Information Security: The Complete Reference, 2nd ed., chapter on database security (verify)"
@@ -12,142 +13,62 @@ sources:
   - "Charles P. Pfleeger, Shari L. Pfleeger and Jonathan Margulies, Security in Computing, 5th ed., chapter on databases (verify)"
 ---
 
-## Why should you care?
+## Hook
 
-Nearly everything valuable an organisation has ends up in a database: student marks, patient records, bank balances, Aadhaar-linked details, salaries.
-
-Attackers know this. Breaking into a web server or a PC is usually only a step on the way to the database behind it. And a database can be reached in many ways: through the network, through the operating system it runs on, through the database's own accounts, and through the applications that use it.
-
-Protecting only one of these paths leaves the others open. That is why database security is built in **layers**, the onion model of [[defense-models]] applied to one critical system.
-
-## In one line
-
-Database security layers protect a database at every level, from the physical server, network and operating system, through the database software and its accounts, down to individual objects and data, so that a failure at one layer does not expose the data.
-
-## Diagram
-
-```mermaid
-flowchart TB
-  accTitle: Database security layers
-  accDescr: Layers from the outside in: physical and server security, network security, operating system security, DBMS security with accounts and authentication, object level security with privileges, roles and views, and data level security with encryption, masking and row-level security around the data itself.
-  L1[Physical / server] --> L2[Network: restricted zone, firewall, TLS]
-  L2 --> L3[Operating system: hardening, service account, file permissions]
-  L3 --> L4[DBMS: authentication, accounts, least privilege]
-  L4 --> L5[Object: GRANT/REVOKE, roles, views, procedures]
-  L5 --> L6[Data: encryption, masking, row-level security]
-```
-
-## Analogy and real-life example
-
-**Analogy: a bank's strong room.** The bank building has a guard (physical), the strong room is in the basement away from the public counter (network zone), only certain staff hold strong-room keys (OS and DBMS accounts), each locker has its own key (object level), and valuables inside are sealed in envelopes (data encryption). A thief who gets past the guard still faces four more barriers.
-
-**Real example: a college ERP.** The database sits on a server in a restricted zone; only the ERP application server can connect to it. The ERP uses its own database account with limited rights. Teachers see marks only through views filtered by their subjects, and students' Aadhaar numbers are stored encrypted and shown masked.
+A bank keeps its valuables behind a guard at the door, in a strong room in the basement, with keys held by only a few staff, inside individual lockers, sealed in envelopes. A thief who gets past the guard still faces four more barriers. A college ERP database holding marks, phone numbers and Aadhaar details needs the same thing: one barrier at every path to the data.
 
 ## Explained
 
-### Q1. Why is database security built in layers? ⭐
+### Q1. Explain the layers of database security. ⭐
 
-==Database security layers are independent levels of protection around the data, each guarding a different path to it.==
+==Database security layers are independent levels of protection around the data, each guarding a different path to it, so a failure at one layer does not expose the data.==
 
-- ==**Many paths to the data:**== network, OS, database accounts, applications, backups.
-- ==**One weak layer is not fatal:**== others still protect the data.
-- ==**Different people manage different layers:**== network team, system admins, database administrators (DBAs), developers.
+- ==**Physical:**== the server in a locked server room; only authorised staff can touch it.
+- ==**Network:**== the database in a restricted zone ([[zones-of-trust]]); the firewall allows its port (e.g. 3306 for MySQL) only from the application servers; connections encrypted with TLS.
+- ==**Operating system:**== patched and hardened; the database runs under its own low-privilege account; only that account can read the data files.
+- ==**DBMS:**== one account per person or application, no default or blank passwords, no DBA rights for applications.
+- ==**Object:**== `GRANT`/`REVOKE` rights on specific tables, roles, views and procedures.
+- ==**Data:**== encryption at rest, masking and row-level security protect the values themselves.
 
-### Q2. What are the outer layers: physical and network?
+```mermaid
+flowchart TB
+  accTitle: Layers of database security
+  accDescr: Six layers surround the data, from outside to inside: physical server, network zone and firewall, operating system, database software and accounts, objects such as tables and views, and finally the data itself with encryption and masking.
+  L1["Physical: locked server room"] --> L2["Network: restricted zone, firewall, TLS"] --> L3["OS: hardened, low-privilege service account"] --> L4["DBMS: separate accounts, least privilege"] --> L5["Object: GRANT/REVOKE, roles, views"] --> L6["Data: encryption, masking, row-level security"]
+```
 
-- ==**Physical / server level:**== the database server is in a locked server room or a secured data centre; only authorised staff can touch it.
-- **Network level:**
-  - Place the database in a **restricted zone** ([[zones-of-trust]]), never directly reachable from the internet.
-  - ==**Firewall rules:**== allow the database port (for example 3306 for MySQL, 1433 for SQL Server) only from the application servers that need it.
-  - ==**Encrypt connections**== between applications and the database (TLS).
+**Everyday example:** in the college ERP, only the ERP server can reach the database (network), the ERP uses a limited account (DBMS), teachers see marks through views of their own subjects (object), and Aadhaar numbers are stored encrypted and shown masked (data).
 
-### Q3. What is operating system level security?
+### Q2. How do privileges, roles, views and masking protect data inside a database? ⭐
 
-==The OS layer protects the server the database runs on, because whoever controls the OS can usually control the database files.==
+==Object and data level security decide exactly which tables, columns, rows and values each user can see or change.==
 
-- ==**Harden and patch the OS:**== remove unneeded services and software.
-- ==**Run the database under its own low-privilege OS account**==, not as root or Administrator.
-- ==**Protect database files:**== only the database service account may read data and log files.
-- ==**Limit OS logins**== on the database server to a few administrators.
+- ==**Privileges:**== grant only specific rights on specific objects: `GRANT SELECT ON results TO teacher_role;`.
+- ==**Roles:**== group privileges once (`teacher_role`) and assign the role to each user.
+- ==**Views:**== a stored query showing only chosen columns or rows; grant on the view, never on the base table.
+- ==**Stored procedures:**== users update marks only through a controlled procedure, without direct `UPDATE` rights.
+- ==**Masking:**== show `XXXX-XXXX-1234` to users who do not need the full Aadhaar number.
+- ==**Row-level security:**== each teacher sees only the rows of her own classes.
 
-### Q4. What is database (DBMS) level security? ⭐
+```mermaid
+flowchart LR
+  accTitle: A view hides columns and rows
+  accDescr: The base students table has name, marks, phone and Aadhaar columns for all classes. A teacher's view shows only name and marks for her own classes, and the teacher is granted access to the view, not the table.
+  T["students table: name, marks, phone, Aadhaar (all classes)"] --> V["teacher view: name, marks (own classes only)"] --> U["Teacher (GRANT on view only)"]
+```
 
-==The DBMS layer controls who can connect to the database and what each account may do inside it.==
+**Everyday example:** a hospital receptionist sees appointment times, a nurse sees her ward's charts and a doctor sees full records of his own patients; it is all one database.
 
-- ==**Authentication:**== strong passwords or OS/directory authentication; no blank or default passwords.
-- ==**Separate accounts:**== one per person or per application; no shared logins.
-- ==**Remove or lock defaults:**== sample databases, demo users, default admin names.
-- ==**Least privilege for accounts:**== application accounts get only the rights they need, never DBA rights.
-- ==**Limit admin (DBA) access**== and record its use.
+## Quick quiz
 
-### Q5. What is object level security? ⭐
+### Q3. What is data masking?
 
-==Object level security controls access to individual database objects such as tables, views, procedures and columns.==
+Data masking shows only part of a sensitive value to users who do not need the whole, for example an Aadhaar number shown as `XXXX-XXXX-1234`. The real value stays unchanged in the database; only what is displayed is hidden.
 
-- ==**Privileges:**== `GRANT` and `REVOKE` specific rights (SELECT, INSERT, UPDATE, DELETE) on specific objects.
-- ==**Roles:**== group privileges into roles (for example `teacher_role`) and assign roles to users.
-- ==**Views:**== show only certain columns or rows; for example, a view of student names and marks without phone numbers.
-- ==**Stored procedures:**== users may run a procedure that updates marks in a controlled way, without direct UPDATE rights on the table.
+## Summary
 
-### Q6. What is data level security? ⭐
-
-==Data level security protects the data values themselves, even if someone gets past the other layers.==
-
-- ==**Encryption at rest:**== Transparent Data Encryption (TDE) encrypts the whole database files; column encryption protects fields such as Aadhaar or card numbers.
-- ==**Masking:**== show only part of a value (`XXXX-XXXX-1234`) to users who do not need the whole.
-- ==**Row-level security:**== each user sees only rows they are allowed to (a teacher sees only her own classes).
-- ==**Integrity constraints:**== primary keys, foreign keys and checks keep data correct.
-
-### Q7. How do views improve database security? ⭐ [2M]
-
-==A view is a stored query that shows users only selected columns or rows of a table.==
-
-- ==**Hides sensitive columns:**== a view of student names and marks without phone or Aadhaar numbers.
-- ==**Limits rows:**== a teacher's view shows only her own classes.
-- ==**Grant on the view, not the table:**== users never touch the base table.
-
-### Q8. What is data masking? [2M]
-
-==Data masking shows only part of a sensitive value to users who do not need the whole value.==
-
-- **Example:** an Aadhaar number shown as `XXXX-XXXX-1234`.
-- ==**Real data stays unchanged**== in the database; only what is displayed is hidden.
-
-### Q9. How would you secure the database of a college ERP at each layer?
-
-| Layer | Controls for the college ERP |
-|---|---|
-| ==Physical== | Server in a locked server room; only IT staff enter |
-| ==Network== | Database in a restricted zone; only the ERP app server can connect |
-| ==Operating system== | Patched, hardened OS; database runs as a low-privilege service account |
-| ==DBMS== | Separate accounts; no default users; ERP account without DBA rights |
-| ==Object== | Roles for teachers and students; views limited to their own data |
-| ==Data== | Aadhaar and phone numbers encrypted and masked; nightly encrypted backups |
-
-> [!beyond] Beyond the syllabus
-> Some databases support **tokenisation**: the real card or Aadhaar number is stored in a separate secure vault and replaced everywhere else by a random token, so a stolen copy of the main database is useless. In India, RBI rules have required card-on-file tokenisation instead of storing card numbers since October 2022.
-
-## Key points
-
-> [!important] Key points
-> - Database security is layered because there are many paths to the data and different teams manage each layer.
-> - Physical/server: locked, controlled access.
-> - Network: restricted zone, firewall allowing the DB port only from app servers, encrypted connections.
-> - OS: hardening, patching, low-privilege service account, protected data files.
-> - DBMS: strong authentication, separate accounts, defaults removed, least privilege, limited DBA access.
-> - Object: GRANT/REVOKE, roles, views, stored procedures.
-> - Data: encryption (TDE, column), masking, row-level security, integrity constraints.
-
-## Common mistakes
-
-> [!warning] Common mistake
-> Connecting the application to the database with the DBA or `root` account "to avoid permission errors". If the application is hacked, the attacker gets full control of every database on the server.
-
-> [!warning] Common mistake
-> Thinking database encryption alone is enough. If an attacker logs in with a valid account, the database decrypts the data for him; access control is still needed.
-
-## Sources
-
-- Mark Rhodes-Ousley, *Information Security: The Complete Reference*, 2nd ed., McGraw-Hill, chapter on database security (verify).
-- Center for Internet Security, *CIS Benchmarks* for MySQL, PostgreSQL, Oracle Database and Microsoft SQL Server (verify current versions).
-- Charles P. Pfleeger, Shari L. Pfleeger and Jonathan Margulies, *Security in Computing*, 5th ed., Pearson, chapter on databases (verify).
+- **Layers:** physical → network → OS → DBMS → object → data.
+- **Network:** restricted zone; database port open only to app servers.
+- **DBMS:** separate accounts, no defaults, least privilege.
+- **Object/data:** GRANT/REVOKE, roles, views, encryption, masking, row-level security.
+- **Mistake to avoid:** granting users rights on the base table instead of on a view.

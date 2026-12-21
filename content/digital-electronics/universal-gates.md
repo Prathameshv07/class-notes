@@ -6,7 +6,7 @@ unit: 2
 type: theory
 syllabus: [UITII-004, UDSII-005]
 lectures: 0.5
-status: draft
+status: reviewed
 sources:
   - "M. Morris Mano, Digital Logic and Computer Design, Ch. 2 and 3, NAND and NOR implementation (verify)"
   - "Floyd, Digital Fundamentals, Ch. 3 and 5, universal property of NAND and NOR (verify)"

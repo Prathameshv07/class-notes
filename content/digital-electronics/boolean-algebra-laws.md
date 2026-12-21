@@ -6,7 +6,7 @@ unit: 2
 type: theory
 syllabus: [UITII-004, UDSII-005]
 lectures: 0.5
-status: draft
+status: reviewed
 sources:
   - "M. Morris Mano, Digital Logic and Computer Design, Ch. 2, Boolean algebra postulates and theorems (verify)"
   - "Floyd, Digital Fundamentals, Ch. 4, laws and rules of Boolean algebra (verify)"
